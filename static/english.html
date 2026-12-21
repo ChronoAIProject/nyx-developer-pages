@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-langs="en zh" data-default-lang="en" data-page-lang="en"
+      data-lang-meta='{"en":{"bcp47":"en"},"zh":{"bcp47":"zh-CN"}}' data-language-paths='{"en":"../en/","zh":"../zh/"}'>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nyx developer guides</title>
+  <meta name="description" content="Try the Nyx Assistant SDK, run a local app, and trace Chrono Harness checks to their source.">
+  <link rel="icon" href="../nyx.svg">
+  <link rel="stylesheet" href="../site-theme.css">
+  <script src="../assets/site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="#top"><img src="../nyx.svg" width="32" height="32" alt="">Nyx <span>Developers</span></a>
+      <nav aria-label="Language">
+        <a href="../en/" lang="en" hreflang="en" data-lang-set="en" aria-current="page">English</a>
+        <a href="../zh/" lang="zh-CN" hreflang="zh" data-lang-set="zh">中文</a>
+      </nav>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="index" aria-label="On this page">
+      <strong>On this page</strong>
+      <a href="#sdk">Assistant SDK</a>
+      <a href="#app">App template</a>
+      <a href="#services">Agents & services</a>
+      <a href="#harness">Chrono Harness</a>
+      <a href="#components">Check failures</a>
+      <a href="#examples">More projects</a>
+    </nav>
+    <main id="main" tabindex="-1">
+      <h1>Nyx developer guides</h1>
+      <p class="intro">Add an assistant to a page you own, start a new app, or check a change in your repository.</p>
+      <section id="sdk">
+        <h2>Add an assistant to a website</h2>
+        <p>In the SDK demo, switch the ticket filter and watch the list change. Try a write in read-only mode. The host should reject it. Free-form chat requires NyxID authorization.</p>
+        <div class="actions">
+          <a class="primary" href="https://chronoaiproject.github.io/nyx-assistant-sdk/en/">Try the SDK demo <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/ChronoAIProject/nyx-assistant-sdk">Integration guide</a>
+        </div>
+        <p>If your site already proxies NyxID requests at the root, add the following script to your HTML. Reload to see the assistant button.</p>
+        <figure>
+          <figcaption>HTML <a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/releases/tag/v0.4.0">SDK v0.4.0</a></figcaption>
+          <pre><code>&lt;<b>script</b> defer
+  <i>src</i>=<em>"https://cdn.jsdelivr.net/gh/ChronoAIProject/nyx-assistant-sdk@v0.4.0/browser/nyx-widget.js"</em>
+  <i>data-proxy</i>=<em>"/"</em>&gt;&lt;/<b>script</b>&gt;</code></pre>
+        </figure>
+        <p>On static hosting, replace <code>data-proxy</code> with <code>data-nyxid</code> set to your NyxID origin. If the button is missing, check that the script loaded. To use a side panel without changing the page, install the <a href="https://github.com/ChronoAIProject/nyx-assistant-browser-extensions">Chrome extension</a>.</p>
+      </section>
+      <section id="app">
+        <h2>Start a full-stack app</h2>
+        <p>Create a repository from the <a href="https://github.com/ChronoAIProject/chrono-app-template">Chrono App Template</a> and clone it. Install mise, Docker with Compose and Buildx, curl, jq and OpenSSL. Start Docker and run these commands at the project root.</p>
+        <pre><code>mise trust
+mise run app-dev
+mise run app-dev check</code></pre>
+        <p>Open <code>localhost:5173</code>. Local NyxID runs on port 3000. The check exercises sign-in, account isolation and recovery. If sign-in fails, check the local services and ports. Keep test credentials local. Stop with <code>mise run app-dev down</code>.</p>
+        <p>Publishing static documentation instead? Use the <a href="https://github.com/ChronoAIProject/chrono-pages-template">Chrono Pages Template</a>.</p>
+      </section>
+      <section id="services">
+        <h2>Connect an agent to a service</h2>
+        <dl>
+          <div><dt><a href="https://github.com/ChronoAIProject/NyxID">NyxID</a></dt><dd>Connect an API and authorize the service for your agent. Check the granted scope if a request is denied. Keep credentials out of prompts.</dd></div>
+          <div><dt><a href="https://github.com/ChronoAIProject/nyx-llm-cli">Nyx LLM</a></dt><dd>After installation, run <code>nyx-llm status</code> to verify the connection and model before starting a local coding client.</dd></div>
+          <div><dt><a href="https://github.com/ChronoAIProject/cma">CMA</a></dt><dd>Start a hosted agent and follow its first response. Approve service requests separately. The <a href="https://github.com/ChronoAIProject/codex/releases">Codex fork</a> supplies builds for CMA.</dd></div>
+          <div><dt><a href="https://github.com/ChronoAIProject/Ornn">Ornn</a></dt><dd>Publish skills through the alpha API. Use the <a href="https://github.com/ChronoAIProject/nyx-skills">read-only mirror</a> to inspect public skills. Edits belong in Ornn.</dd></div>
+        </dl>
+      </section>
+      <section id="harness">
+        <h2>Check a change with Chrono Harness</h2>
+        <p>For a new repository, start with the <a href="https://github.com/chrono-harness/chrono-harness-template">GitHub template</a>. To add tools to an existing project, review the changes proposed by <a href="https://github.com/chrono-harness/chrono-harness-copier">Copier</a>. After reviewing the project configuration, run these commands at the root of the configured repository.</p>
+        <pre><code>mise trust
+mise run harness-setup
+mise current
+mise run harness-check</code></pre>
+        <p>Setup can install scheduled worktree maintenance on a primary checkout. Check the template options first. The third command reports versions. The last runs the checks selected for your changes. Inspect the selected units and their exit status.</p>
+        <h3>Try the Python example</h3>
+        <p>In a local copy of the <a href="https://github.com/chrono-harness/chrono-harness-example/tree/513556204adaa449b505e98d38d459cd2532264b">example repository</a>, run the following commands with Python 3. The first trims the contents of <code>message.txt</code> and prints <code>hello</code>. The second should exit silently with status 0.</p>
+        <pre><code>python3 -B message.py
+python3 -B check.py</code></pre>
+        <p>On mismatch compare the file, expected text and actual output. The <a href="https://github.com/ChronoAIProject/chrono-harness-examples-go">Go</a> and <a href="https://github.com/ChronoAIProject/chrono-harness-examples-mix">mixed-language</a> examples illustrate layouts with older Runner pins. For current setup, follow the <a href="https://chrono-harness.github.io/chrono-harness-pages/en/">Harness guide</a>.</p>
+      </section>
+      <section id="components">
+        <h2>Trace a failed check</h2>
+        <p>Start with the failed operation in the original report. Match the commit, unit and attempt before retrying. Use the <a href="https://github.com/chrono-harness/chrono-harness-main">component index</a> to distinguish the release set from your installed versions.</p>
+        <dl>
+          <div><dt>Missing inputs</dt><dd><a href="https://github.com/chrono-harness/chrono-harness-spec">SPEC</a> · <a href="https://github.com/chrono-harness/chrono-harness-inputs">Inputs</a> · <a href="https://github.com/chrono-harness/chrono-harness-instructions">Instructions</a> · <a href="https://github.com/chrono-harness/chrono-harness-worktree">Worktree</a></dd></div>
+          <div><dt>Unexpected selection</dt><dd><a href="https://github.com/chrono-harness/chrono-harness-judge-registration">Registration</a> · <a href="https://github.com/chrono-harness/chrono-harness-judge-filemap">FILEMAP</a> · <a href="https://github.com/chrono-harness/chrono-harness-judge-routes">Routes</a></dd></div>
+          <div><dt>Policy or cost</dt><dd><a href="https://github.com/chrono-harness/chrono-harness-judge-mixed">Mixed</a> · <a href="https://github.com/chrono-harness/chrono-harness-judge-workflow">Workflow</a> · <a href="https://github.com/chrono-harness/chrono-harness-judge-cost">Cost</a></dd></div>
+          <div><dt>Execution failed</dt><dd><a href="https://github.com/chrono-harness/chrono-harness-runner">Runner</a> · <a href="https://github.com/chrono-harness/chrono-harness-judge-projects">Projects</a> · <a href="https://github.com/chrono-harness/chrono-harness-diagnostics">Diagnostics</a> · <a href="https://github.com/chrono-harness/chrono-harness-cache">Cache</a></dd></div>
+          <div><dt>Missing CI results</dt><dd><a href="https://github.com/chrono-harness/chrono-harness-pr">PR</a> · <a href="https://github.com/chrono-harness/chrono-harness-ci">CI</a> · <a href="https://github.com/chrono-harness/chrono-harness-judge-ci">CI judge</a></dd></div>
+          <div><dt>Install or publish</dt><dd><a href="https://github.com/chrono-harness/chrono-harness-host-bootstrap">Host Bootstrap</a> · <a href="https://github.com/chrono-harness/chrono-harness-distribution">Distribution</a> · <a href="https://github.com/chrono-harness/chrono-harness-host-release">Host Release</a></dd></div>
+          <div><dt>Component tests</dt><dd><a href="https://github.com/chrono-harness/chrono-harness-test-git">Git test double</a> · <a href="https://github.com/chrono-harness/chrono-harness-identifiers">Identifier history</a> (now in Runner)</dd></div>
+        </dl>
+      </section>
+      <section id="examples">
+        <h2>More projects</h2>
+        <dl>
+          <div><dt>Event sourcing</dt><dd><a href="https://github.com/ChronoAIProject/chrono-kameo-es">Kameo ES</a> · <a href="https://chronoaiproject.github.io/chrono-kameo-es-pages/guide/en/">Order walkthrough</a> (v0.4.3 LTS). Check the version pinned by your app.</dd></div>
+          <div><dt>Devices & events</dt><dd><a href="https://github.com/ChronoAIProject/nyx-homeassistant-node">Home Assistant</a> · <a href="https://github.com/ChronoAIProject/nyxid-esp-panel">ESP32-P4</a> · <a href="https://github.com/ChronoAIProject/video-event-monitor">Video event monitor</a></dd></div>
+          <div><dt>Agent workflows</dt><dd><a href="https://github.com/ChronoAIProject/talos">Talos workers</a> · <a href="https://github.com/ChronoAIProject/consensus-rnd">Multi-agent review</a></dd></div>
+          <div><dt>Experimental QA</dt><dd><a href="https://github.com/ChronoAIProject/fkst-hosted">FKST Hosted</a> · <a href="https://github.com/ChronoAIProject/fkst-packages-testing">Test packages</a> (check migration status before adoption)</dd></div>
+          <div><dt>Deployment examples</dt><dd><a href="https://github.com/ChronoAIProject/chrono-metaverse">Metaverse app</a> · <a href="https://github.com/ChronoAIProject/mathesis-images">Mathesis image builds</a></dd></div>
+        </dl>
+      </section>
+      <footer><a href="https://github.com/ChronoAIProject/nyx-developer-pages">Page source</a> <a href="https://github.com/ChronoAIProject/nyx-developer-pages/issues/new/choose">Report a problem</a> <a href="#top">Back to top ↑</a></footer>
+    </main>
+  </div>
+</body>
+</html>

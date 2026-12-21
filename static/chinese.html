@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN" data-langs="en zh" data-default-lang="en" data-page-lang="zh"
+      data-lang-meta='{"en":{"bcp47":"en"},"zh":{"bcp47":"zh-CN"}}' data-language-paths='{"en":"../en/","zh":"../zh/"}'>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nyx 开发者指南</title>
+  <meta name="description" content="试用 Nyx 助手 SDK，启动本地应用，追溯 Chrono Harness 检查结果。">
+  <link rel="icon" href="../nyx.svg">
+  <link rel="stylesheet" href="../site-theme.css">
+  <script src="../assets/site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="#top"><img src="../nyx.svg" width="32" height="32" alt="">Nyx <span>Developers</span></a>
+      <nav aria-label="语言">
+        <a href="../en/" lang="en" hreflang="en" data-lang-set="en">English</a>
+        <a href="../zh/" lang="zh-CN" hreflang="zh" data-lang-set="zh" aria-current="page">中文</a>
+      </nav>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="index" aria-label="本页目录">
+      <strong>本页目录</strong>
+      <a href="#sdk">助手 SDK</a>
+      <a href="#app">应用模板</a>
+      <a href="#services">智能体与服务</a>
+      <a href="#harness">Chrono Harness</a>
+      <a href="#components">排查检查失败</a>
+      <a href="#examples">更多项目</a>
+    </nav>
+    <main id="main" tabindex="-1">
+      <h1>Nyx 开发者指南</h1>
+      <p class="intro">为现有网页接入助手，从模板创建应用，或在仓库中验证一次变更。</p>
+      <section id="sdk">
+        <h2>给网页添加助手</h2>
+        <p>在 SDK 免登录演示中切换工单筛选条件，观察列表变化。打开只读模式后再尝试修改，宿主应拒绝写入。自由对话需要 NyxID 授权。</p>
+        <div class="actions">
+          <a class="primary" href="https://chronoaiproject.github.io/nyx-assistant-sdk/zh/">打开 SDK 演示 <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/ChronoAIProject/nyx-assistant-sdk">接入指南</a>
+        </div>
+        <p>如果站点根路径已有 NyxID 服务代理，请把这段脚本加入 HTML。刷新后应出现助手按钮。</p>
+        <figure>
+          <figcaption>HTML <a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/releases/tag/v0.4.0">SDK v0.4.0</a></figcaption>
+          <pre><code>&lt;<b>script</b> defer
+  <i>src</i>=<em>"https://cdn.jsdelivr.net/gh/ChronoAIProject/nyx-assistant-sdk@v0.4.0/browser/nyx-widget.js"</em>
+  <i>data-proxy</i>=<em>"/"</em>&gt;&lt;/<b>script</b>&gt;</code></pre>
+        </figure>
+        <p>纯静态站点请将 <code>data-proxy</code> 改为 <code>data-nyxid</code>，值为你的 NyxID 服务地址。按钮未出现时先检查脚本加载状态。要在不改网页的情况下打开侧栏，可安装<a href="https://github.com/ChronoAIProject/nyx-assistant-browser-extensions">Chrome 扩展</a>。</p>
+      </section>
+      <section id="app">
+        <h2>启动全栈应用</h2>
+        <p>使用 <a href="https://github.com/ChronoAIProject/chrono-app-template">Chrono App Template</a> 建仓并克隆。安装 mise、含 Compose 和 Buildx 的 Docker、curl、jq 和 OpenSSL。启动 Docker，在项目根目录运行以下命令。</p>
+        <pre><code>mise trust
+mise run app-dev
+mise run app-dev check</code></pre>
+        <p>打开 <code>localhost:5173</code>。本地 NyxID 使用 3000 端口。检查覆盖登录、账号隔离和故障恢复。登录失败时先检查本地服务和端口。测试凭据仅保存在本机。停机时运行 <code>mise run app-dev down</code>。</p>
+        <p>只需发布静态文档时，使用 <a href="https://github.com/ChronoAIProject/chrono-pages-template">Chrono Pages Template</a>。</p>
+      </section>
+      <section id="services">
+        <h2>让智能体访问服务</h2>
+        <dl>
+          <div><dt><a href="https://github.com/ChronoAIProject/NyxID">NyxID</a></dt><dd>连接 API，向智能体授权目标服务。请求被拒绝时，核对已授予的权限范围。不要把凭据放进提示词。</dd></div>
+          <div><dt><a href="https://github.com/ChronoAIProject/nyx-llm-cli">Nyx LLM</a></dt><dd>安装后用 <code>nyx-llm status</code> 核对连接与模型，再启动本地编程客户端。</dd></div>
+          <div><dt><a href="https://github.com/ChronoAIProject/cma">CMA</a></dt><dd>启动托管智能体，跟踪第一条回复，每项服务请求单独授权。 <a href="https://github.com/ChronoAIProject/codex/releases">Codex 分支</a> 提供 CMA 专用构建。</dd></div>
+          <div><dt><a href="https://github.com/ChronoAIProject/Ornn">Ornn</a></dt><dd>通过 Alpha API 发布技能。可在 <a href="https://github.com/ChronoAIProject/nyx-skills">只读镜像</a> 查看公开技能，修改请回到 Ornn。</dd></div>
+        </dl>
+      </section>
+      <section id="harness">
+        <h2>用 Chrono Harness 验证变更</h2>
+        <p>新仓库使用 <a href="https://github.com/chrono-harness/chrono-harness-template">GitHub 模板</a>。已有项目通过 <a href="https://github.com/chrono-harness/chrono-harness-copier">Copier</a> 选择工具。审阅配置后，在已接入仓库的根目录运行以下命令。</p>
+        <pre><code>mise trust
+mise run harness-setup
+mise current
+mise run harness-check</code></pre>
+        <p>在主检出目录运行初始化可能安装定时工作树维护任务，请先查看模板选项。第三条命令显示版本，最后一条才按变更运行检查。请核对选中的单元和退出状态。</p>
+        <h3>试跑 Python 示例</h3>
+        <p>在 <a href="https://github.com/chrono-harness/chrono-harness-example/tree/513556204adaa449b505e98d38d459cd2532264b">示例仓库</a> 的本地副本中用 Python 3 运行以下命令。第一条去掉 <code>message.txt</code> 首尾空白，输出 <code>hello</code>。第二条应无输出，以状态 0 退出。</p>
+        <pre><code>python3 -B message.py
+python3 -B check.py</code></pre>
+        <p>如果结果不同，请比对文件内容、预期文本和实际输出。 <a href="https://github.com/ChronoAIProject/chrono-harness-examples-go">Go</a> 和 <a href="https://github.com/ChronoAIProject/chrono-harness-examples-mix">混合语言</a> 示例采用旧版 Runner，适合参考目录结构。当前接入步骤见 <a href="https://chrono-harness.github.io/chrono-harness-pages/zh/">Harness 指南</a>。</p>
+      </section>
+      <section id="components">
+        <h2>定位检查失败的原因</h2>
+        <p>先在原始报告中找到失败操作，核对提交、单元和运行次数，再决定是否重试。通过 <a href="https://github.com/chrono-harness/chrono-harness-main">组件索引</a> 区分组合发行清单和本机安装版本。</p>
+        <dl>
+          <div><dt>输入缺失</dt><dd><a href="https://github.com/chrono-harness/chrono-harness-spec">SPEC</a> · <a href="https://github.com/chrono-harness/chrono-harness-inputs">Inputs</a> · <a href="https://github.com/chrono-harness/chrono-harness-instructions">Instructions</a> · <a href="https://github.com/chrono-harness/chrono-harness-worktree">Worktree</a></dd></div>
+          <div><dt>选测范围异常</dt><dd><a href="https://github.com/chrono-harness/chrono-harness-judge-registration">Registration</a> · <a href="https://github.com/chrono-harness/chrono-harness-judge-filemap">FILEMAP</a> · <a href="https://github.com/chrono-harness/chrono-harness-judge-routes">Routes</a></dd></div>
+          <div><dt>策略与成本</dt><dd><a href="https://github.com/chrono-harness/chrono-harness-judge-mixed">Mixed</a> · <a href="https://github.com/chrono-harness/chrono-harness-judge-workflow">Workflow</a> · <a href="https://github.com/chrono-harness/chrono-harness-judge-cost">Cost</a></dd></div>
+          <div><dt>执行失败</dt><dd><a href="https://github.com/chrono-harness/chrono-harness-runner">Runner</a> · <a href="https://github.com/chrono-harness/chrono-harness-judge-projects">Projects</a> · <a href="https://github.com/chrono-harness/chrono-harness-diagnostics">Diagnostics</a> · <a href="https://github.com/chrono-harness/chrono-harness-cache">Cache</a></dd></div>
+          <div><dt>缺少 CI 结果</dt><dd><a href="https://github.com/chrono-harness/chrono-harness-pr">PR</a> · <a href="https://github.com/chrono-harness/chrono-harness-ci">CI</a> · <a href="https://github.com/chrono-harness/chrono-harness-judge-ci">CI judge</a></dd></div>
+          <div><dt>安装与发布</dt><dd><a href="https://github.com/chrono-harness/chrono-harness-host-bootstrap">Host Bootstrap</a> · <a href="https://github.com/chrono-harness/chrono-harness-distribution">Distribution</a> · <a href="https://github.com/chrono-harness/chrono-harness-host-release">Host Release</a></dd></div>
+          <div><dt>组件测试</dt><dd><a href="https://github.com/chrono-harness/chrono-harness-test-git">Git 测试替身</a> · <a href="https://github.com/chrono-harness/chrono-harness-identifiers">标识符历史</a>（现由 Runner 维护）</dd></div>
+        </dl>
+      </section>
+      <section id="examples">
+        <h2>更多项目</h2>
+        <dl>
+          <div><dt>事件溯源</dt><dd><a href="https://github.com/ChronoAIProject/chrono-kameo-es">Kameo ES</a> · <a href="https://chronoaiproject.github.io/chrono-kameo-es-pages/guide/zh/">订单演练</a>（v0.4.3 LTS）。请另行核对应用锁定的库版本。</dd></div>
+          <div><dt>设备与事件</dt><dd><a href="https://github.com/ChronoAIProject/nyx-homeassistant-node">Home Assistant</a> · <a href="https://github.com/ChronoAIProject/nyxid-esp-panel">ESP32-P4</a> · <a href="https://github.com/ChronoAIProject/video-event-monitor">视频事件监控</a></dd></div>
+          <div><dt>智能体工作流</dt><dd><a href="https://github.com/ChronoAIProject/talos">Talos 执行端</a> · <a href="https://github.com/ChronoAIProject/consensus-rnd">多智能体评审</a></dd></div>
+          <div><dt>实验性测试工具</dt><dd><a href="https://github.com/ChronoAIProject/fkst-hosted">FKST Hosted</a> · <a href="https://github.com/ChronoAIProject/fkst-packages-testing">测试包</a>（采用前核对迁移状态）</dd></div>
+          <div><dt>部署实例</dt><dd><a href="https://github.com/ChronoAIProject/chrono-metaverse">数字孪生应用</a> · <a href="https://github.com/ChronoAIProject/mathesis-images">Mathesis 镜像构建</a></dd></div>
+        </dl>
+      </section>
+      <footer><a href="https://github.com/ChronoAIProject/nyx-developer-pages">页面源码</a> <a href="https://github.com/ChronoAIProject/nyx-developer-pages/issues/new/choose">报告问题</a> <a href="#top">返回顶部 ↑</a></footer>
+    </main>
+  </div>
+</body>
+</html>

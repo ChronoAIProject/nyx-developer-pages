@@ -1,4 +1,18 @@
-# Chrono Pages Template
+# Nyx Developers
+
+[English guide](https://chronoaiproject.github.io/nyx-developer-pages/en/) · [中文指南](https://chronoaiproject.github.io/nyx-developer-pages/zh/) · [Roadmap](https://github.com/ChronoAIProject/nyx-developer-pages/issues/2)
+
+Start with the [Assistant SDK](https://github.com/ChronoAIProject/nyx-assistant-sdk) for an existing website, the [app template](https://github.com/ChronoAIProject/chrono-app-template) for a new service, or [Chrono Harness](https://github.com/chrono-harness/chrono-harness-main) to check repository changes.
+
+网站无法访问时，可以直接查阅[逐库清单与固定版本](https://github.com/ChronoAIProject/nyx-developer-pages/issues/1#issuecomment-7922143871)。[架构决定](https://github.com/ChronoAIProject/nyx-developer-pages/issues/3#issuecomment-7922176075)说明了版本、路径与恢复方法。
+
+## Maintain the guides
+
+Edit [English](static/english.html) and [中文](static/chinese.html) together. Keep section IDs aligned so a language change preserves the reader's place. The [Nyx mark](https://github.com/ChronoAIProject/NyxID/blob/cd3f4ea68f66fead0415f6f0382d7cc9fcd53e21/backend/assets/favicon.svg) comes from NyxID. Recheck each changed link against its owner's release or README and verify the first result in both languages.
+
+Follow [setup and verification](.chrono-harness/USAGE.md). With jq available, run `./tbook build site` and `./tbook serve`. Check the root, `en/` and `zh/` under the repository prefix. The publication hook reserves these routes for guides while all sample books are hidden.
+
+## Chrono Pages Template
 
 提交 Issue、PR 和创建工作分支前，请阅读 [贡献与协作规范](CONTRIBUTING.md)。
 
