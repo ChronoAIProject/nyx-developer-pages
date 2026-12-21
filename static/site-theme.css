@@ -1,1 +1,89 @@
-@import url("styles/chronoai.css");
+/* Nyx developer documentation */
+:root {
+  color-scheme: light;
+  --ink: #19181e;
+  --muted: #55545e;
+  --line: #e5e4e9;
+  --accent: #5829cb;
+  font: 100%/1.65 system-ui, sans-serif;
+  color: var(--ink);
+  scroll-padding-top: 5.5rem;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, h3, figure, dl, dd { margin: 0; }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-color: #b6a6e6; }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible { outline: 3px solid #12706c; outline-offset: 3px; }
+.skip { position: fixed; top: -5rem; z-index: 3; background: white; padding: .6rem; }
+.skip:focus { top: 1rem; left: 1rem; }
+header { background: white; position: sticky; top: 0; z-index: 1; border-bottom: 1px solid var(--line); }
+.bar, .layout { width: min(100% - 3rem, 70rem); margin-inline: auto; }
+.bar, .brand, .bar nav, .actions, footer { display: flex; align-items: center; }
+.bar { min-height: 4.5rem; justify-content: space-between; }
+.brand, nav a { text-decoration: none; color: var(--ink); }
+.brand { font-size: 1.25rem; font-weight: 750; gap: .4rem; }
+.brand img { margin-right: .2rem; }
+.brand span { font-weight: 450; color: var(--muted); }
+.bar nav { gap: 1rem; font-size: .9rem; }
+.bar nav a { padding-block: .6rem; }
+[aria-current], nav a:hover { color: var(--accent); }
+[aria-current] { font-weight: 700; }
+
+.layout { display: grid; grid-template-columns: 14rem minmax(0, 48rem); gap: 5rem; padding: 3.25rem 0; }
+.index { align-self: start; position: sticky; top: 7rem; font-size: .93rem; }
+.index strong { display: block; margin-bottom: .8rem; }
+.index a { display: block; border-left: 2px solid var(--line); padding: .45rem 0 .45rem 1rem; color: var(--muted); }
+.index a:hover, .index a:focus-visible { color: var(--accent); border-color: var(--accent); }
+section { margin-top: 2.25rem; border-top: 1px solid var(--line); padding-top: 2rem; }
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+h1 { font-size: 2.5rem; }
+h2 { font-size: 1.7rem; }
+h3 { margin-top: 1.75rem; font-size: 1.2rem; }
+p, dl { color: #41404a; }
+.intro { font-size: 1.14rem; color: var(--muted); }
+.actions, footer { gap: .75rem 1.4rem; flex-wrap: wrap; font-size: .94rem; font-weight: 550; }
+.actions { margin-bottom: 1.6rem; }
+.primary { padding: .6rem .95rem; border-radius: 6px; color: white; background: var(--accent); text-decoration: none; }
+.primary:hover { background: #40199c; }
+.primary span { margin-left: .45rem; }
+
+code, figcaption { font: .9rem/1.65 ui-monospace, monospace; }
+p code, dd code { background: #f2f1f5; color: #312c40; padding: .1rem .24rem; overflow-wrap: anywhere; }
+figure, pre { border-radius: 8px; color: #faf9fe; background: #201f28; }
+figcaption { border-bottom: 1px solid #403e4b; padding: .65rem 1.25rem; }
+figcaption a { color: #dbccff; float: right; }
+pre { margin: 1rem 0; padding: 1.2rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+figure pre { margin: 0; }
+pre b { color: #ddb9ff; }
+pre i { color: #9cdcfb; font-style: normal; }
+pre em { color: #9aebce; font-style: normal; }
+
+dl { margin-top: 1rem; }
+dl div { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding-block: 1rem; }
+dl div + div { border-top: 1px solid var(--line); }
+dt { font-weight: 650; }
+dd a { display: inline-block; }
+footer { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1.5rem; }
+footer a:last-child { margin-left: auto; }
+
+@media (max-width: 56rem) {
+  .layout { display: block; max-width: 46rem; padding-top: 1.5rem; }
+  .index { position: static; display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin-bottom: 2rem; }
+  .index strong { display: none; }
+  .index a { padding: .25rem 0; border: none; color: var(--accent); }
+  h1 { font-size: 2rem; }
+}
+@media (max-width: 36rem) {
+  .brand { font-size: 1rem; gap: .25rem; }
+  .brand img { width: 26px; height: 26px; }
+  .bar, .layout { width: calc(100% - 2rem); }
+  .bar { min-height: 3.8rem; }
+  .bar nav { gap: .6rem; font-size: .85rem; }
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.4rem; }
+  dl div { grid-template-columns: 1fr; gap: .4rem; }
+  pre { padding: .95rem; }
+  .intro { font-size: 1rem; }
+  footer a:last-child { margin-left: 0; }
+}

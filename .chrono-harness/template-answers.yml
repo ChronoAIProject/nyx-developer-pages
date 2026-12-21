@@ -85,7 +85,7 @@ portable_guides: false
 project_guide: ''
 publisher_workflow: Release
 release_plan: {}
-repository: "ChronoAIProject/chrono-pages-template"
+repository: "ChronoAIProject/nyx-developer-pages"
 required_check: Check
 roadmap_actions_lock: false
 rust_contracts: false
