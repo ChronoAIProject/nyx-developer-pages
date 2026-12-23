@@ -1,10 +1,10 @@
 # Nyx Developers
 
-[English guide](https://chronoaiproject.github.io/nyx-developer-pages/en/) · [中文指南](https://chronoaiproject.github.io/nyx-developer-pages/zh/) · [Roadmap](https://github.com/ChronoAIProject/nyx-developer-pages/issues/2)
+[English guide](https://chronoaiproject.github.io/nyx-developer-pages/en/) · [中文指南](https://chronoaiproject.github.io/nyx-developer-pages/zh/) · [Roadmap](https://github.com/ChronoAIProject/nyx-developer-pages/issues/10)
 
-Start with the [Assistant SDK](https://github.com/ChronoAIProject/nyx-assistant-sdk) for an existing website, the [app template](https://github.com/ChronoAIProject/chrono-app-template) for a new service, or [Chrono Harness](https://github.com/chrono-harness/chrono-harness-main) to check repository changes.
+Build on Nyx. [Add NyxID sign-in](https://chronoaiproject.github.io/nyx-developer-pages/en/#login), [connect agents to APIs](https://chronoaiproject.github.io/nyx-developer-pages/en/#services), [run a task on CMA](https://chronoaiproject.github.io/nyx-developer-pages/en/#cma) or [embed Nyx Assistant](https://chronoaiproject.github.io/nyx-developer-pages/en/#sdk). Each guide shows how to check the result and recover from a failure.
 
-网站无法访问时，可以直接查阅[逐库清单与固定版本](https://github.com/ChronoAIProject/nyx-developer-pages/issues/1#issuecomment-7922143871)。[架构决定](https://github.com/ChronoAIProject/nyx-developer-pages/issues/3#issuecomment-7922176075)说明了版本、路径与恢复方法。
+为应用[接入 NyxID 登录](https://chronoaiproject.github.io/nyx-developer-pages/zh/#login)、[让智能体调用 API](https://chronoaiproject.github.io/nyx-developer-pages/zh/#services)、[在 CMA 运行任务](https://chronoaiproject.github.io/nyx-developer-pages/zh/#cma)，或[在网页嵌入 Nyx 助手](https://chronoaiproject.github.io/nyx-developer-pages/zh/#sdk)。每份指南都提供结果核验和故障处理方法。
 
 ## Maintain the guides
 
