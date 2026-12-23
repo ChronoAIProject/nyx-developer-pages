@@ -19,8 +19,8 @@ en = "Nyx Developers"
 zh = "Nyx 开发者中心"
 
 [site.tagline]
-en = "Build Nyx apps, connect agents and verify changes with Chrono Harness"
-zh = "开发 Nyx 应用、接入智能体，用 Chrono Harness 验证变更"
+en = "Integrate NyxID sign-in, connect APIs, run agents on CMA and embed Nyx Assistant"
+zh = "接入 NyxID 登录与 API，使用 CMA 运行智能体，为网页添加 Nyx 助手"
 
 [trureturing]
 repo = "the-omega-institute/trureturing"
