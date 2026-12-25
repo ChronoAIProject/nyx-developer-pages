@@ -46,10 +46,13 @@
         <strong>Embed Nyx Assistant</strong><span>Filter tickets and test read-only mode</span>
       </a>
     </nav>
-    <div class="more">
-      <a href="#app">Start from the app template</a>
-      <a href="#skills">Publish a skill</a>
-    </div>
+    <nav class="more" aria-label="Projects and tools">
+      <a href="#app">Start a new app</a>
+      <a href="#skills">Publish or find skills</a>
+      <a href="#engineering">Set up checks and docs</a>
+      <a href="#rust">Run a Rust order</a>
+      <a href="#tools">Sidebar, scenes and model CLI</a>
+    </nav>
 
     <section id="login" tabindex="-1">
       <div>
@@ -65,9 +68,13 @@
         <pre><code>redirect_uri  <b>http://localhost:4173/auth/callback</b>
 scope         <b>openid profile email</b>
 flow          <b>Authorization Code + PKCE</b></code></pre>
+        <h3>Choose a matching pair of React packages</h3>
+        <p>For a basic redirect, follow the <a href="https://github.com/ChronoAIProject/NyxID/blob/1d08348867702358c6e95c4eb0dcc209e3a0eb48/sdk/oauth-react/README.md#install">sign-in guide</a>. Install both npm packages and check that <code>useNyxID().loginWithRedirect</code> type-checks.</p>
+        <pre><code>npm install @nyxids/oauth-react@0.1.0 @nyxids/oauth-core@0.1.0</code></pre>
+        <p>To read tokens or refresh a session, follow the <a href="https://github.com/ChronoAIProject/NyxID/blob/1d08348867702358c6e95c4eb0dcc209e3a0eb48/sdk/oauth-core/README.md#install">workspace instructions</a> to build and install both 0.9.0 packages. If the types lack <code>getAccessToken()</code>, check which Core version the React binding resolves in your lockfile.</p>
         <details>
           <summary>Run the React demo locally</summary>
-          <p>Start NyxID on port 3001. From the NyxID repository root, build the 0.9.0 workspace. The npm 0.1.0 packages lack the demo’s <code>getAccessToken()</code> method.</p>
+          <p>Start NyxID on port 3001. From the NyxID repository root, build the 0.9.0 workspace.</p>
           <pre><code>cd sdk
 npm ci &amp;&amp; npm run build
 cp demo-react/.env.example demo-react/.env</code></pre>
@@ -108,7 +115,7 @@ cp demo-react/.env.example demo-react/.env</code></pre>
     <section id="cma" tabindex="-1">
       <div>
         <h2>Run a task on CMA</h2>
-        <p>Choose who starts the work. Check the account’s connections, capacity and usage limits before launching a hosted agent.</p>
+        <p>Use the <a href="https://github.com/ChronoAIProject/cma#public-interfaces">public interface guide</a> to choose who starts the work. Check the account’s connections, capacity and usage limits before launching a hosted agent.</p>
         <a class="action" href="https://cma.nyxid.ai/openapi.json">Agent Manager OpenAPI</a>
       </div>
       <div>
@@ -158,7 +165,14 @@ Idempotency-Key: &lt;message-key&gt;
         <p>For the official relay, add this script to your HTML. A button should appear after reload. Live chat needs NyxID authorization and can use the account’s model credits. It has its own session, separate from CMA.</p>
         <pre><code>&lt;<b>script</b> defer
   src="https://cdn.jsdelivr.net/gh/ChronoAIProject/nyx-assistant-sdk@v0.4.0/browser/nyx-widget.js"&gt;&lt;/<b>script</b>&gt;</code></pre>
-        <p>If the button is missing, check whether the script loaded. See the <a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/tree/v0.4.0">v0.4.0 integration guide</a> and <a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/releases/tag/v0.4.0">release files</a>. For an existing Chrome sidebar, expose selected actions through the <a href="https://chronoaiproject.github.io/nyx-assistant-browser-extensions/en/#website-api">website API</a>.</p>
+        <p>If the button is missing, check whether the script loaded. Once it appears, use the <a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/tree/v0.4.0">v0.4.0 integration guide</a> to check the site origin, relay configuration and user authorization.</p>
+        <details>
+          <summary>Embedding the assistant in an existing chat panel?</summary>
+          <p>Use the <a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/releases/tag/v0.4.0">GitHub Release tarball</a> and omit the script above. npm installs from the URL here. Looking up the package by name fails.</p>
+          <pre><code>npm install https://github.com/ChronoAIProject/nyx-assistant-sdk/releases/download/v0.4.0/chronoai-nyx-assistant-sdk-0.4.0.tgz</code></pre>
+          <p>Import <code>NyxAssistantElement</code> from <code>@chronoai/nyx-assistant-sdk/widget</code>. Register <code>nyx-assistant</code> once. Set the connection options and <code>layout="embedded"</code> before mounting. Check for a single assistant inside the panel and register tools on <code>nyx-ready</code>. If the import fails, check whether the locked version exports <code>./widget</code>.</p>
+        </details>
+        <p>Already using the Chrome sidebar? <a href="#tools">Expose selected website actions</a>.</p>
       </div>
     </section>
 
@@ -175,16 +189,73 @@ Idempotency-Key: &lt;message-key&gt;
 <b>mise</b> run app-dev
 <b>mise</b> run app-dev check</code></pre>
         <p>Open <code>localhost:5173</code>. Check sign-in and isolation between the two local accounts. If startup fails, check Docker and ports 5173 and 3000. Stop with <code>mise run app-dev down</code>.</p>
-        <h3>Publish and verify</h3>
+        <h3>Reproduce an existing installation</h3>
+        <p>Check your own lockfiles first, then open the documentation at the resolved commits. For example, the <a href="https://github.com/ChronoAIProject/chrono-app-template/tree/1ee40931583c5269027fdd49fc7db30919f524ad">template at 1ee4093</a> uses two different releases.</p>
+        <ul>
+          <li>The <code>resolved</code> entry in <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/1ee40931583c5269027fdd49fc7db30919f524ad/web/package-lock.json#L34-L36">web/package-lock.json</a> points to <a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/tree/ec9dd41ca14939a8bbf477fde16c34e1fa84fcf2">Assistant v0.3.0</a>. Check the imports in <code>Assistant.tsx</code> against that version.</li>
+          <li>The <code>source</code> entry in <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/1ee40931583c5269027fdd49fc7db30919f524ad/api/Cargo.lock#L518-L520">api/Cargo.lock</a> points to <a href="https://github.com/ChronoAIProject/chrono-kameo-es/tree/3aff54898c949289df2624ac531b21a242eb3276">Kameo v0.5.1</a>. Use that version to check recovery in <code>replay_bridge.rs</code>.</li>
+        </ul>
+        <h3>Publish if you have deployment access</h3>
         <p>Run <b>Publish Nyx app</b> in GitHub Actions. Follow the run summary with an authorized account. Check for <code>phase: ready</code>, then open the returned URL. For failed rollouts, follow the <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/1ee40931583c5269027fdd49fc7db30919f524ad/infra/chrono-cd/README.md">deployment and rollback guide</a>.</p>
       </div>
     </section>
 
     <section id="skills" tabindex="-1">
-      <div><h2>Publish a skill</h2></div>
+      <div><h2>Publish or find skills</h2></div>
       <div>
-        <p>Use <a href="https://github.com/ChronoAIProject/Ornn#quickstart">Ornn</a> with NyxID authorization to publish a version. Retrieve it in another environment and check the version and behavior. The API is in alpha. The <a href="https://github.com/ChronoAIProject/Ornn/tree/88f2d786cc4d6f15b2077d39633eaa9261783b0f/sdk">SDKs</a> are available from source.</p>
+        <p>Use <a href="https://github.com/ChronoAIProject/Ornn#quickstart">Ornn</a> with NyxID authorization to publish a version. Retrieve it in another environment and check the version and behavior.</p>
+        <p>The API is in alpha. Follow the <a href="https://github.com/ChronoAIProject/Ornn/blob/88f2d786cc4d6f15b2077d39633eaa9261783b0f/docs/SDK_PUBLISHING.md#pre-publish-install">source installation guide</a> at one commit. For TypeScript, link the local package with Bun from <code>sdk/typescript</code>. For Python, run <code>pip install -e ./sdk/python</code> from the repository root.</p>
+        <p>In either client, use <code>request("GET", "/skills/{guid}")</code> with the identifier of a skill you can read. Check <code>guid</code> and <code>version</code> against the <a href="https://github.com/ChronoAIProject/Ornn/blob/88f2d786cc4d6f15b2077d39633eaa9261783b0f/ornn-api/src/openapi/paths/skillsCrud.ts#L221-L305">response schema</a>. The <code>id</code> field in older examples may be missing. On a 404, check the identifier and read permissions.</p>
         <p>Find public skills in the <a href="https://github.com/ChronoAIProject/nyx-skills">read-only mirror</a>. If a skill is missing, check its visibility in Ornn. Installing a skill grants no service permissions.</p>
+      </div>
+    </section>
+
+    <section id="engineering" tabindex="-1">
+      <div>
+        <h2>Project checks and docs</h2>
+        <p>Keep your existing repository layout. If you only need a docs site, start with the site template.</p>
+        <a class="action" href="https://chrono-harness.github.io/chrono-harness-pages/en/#start">Chrono Harness quickstart</a>
+      </div>
+      <div>
+        <h3>Add engineering checks</h3>
+        <p>Create and clone a new repository with the <a href="https://github.com/chrono-harness/chrono-harness-template">Harness Template</a>. For an existing repository, save your changes and select the tools you need with <a href="https://github.com/chrono-harness/chrono-harness-copier#add-the-template">Copier</a>. Both paths require Git and mise. Copier also needs uv.</p>
+        <p>Review the configuration. If you trust it, run these commands at the repository root. Compare the installed versions with the tools you selected.</p>
+        <pre><code>mise trust
+mise run harness-setup
+mise current</code></pre>
+        <p>Missing a tool? Check the choices in <code>.chrono-harness/template-answers.yml</code> and the installation log. For changes to a component, find its maintainer in the <a href="https://github.com/chrono-harness/chrono-harness-main#component-ownership">ownership table</a>.</p>
+        <h3>Publish bilingual docs</h3>
+        <p>Start a new site with the <a href="https://github.com/ChronoAIProject/chrono-pages-template">Pages Template</a>. In an existing tbook repository, <a href="https://github.com/ChronoAIProject/chrono-pages-template/blob/main/docs/layer-chrono-pages/README.md">install the site layer</a> and select the homepage in your own <code>site.toml</code>. Follow the <a href="https://chronoaiproject.github.io/chrono-pages-template/en/project/guide/#sdk">mount example</a> to generate SDK docs before building the site. If <code>/&lt;repo&gt;/sdk/</code> fails to load, check the mounted directory for an index page.</p>
+      </div>
+    </section>
+
+    <section id="rust" tabindex="-1">
+      <div>
+        <h2>Run your first order in Rust</h2>
+        <a class="action" href="https://chronoaiproject.github.io/chrono-kameo-es-pages/guide/en/#quickstart">Kameo order guide</a>
+      </div>
+      <div>
+        <p>For the long-term support guide, check out <code>v0.4.3</code> and run <code>cargo run --locked --example order</code> at the library root. Expect <code>Accepted revision 1</code> in memory. If the example is missing, check the tag and working directory.</p>
+        <p>For newer features, read the migration notes for <a href="https://github.com/ChronoAIProject/chrono-kameo-es/releases/tag/v0.7.0">feature release v0.7.0</a> and use the API at the same tag. For an existing service, check the <a href="#app">app lockfile</a> first. The <a href="https://chronoaiproject.github.io/chrono-kameo-es-pages/guide/en/cluster/">two-node exercise</a> has its own pinned commit and MongoDB setup.</p>
+      </div>
+    </section>
+
+    <section id="tools" tabindex="-1">
+      <div><h2>Sidebar, scenes and model CLI</h2></div>
+      <div>
+        <h3>Connect a website to the Chrome sidebar</h3>
+        <p>Try <code>get_release</code> in the <a href="https://chronoaiproject.github.io/nyx-assistant-browser-extensions/en/#website-api">website API example</a>. Extension v0.5.0 bundles Assistant v0.2.0. The site uses version 1 of <code>window.nyxPageAPI</code>. The site session controls what the user can read. The user must also select and enable actions in the current tab, then enable them again after switching tabs or reloading.</p>
+        <h3>Check a Metaverse scene locally</h3>
+        <p>Check out the entire <a href="https://github.com/ChronoAIProject/chrono-metaverse/tree/631f482cc35c04a72997c3ca4ae2de81e08ed676">Metaverse repository</a> and start at its root. Use a Node.js build that runs TypeScript directly, version 22.18 or later. Keep both empty arguments to start with an empty local scene.</p>
+        <pre><code>npm ci --prefix sdk/typescript
+npm run build --prefix sdk/typescript
+cd scenes/marina-bay
+npm run build -- --plot ''
+npm run check -- --plot '' --json</code></pre>
+        <p>At this commit, both <code>out/result.json</code> and the check should show 671 operations. Look for <code>ok: true</code>. If loading <code>main.ts</code> fails with <code>ERR_UNKNOWN_FILE_EXTENSION</code>, switch to a Node.js build with native TypeScript support (tested with 22.24.0) and repeat from the first step.</p>
+        <p>This local check leaves the scene unpublished and cannot verify remote plot boundaries. The <a href="https://github.com/ChronoAIProject/chrono-metaverse/blob/631f482cc35c04a72997c3ca4ae2de81e08ed676/web/package.json">web app</a> separately uses Assistant v0.1.0.</p>
+        <h3>Check local model settings</h3>
+        <p>Choose a release for your platform in the <a href="https://github.com/ChronoAIProject/nyx-llm-cli">Nyx LLM CLI guide</a>. After installation, run <code>nyx-llm status</code> to check the configuration. If a model is unavailable, check account access, trial limits and remaining credits.</p>
       </div>
     </section>
 

@@ -46,10 +46,13 @@
         <strong>在网页嵌入 Nyx 助手</strong><span>筛选工单，验证只读模式能否拒绝修改</span>
       </a>
     </nav>
-    <div class="more">
+    <nav class="more" aria-label="项目与工具">
       <a href="#app">从模板新建应用</a>
-      <a href="#skills">发布技能</a>
-    </div>
+      <a href="#skills">发布或取用技能</a>
+      <a href="#engineering">接入工程工具与发布文档</a>
+      <a href="#rust">运行 Rust 订单示例</a>
+      <a href="#tools">侧栏、场景与模型 CLI</a>
+    </nav>
 
     <section id="login" tabindex="-1">
       <div>
@@ -65,9 +68,13 @@
         <pre><code>redirect_uri  <b>http://localhost:4173/auth/callback</b>
 scope         <b>openid profile email</b>
 flow          <b>Authorization Code + PKCE</b></code></pre>
+        <h3>为 React 选择配套的包</h3>
+        <p>只需跳转登录时，按<a href="https://github.com/ChronoAIProject/NyxID/blob/1d08348867702358c6e95c4eb0dcc209e3a0eb48/sdk/oauth-react/README.md#install">基础登录指南</a>安装两个 npm 包，先确认 <code>useNyxID().loginWithRedirect</code> 能通过类型检查。</p>
+        <pre><code>npm install @nyxids/oauth-react@0.1.0 @nyxids/oauth-core@0.1.0</code></pre>
+        <p>需要读令牌或刷新会话时，按<a href="https://github.com/ChronoAIProject/NyxID/blob/1d08348867702358c6e95c4eb0dcc209e3a0eb48/sdk/oauth-core/README.md#install">工作区安装步骤</a>同时构建并安装两个 0.9.0 包。若类型中缺少 <code>getAccessToken()</code>，检查锁文件中 React 绑定实际解析到的 Core 版本。</p>
         <details>
           <summary>在本地运行 React 示例</summary>
-          <p>在 3001 端口启动 NyxID。在 NyxID 仓库根目录执行以下命令，构建 0.9.0 工作区。npm 的 0.1.0 包缺少示例调用的 <code>getAccessToken()</code> 方法。</p>
+          <p>在 3001 端口启动 NyxID。在 NyxID 仓库根目录执行以下命令，构建 0.9.0 工作区。</p>
           <pre><code>cd sdk
 npm ci &amp;&amp; npm run build
 cp demo-react/.env.example demo-react/.env</code></pre>
@@ -108,7 +115,7 @@ cp demo-react/.env.example demo-react/.env</code></pre>
     <section id="cma" tabindex="-1">
       <div>
         <h2>在 CMA 运行任务</h2>
-        <p>先确定谁发起任务。启动云端智能体前，检查对应账号的服务连接、可用容量和用量限制。</p>
+        <p>先按<a href="https://github.com/ChronoAIProject/cma#public-interfaces">公共接口指南</a>确定谁发起任务。启动云端智能体前，检查对应账号的服务连接、可用容量和用量限制。</p>
         <a class="action" href="https://cma.nyxid.ai/openapi.json">Agent Manager OpenAPI</a>
       </div>
       <div>
@@ -158,7 +165,14 @@ Idempotency-Key: &lt;message-key&gt;
         <p>使用官方中继时，将以下脚本加入 HTML。刷新后应出现助手按钮。真实对话需要 NyxID 授权，可能消耗账号的模型额度。助手的会话与 CMA 会话相互独立。</p>
         <pre><code>&lt;<b>script</b> defer
   src="https://cdn.jsdelivr.net/gh/ChronoAIProject/nyx-assistant-sdk@v0.4.0/browser/nyx-widget.js"&gt;&lt;/<b>script</b>&gt;</code></pre>
-        <p>如果按钮没有出现，先检查脚本是否加载。参阅 <a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/tree/v0.4.0">v0.4.0 接入指南</a>和<a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/releases/tag/v0.4.0">发行文件</a>。如果用户已使用 Chrome 侧栏，可通过<a href="https://chronoaiproject.github.io/nyx-assistant-browser-extensions/#website-api">网站 API</a> 开放指定操作。</p>
+        <p>没有按钮时先检查脚本是否加载。按钮出现后，仍需按 <a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/tree/v0.4.0">v0.4.0 接入指南</a>核对站点来源、转发配置和用户授权。</p>
+        <details>
+          <summary>已有聊天面板，想把助手挂到指定位置？</summary>
+          <p>改用 <a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/releases/tag/v0.4.0">GitHub Release 的 tgz</a>，不要同时加载上面的脚本。npm 在这里按 URL 安装，按包名查找会失败。</p>
+          <pre><code>npm install https://github.com/ChronoAIProject/nyx-assistant-sdk/releases/download/v0.4.0/chronoai-nyx-assistant-sdk-0.4.0.tgz</code></pre>
+          <p>从 <code>@chronoai/nyx-assistant-sdk/widget</code> 导入 <code>NyxAssistantElement</code>，只注册一次 <code>nyx-assistant</code>。设好连接参数和 <code>layout="embedded"</code> 再挂载。确认面板内只出现一个助手，收到 <code>nyx-ready</code> 后注册工具。若导入失败，先查锁定版本是否导出 <code>./widget</code>。</p>
+        </details>
+        <p>用户已经有 Chrome 侧栏时，直接<a href="#tools">开放网站操作</a>即可。</p>
       </div>
     </section>
 
@@ -175,16 +189,73 @@ Idempotency-Key: &lt;message-key&gt;
 <b>mise</b> run app-dev
 <b>mise</b> run app-dev check</code></pre>
         <p>打开 <code>localhost:5173</code>，用两个本地账号登录，检查数据是否隔离。启动失败时检查 Docker 及端口 5173 和 3000。用 <code>mise run app-dev down</code> 停机。</p>
-        <h3>发布并回查</h3>
+        <h3>复现已有应用的版本</h3>
+        <p>先查自己项目的锁文件，再打开同一提交的说明。以模板 <a href="https://github.com/ChronoAIProject/chrono-app-template/tree/1ee40931583c5269027fdd49fc7db30919f524ad">1ee4093</a> 为例，两个依赖分别来自不同的发行。</p>
+        <ul>
+          <li><a href="https://github.com/ChronoAIProject/chrono-app-template/blob/1ee40931583c5269027fdd49fc7db30919f524ad/web/package-lock.json#L34-L36">web/package-lock.json</a> 的 <code>resolved</code> 指向<a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/tree/ec9dd41ca14939a8bbf477fde16c34e1fa84fcf2">助手 v0.3.0</a>。按这个版本核对 <code>Assistant.tsx</code> 的导入。</li>
+          <li><a href="https://github.com/ChronoAIProject/chrono-app-template/blob/1ee40931583c5269027fdd49fc7db30919f524ad/api/Cargo.lock#L518-L520">api/Cargo.lock</a> 的 <code>source</code> 指向 <a href="https://github.com/ChronoAIProject/chrono-kameo-es/tree/3aff54898c949289df2624ac531b21a242eb3276">Kameo v0.5.1</a>。按这个版本核对 <code>replay_bridge.rs</code> 的恢复逻辑。</li>
+        </ul>
+        <h3>有部署权限时再发布</h3>
         <p>在 GitHub Actions 运行 <b>Publish Nyx app</b>。用已授权的账号按运行摘要操作，确认 <code>phase: ready</code>，再打开返回的网址。发布失败时参阅<a href="https://github.com/ChronoAIProject/chrono-app-template/blob/1ee40931583c5269027fdd49fc7db30919f524ad/infra/chrono-cd/README.zh.md">部署与回滚指南</a>。</p>
       </div>
     </section>
 
     <section id="skills" tabindex="-1">
-      <div><h2>发布技能</h2></div>
+      <div><h2>发布或取用技能</h2></div>
       <div>
-        <p>用 NyxID 授权后在 <a href="https://github.com/ChronoAIProject/Ornn#quickstart">Ornn</a> 发布技能版本。在另一环境中取回技能，核对版本并验证行为。目前 API 处于 alpha 阶段，可从源码使用 <a href="https://github.com/ChronoAIProject/Ornn/tree/88f2d786cc4d6f15b2077d39633eaa9261783b0f/sdk">SDK</a>。</p>
+        <p>用 NyxID 授权后在 <a href="https://github.com/ChronoAIProject/Ornn#quickstart">Ornn</a> 发布技能版本。在另一环境中取回技能，核对版本并验证行为。</p>
+        <p>API 处于 alpha 阶段。先按<a href="https://github.com/ChronoAIProject/Ornn/blob/88f2d786cc4d6f15b2077d39633eaa9261783b0f/docs/SDK_PUBLISHING.md#pre-publish-install">源码安装指南</a>检出同一提交。TypeScript 在 <code>sdk/typescript</code> 用 Bun 链接本地包，Python 在仓库根目录运行 <code>pip install -e ./sdk/python</code>。</p>
+        <p>两种客户端都可以用 <code>request("GET", "/skills/{guid}")</code> 读取有权访问的技能。把占位符换成实际标识，按<a href="https://github.com/ChronoAIProject/Ornn/blob/88f2d786cc4d6f15b2077d39633eaa9261783b0f/ornn-api/src/openapi/paths/skillsCrud.ts#L221-L305">响应定义</a>核对 <code>guid</code> 和 <code>version</code>。旧示例的 <code>id</code> 可能缺失。遇到 404 时，检查标识和读取权限。</p>
         <p>在<a href="https://github.com/ChronoAIProject/nyx-skills">只读镜像</a>中查找公开技能。找不到时检查 Ornn 中的可见性设置。安装技能不会授予服务访问权限。</p>
+      </div>
+    </section>
+
+    <section id="engineering" tabindex="-1">
+      <div>
+        <h2>工程工具与文档站</h2>
+        <p>仓库已有代码时可以保留现有结构。只需发布文档时，直接从站点模板开始。</p>
+        <a class="action" href="https://chrono-harness.github.io/chrono-harness-pages/zh/#start">Chrono Harness 快速开始</a>
+      </div>
+      <div>
+        <h3>给仓库加上工程检查</h3>
+        <p>新仓从 <a href="https://github.com/chrono-harness/chrono-harness-template">Harness Template</a> 创建并克隆。已有仓先保存改动，再用 <a href="https://github.com/chrono-harness/chrono-harness-copier#add-the-template">Copier</a> 选取需要的工具。两种方式都需要 Git 和 mise，Copier 另需 uv。</p>
+        <p>检查配置并确认可信后，在仓库根目录安装。用最后一行的版本清单核对所选工具。</p>
+        <pre><code>mise trust
+mise run harness-setup
+mise current</code></pre>
+        <p>缺少工具时，先看 <code>.chrono-harness/template-answers.yml</code> 的选择和安装日志。要修改组件时，查<a href="https://github.com/chrono-harness/chrono-harness-main#component-ownership">组件职责表</a>找到维护仓。</p>
+        <h3>发布双语文档</h3>
+        <p>新站用 <a href="https://github.com/ChronoAIProject/chrono-pages-template">Pages Template</a>。已有 tbook 书库可单独<a href="https://github.com/ChronoAIProject/chrono-pages-template/blob/main/docs/layer-chrono-pages/README.md">安装站点层</a>，在自己的 <code>site.toml</code> 中选择首页。按<a href="https://chronoaiproject.github.io/chrono-pages-template/zh/project/guide/#sdk">挂载示例</a>先生成 SDK 文档，再构建站点。若 <code>/&lt;repo&gt;/sdk/</code> 打不开，检查挂载目录里是否已有首页。</p>
+      </div>
+    </section>
+
+    <section id="rust" tabindex="-1">
+      <div>
+        <h2>用 Rust 运行第一笔订单</h2>
+        <a class="action" href="https://chronoaiproject.github.io/chrono-kameo-es-pages/guide/zh/#quickstart">打开 Kameo 订单指南</a>
+      </div>
+      <div>
+        <p>跟随长期支持版指南时，检出 <code>v0.4.3</code>，在库根目录运行 <code>cargo run --locked --example order</code>。内存示例应输出 <code>Accepted revision 1</code>。找不到示例时先核对标签和当前目录。</p>
+        <p>需要新功能时，从<a href="https://github.com/ChronoAIProject/chrono-kameo-es/releases/tag/v0.7.0">功能版 v0.7.0 的发行说明</a>查迁移步骤，使用同一标签的 API。维护旧服务时先查<a href="#app">应用锁文件</a>。<a href="https://chronoaiproject.github.io/chrono-kameo-es-pages/guide/zh/cluster/">双节点演练</a>另有固定提交和 MongoDB 环境。</p>
+      </div>
+    </section>
+
+    <section id="tools" tabindex="-1">
+      <div><h2>侧栏、场景与模型 CLI</h2></div>
+      <div>
+        <h3>让 Chrome 侧栏调用网站</h3>
+        <p>用<a href="https://chronoaiproject.github.io/nyx-assistant-browser-extensions/#website-api">网站 API 示例</a>的 <code>get_release</code> 查看版本。扩展 v0.5.0 内置助手 v0.2.0，网页用 <code>window.nyxPageAPI</code> 协议 1。网站会话决定能读取什么。用户还需在当前标签勾选并启用操作，切换标签或刷新后须重新启用。</p>
+        <h3>在本地检查 Metaverse 场景</h3>
+        <p>完整检出 <a href="https://github.com/ChronoAIProject/chrono-metaverse/tree/631f482cc35c04a72997c3ca4ae2de81e08ed676">Metaverse 源码</a>，从仓库根目录运行。选用能直接运行 TypeScript 的 Node.js 22.18 或更高版本。保留两个空参数，在本地用空场景起步。</p>
+        <pre><code>npm ci --prefix sdk/typescript
+npm run build --prefix sdk/typescript
+cd scenes/marina-bay
+npm run build -- --plot ''
+npm run check -- --plot '' --json</code></pre>
+        <p>在这个提交上，<code>out/result.json</code> 和检查结果都应包含 671 条操作，且检查返回 <code>ok: true</code>。若加载 <code>main.ts</code> 时报 <code>ERR_UNKNOWN_FILE_EXTENSION</code>，换用支持直接加载 TypeScript 的版本（本例用 22.24.0），从第一步重建。</p>
+        <p>本地检查不会发布场景，也无法验证远端地块边界。<a href="https://github.com/ChronoAIProject/chrono-metaverse/blob/631f482cc35c04a72997c3ca4ae2de81e08ed676/web/package.json">网页助手</a>单独使用 v0.1.0。</p>
+        <h3>查看本机模型配置</h3>
+        <p>按 <a href="https://github.com/ChronoAIProject/nyx-llm-cli">Nyx LLM CLI 指南</a>选择适合本机的发行文件。安装后用 <code>nyx-llm status</code> 核对配置。若模型不可用，另查账号授权、试用范围和剩余额度。</p>
       </div>
     </section>
 

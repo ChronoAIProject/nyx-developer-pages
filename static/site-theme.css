@@ -77,6 +77,7 @@ p { color: #393748; margin-top: .65rem; }
 .tasks a::after { content: "↘"; color: var(--accent); font-size: 1.35rem; line-height: 1; }
 .tasks a:is(:hover, :focus-visible) { color: var(--accent); background: #f7f4ff; }
 .more, footer { gap: .4rem 1.75rem; flex-wrap: wrap; font-size: .94rem; font-weight: 550; padding-block: 1.2rem 2.3rem; }
+.more { justify-content: space-between; padding-block: 1.2rem; }
 .more a, footer a { padding-block: .35rem; }
 
 section {
@@ -105,7 +106,8 @@ section p:first-child { margin-top: 0; }
 .action:hover { background: #411d94; }
 h3:not(:first-child) { margin-top: 1.9rem; }
 pre, code { font: .9rem/1.65 ui-monospace, "SFMono-Regular", Consolas, monospace; }
-p code { background: #f2effa; color: #312154; padding: .1rem .22rem; border-radius: .2rem; }
+:is(p, li) code { background: #f2effa; color: #312154; padding: .1rem .22rem; border-radius: .2rem; }
+p + ul { margin-top: .85rem; }
 pre { background: #211e32; color: #fcfbff; padding: 1.15rem 1.3rem; margin-block: 1rem; border-radius: .5rem; white-space: pre-wrap; }
 pre b { color: #d7c1ff; }
 details { margin-top: 1rem; border-left: 2px solid #c6b2f9; padding-left: 1rem; }
@@ -117,6 +119,7 @@ footer { border-top: 1px solid var(--line); }
 footer a:last-child { margin-left: auto; }
 
 @media (max-width: 52rem) {
+  .more { justify-content: start; }
   .wrap { width: min(100% - 3rem, 42rem); }
   .intro { padding-block: 2rem; }
   .intro p { max-width: none; font-size: 1.02rem; }
