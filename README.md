@@ -1,6 +1,6 @@
 # Nyx Developers
 
-[English guide](https://chronoaiproject.github.io/nyx-developer-pages/en/) · [中文指南](https://chronoaiproject.github.io/nyx-developer-pages/zh/) · [Roadmap](https://github.com/ChronoAIProject/nyx-developer-pages/issues/10)
+[English guide](https://chronoaiproject.github.io/nyx-developer-pages/en/) · [中文指南](https://chronoaiproject.github.io/nyx-developer-pages/zh/) · [Roadmap](https://github.com/ChronoAIProject/nyx-developer-pages/issues/21)
 
 Build on Nyx. [Add NyxID sign-in](https://chronoaiproject.github.io/nyx-developer-pages/en/#login), [connect agents to APIs](https://chronoaiproject.github.io/nyx-developer-pages/en/#services), [run a task on CMA](https://chronoaiproject.github.io/nyx-developer-pages/en/#cma) or [embed Nyx Assistant](https://chronoaiproject.github.io/nyx-developer-pages/en/#sdk). Each guide shows how to check the result and recover from a failure.
 
@@ -8,7 +8,9 @@ Build on Nyx. [Add NyxID sign-in](https://chronoaiproject.github.io/nyx-develope
 
 ## Maintain the guides
 
-Edit [English](static/english.html) and [中文](static/chinese.html) together. Keep section IDs aligned so a language change preserves the reader's place. The [Nyx mark](https://github.com/ChronoAIProject/NyxID/blob/cd3f4ea68f66fead0415f6f0382d7cc9fcd53e21/backend/assets/favicon.svg) comes from NyxID. Recheck each changed link against its owner's release or README and verify the first result in both languages.
+Edit [English](static/english.html) and [中文](static/chinese.html) together. Keep section IDs aligned so a language change preserves the reader's place. The [Nyx mark](https://github.com/ChronoAIProject/NyxID/blob/cd3f4ea68f66fead0415f6f0382d7cc9fcd53e21/backend/assets/favicon.svg) comes from NyxID.
+
+Use the [source and ownership table](https://github.com/ChronoAIProject/nyx-developer-pages/issues/22#issuecomment-8061198782) to find the maintainer for each task. When a release or lock file changes, check the published artifact and the consumer’s resolved commit separately. Follow the matching example and verify its first result before changing either guide. When a route or permission changes, open the link signed out, check the target section and confirm where authorization begins. If a step cannot be verified, document the limit, point to a working public alternative and record the missing evidence with the owner.
 
 Follow [setup and verification](.chrono-harness/USAGE.md). With jq available, run `./tbook build site` and `./tbook serve`. Check the root, `en/` and `zh/` under the repository prefix. The publication hook reserves these routes for guides while all sample books are hidden.
 
