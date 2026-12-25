@@ -1,18 +1,18 @@
 {
   "schema": "trureturing-books.template-manifest.v1",
   "template": "trureturing-books-template",
-  "version": "2.0.19",
+  "version": "2.1.1",
   "files": {
     ".chrono-harness/.gitignore": {
       "sha256": "dd4c1cc5a0ee9c56d696e84976634b38a9a50383af3dfad575d544bc5071ff24",
       "mode": "100644"
     },
     ".chrono-harness/FILEMAP.json": {
-      "sha256": "5f6066fd637e8739eb643d6983427151c4b40edf64925e34c806f2c84190de9e",
+      "sha256": "da8ab0dbb21cf1201da5b5679a08ecc057e17aad4e464a1d69d3ac0def898210",
       "mode": "100644"
     },
     ".chrono-harness/USAGE.md": {
-      "sha256": "05909ca28c6ba0169c03af5c1b14a6c91e3d0fc44a959202884e3f4bc09282b1",
+      "sha256": "8978f30ba30f38c262db995f7702015daae739519724f8c803318b8381790d94",
       "mode": "100644"
     },
     ".chrono-harness/check-template-host.sh": {
@@ -36,7 +36,7 @@
       "mode": "100644"
     },
     ".chrono-harness/config-linux-x86_64.json": {
-      "sha256": "19fd10ea59f7cdb5eb8fe514a6c1828f0c585f063e49385dff4bd798137e0cf8",
+      "sha256": "fcc42fe989c6026a03d7489fef9a5c25f53dd37b2be17cd9fc1791559933ef86",
       "mode": "100644"
     },
     ".chrono-harness/config-macos-aarch64.json": {
@@ -72,7 +72,7 @@
       "mode": "100644"
     },
     ".chrono-harness/projects.json": {
-      "sha256": "671511bcda27c01c28b0035024bb351d47e18bb042cee2bba4c16ec4e117ed4c",
+      "sha256": "07ee7dc0aba5a5ce6ba89a3778e763b145a17deb02a385521a26730f0a0bac1b",
       "mode": "100644"
     },
     ".chrono-harness/rules.json": {
@@ -84,15 +84,15 @@
       "mode": "100755"
     },
     ".chrono-harness/template-answers.yml": {
-      "sha256": "76fd48b63fda0674ddc0e034933df21321cb7ad6bf56b83dd16f3c91221eebf9",
+      "sha256": "d0d1d8ff6816025ac496435e3f57f52eb21c66ca0984683258280aa88326c9af",
       "mode": "100644"
     },
     ".chrono-harness/verification/README.md": {
-      "sha256": "2522f975ea0628e708d0768ae0e8bfc515369e1c2fdaff375dfaeabb0ad20457",
+      "sha256": "c4f2949f2baa77abb896c3084263ac96e7ad701d9a606314896f1826fd5a5a47",
       "mode": "100644"
     },
     ".chrono-harness/verification/check-copier.py": {
-      "sha256": "21f1e3257984512b90dafa259e5b3142a2c2062a4834908f3041693ec69bfbf9",
+      "sha256": "5b59879a35af4494bfee7bcae9cf5f6e278cce717861c359ae298223f8bdd5cf",
       "mode": "100644"
     },
     ".chrono-harness/verification/check.sh": {
@@ -104,7 +104,7 @@
       "mode": "100644"
     },
     ".chrono-harness/verification/filemap_inventory.rs": {
-      "sha256": "314230c99adacc0277194eaa4f49d8d8b107891aebe61c3598ce910f05182b92",
+      "sha256": "117d21f7120b6c49c371f9c6c92788ea2862ca5a668a5f242cfc67fca07b6d3e",
       "mode": "100644"
     },
     ".chrono-harness/verification/markup.rs": {
@@ -116,11 +116,11 @@
       "mode": "100644"
     },
     ".chrono-harness/verification/proof-runtime.sh": {
-      "sha256": "97828d626df04bca2e226a7a51e7ede02f06544d46234565f4bd503139584d06",
+      "sha256": "29163d135e45ace5ec13bb504cff4fc00590ddd8ac9279d32ad6ac7c7d09085e",
       "mode": "100644"
     },
     ".chrono-harness/verification/publication_boundary.rs": {
-      "sha256": "b19dfe18504298cb30c556f3933be772a1dd636334d65133ac2ba3296002e374",
+      "sha256": "15f18fd856765e58148baf3e546b4bf90928a2e835c0e5ced162381ed4501214",
       "mode": "100644"
     },
     ".chrono-harness/verification/template_setup.rs": {
@@ -148,7 +148,7 @@
       "mode": "100644"
     },
     ".config/mise/conf.d/chrono-harness.toml": {
-      "sha256": "7c67fc936862756b13a68cebf1265b1caff94928c1956da27e865243e8964ac7",
+      "sha256": "95ae871afa53f3658d73257f899f9555569197863231321f5dcfc50366ad8189",
       "mode": "100644"
     },
     ".config/mise/conf.d/selected-chrono-harness.toml": {
@@ -256,7 +256,7 @@
       "mode": "100644"
     },
     ".github/workflows/release.yml": {
-      "sha256": "4687f1d93f15eb7580da852360148168edcc6226c9a509b6415ff010c26c7149",
+      "sha256": "945e294e5ce827e0dd418456125f8965413d7813d1ede17887e18445d4a39f19",
       "mode": "100644"
     },
     ".github/workflows/stable-dependencies.yml": {
@@ -288,7 +288,7 @@
       "mode": "120000"
     },
     "CLAUDE.md": {
-      "sha256": "af42699e5c2e774ffa3b866b7c4766143a629ba72c2484ebb485e3fc5c189f5e",
+      "sha256": "362a4d928051775ba37394b79ca5743c6d7fd14303e29421cda07ee7d016f28f",
       "mode": "100644"
     },
     "CONTRIBUTING.md": {
@@ -304,7 +304,7 @@
       "mode": "100644"
     },
     "docs/CHANGELOG.md": {
-      "sha256": "3460fde2556170aef28a77ab8ed16a6fd65851e4dfdd2227daa2a042be1b1e6e",
+      "sha256": "dbc81213430e00b2172fb2278408c2150150dc1c6c674ff4d0ece9078c5f7205",
       "mode": "100644"
     },
     "docs/CONTAINERS.md": {
@@ -320,7 +320,7 @@
       "mode": "100644"
     },
     "docs/PUBLISHING.md": {
-      "sha256": "17150c313bde48c95470cc773f64a3d8ef46b6db80ed6f7fa0e872d450ad16aa",
+      "sha256": "823695a18a09c4cffd15bb26260763a5a62f9abc8a514e4b2c308382f87cd7ba",
       "mode": "100644"
     },
     "docs/SOURCE-ONLY.md": {
@@ -332,7 +332,7 @@
       "mode": "100644"
     },
     "docs/VERIFICATION.md": {
-      "sha256": "e448f004e2aaabe2bb37b82e9c4d867c5c23e28be4471c06308dfe0190ed9116",
+      "sha256": "d2249e7378754e7d3d90d5e7a79f6626537d09a955c9a6daf8edc1576e13ca56",
       "mode": "100644"
     },
     "docs/licenses/methodology-attribution.md": {
@@ -356,7 +356,7 @@
       "mode": "100644"
     },
     "skills/book-export/SKILL.md": {
-      "sha256": "b25f2f4f2a490db52f02a10b8c242dacb3569c3b63195984220c9261a9e021a7",
+      "sha256": "bcee4673a4b486a9c951be4f5e9381ed9697b0645de389fa6cf459bf75ebd62d",
       "mode": "100644"
     },
     "skills/book-figure/SKILL.md": {
@@ -372,7 +372,7 @@
       "mode": "100644"
     },
     "skills/book-release/SKILL.md": {
-      "sha256": "5ab55b93bc88dada338401d98e01e37811c6fffa5bb0e9bb253b5da63a6155b1",
+      "sha256": "80dc93264ed5897474951582f80d6e7bb0a15f9d5afe715554d46555416118a5",
       "mode": "100644"
     },
     "skills/book-slides/SKILL.md": {
@@ -572,7 +572,7 @@
       "mode": "100644"
     },
     "theme/film/site/player.css": {
-      "sha256": "e3f8ba9e083a25f2d6cd723e53e6c0de6ed0b70815812b55d29f02f71391dcd4",
+      "sha256": "24a8102019197198a1c2391cff6cf2369cc1a808039f8c7d0cc001bd071fe841",
       "mode": "100644"
     },
     "theme/film/site/player.html": {
@@ -808,7 +808,7 @@
       "mode": "100644"
     },
     "tools/ci/harness_accept.py": {
-      "sha256": "e6346a6fd3a4f23c7dc2a47329a093da47aece62ea77afa08eac5be763a52fd9",
+      "sha256": "cfd885d120302cea033c3f672792a367ed0f428c157b3e48e7dda0ec392472af",
       "mode": "100644"
     },
     "tools/ci/harness_check.py": {
@@ -836,7 +836,7 @@
       "mode": "100644"
     },
     "tools/ci/resolve-toolchain.sh": {
-      "sha256": "b6553288ee418acc59460c90b1381ef4f33cbec46a17d0c3a853a584a1f0e213",
+      "sha256": "b3ed0ea727391beea853206b823d53ef2220450d9b40e8fb845f4462154eb3aa",
       "mode": "100644"
     },
     "tools/ci/run.py": {
@@ -848,7 +848,7 @@
       "mode": "100644"
     },
     "tools/ci/testing.py": {
-      "sha256": "03fc705797de427d579ddb1b0678e7ce9ffdef3f3f0cba9b5101d2a71566efdc",
+      "sha256": "e3cc17348abf4c4eee78728200dbf5a22b61dc88ce670c87f0caedeaead996d2",
       "mode": "100644"
     },
     "tools/ci/tool_releases.py": {
@@ -884,7 +884,7 @@
       "mode": "100755"
     },
     "tools/filters/epub-math.lua": {
-      "sha256": "efaee823fcc95730ad66e8176157afc1fa0f7551d24e07fd7641212fc5669a5f",
+      "sha256": "387ab8f584366117bd4d06ba63fe8da1abbd12b965fc62c3ace58ed5c8f6b1be",
       "mode": "100644"
     },
     "tools/filters/tr-book.lua": {
@@ -896,7 +896,7 @@
       "mode": "100644"
     },
     "tools/filters/typst-compat.lua": {
-      "sha256": "57e0dd6bc73577945d838a67314bfc5e8d25760149670ce6d0adc695401f1cbf",
+      "sha256": "f0dde1c976c00dfae8966045cfb2b5d5918d446fee31c1d1a47e332c4ab325fc",
       "mode": "100644"
     },
     "tools/install-tectonic.sh": {
@@ -1016,15 +1016,15 @@
       "mode": "100644"
     },
     "tools/tbook/build.py": {
-      "sha256": "54a3df666b61c5be4130b4169acc536d5ad7e977b84814111afae85ee930ce34",
+      "sha256": "f85ae877ddc64bf3357ed71c6eca90b816f547e0ab19238f874ca0a87dbf6ff5",
       "mode": "100644"
     },
     "tools/tbook/buildcache.py": {
-      "sha256": "1946579c20b321aaea439458499ac02998bf105225b046dd4d2a542491eee615",
+      "sha256": "67efd2beae66d9a8b1e1bfa619558d0b9eda9affa103dd67577b3cfb9ecadd95",
       "mode": "100644"
     },
     "tools/tbook/check.py": {
-      "sha256": "db43cbb2d18f087f3d225d28a9741d7046a056fa31da1890b00434e5557e82c5",
+      "sha256": "9440259d0364988e37082fd91d4ef0d52b57bf37663d96cac8c05ad2445e6767",
       "mode": "100644"
     },
     "tools/tbook/cli.py": {
@@ -1076,7 +1076,7 @@
       "mode": "100644"
     },
     "tools/tbook/lean.py": {
-      "sha256": "cb1507aa6d888abfe6f75c30e04dda1c95b4ac6e95f596f51be0c21a649dccbf",
+      "sha256": "6ffc99fdc4f7cbbdecf23ae5c701b8a87c32387e6df93721c60ea2c3c0577310",
       "mode": "100644"
     },
     "tools/tbook/leanverify.py": {
@@ -1108,7 +1108,7 @@
       "mode": "100644"
     },
     "tools/tbook/pandoc.py": {
-      "sha256": "90dd74516479a0e1fb6f5ef4e7ea7f37a37c2ec3754a8ab685fcfa2b2135b9f3",
+      "sha256": "c10c10924a26104f345e336bb74f0e33de7ec3d47e693964e12d3e441329af48",
       "mode": "100644"
     },
     "tools/tbook/paths.py": {
@@ -1121,6 +1121,10 @@
     },
     "tools/tbook/publication_boundary.py": {
       "sha256": "764a820c972a3674261b49e2988acef013bc930a668d93e882f01c91097c82d7",
+      "mode": "100644"
+    },
+    "tools/tbook/release_pdf.py": {
+      "sha256": "b74bf7b176b912ca27deaad76d5826677927ca8576197c9693f07e8e214c7456",
       "mode": "100644"
     },
     "tools/tbook/releases.py": {
@@ -1207,6 +1211,10 @@
       "sha256": "a771be3f451ff1fb5d32c526bf260f3f1d1667b2a75e7be1f6883eece6c02a94",
       "mode": "100644"
     },
+    "tools/tests/proof-shell.sh": {
+      "sha256": "e5299f7242d1c636f3dbced295a7d8618963c445e199fdb5a5e0f79502efc0e2",
+      "mode": "100644"
+    },
     "tools/tests/solid_harness.mjs": {
       "sha256": "3c4dada5bb00abf0a091a273c41d082f47b20c0c6d9f224c831f3ce00a17265e",
       "mode": "100644"
@@ -1220,7 +1228,7 @@
       "mode": "100644"
     },
     "tools/tests/test_buildcache.py": {
-      "sha256": "f68a147e62b552fa18f4df424380acc3701dc07f6b37ac279ff6ffb31ad16d09",
+      "sha256": "c8e878886bb8fa8f1937f01428df9dce4620963322b60d8d6dafe80577a5d121",
       "mode": "100644"
     },
     "tools/tests/test_ci_book_exports.py": {
@@ -1232,7 +1240,7 @@
       "mode": "100644"
     },
     "tools/tests/test_ci_performance.py": {
-      "sha256": "426133ae36dc66d4572d453ad584b9a17ace7a316e162c76ecd811dda9f344da",
+      "sha256": "88b808c9b965016ec7dcbebf8a832761373e31189fd3c9235b4ae0d8d6429eb2",
       "mode": "100644"
     },
     "tools/tests/test_ci_stills.py": {
@@ -1312,7 +1320,7 @@
       "mode": "100644"
     },
     "tools/tests/test_harness.py": {
-      "sha256": "a4a3fcb30a01b50c55ae7d4a24263394d237c683a423031a4d15bfb44b252d89",
+      "sha256": "de4597e0fca57171d5169e17ef76dbf18bdbfc9193fb98e6096e5ea43fa4611b",
       "mode": "100644"
     },
     "tools/tests/test_heading_checks.py": {
@@ -1360,7 +1368,7 @@
       "mode": "100644"
     },
     "tools/tests/test_pandoc.py": {
-      "sha256": "f7d8209e6ed8c3c002cd41f51d17535f9da8bba9146f02e1d9d1f8151a013f90",
+      "sha256": "96cef39f69105ba7d7d58d369b6dab4f47cac0ae1158a8dc757ef38bac6968db",
       "mode": "100644"
     },
     "tools/tests/test_pdf_layout.py": {
@@ -1368,7 +1376,7 @@
       "mode": "100644"
     },
     "tools/tests/test_pdf_math.py": {
-      "sha256": "4fdfd96b77e0a1665c25e388b3ae78783c9f63c06b100c3ae6b306030cda427c",
+      "sha256": "4796317c7b00e1886a06e0fdb250b6461875b168a4362291625383964f6d106d",
       "mode": "100644"
     },
     "tools/tests/test_pin_sources.py": {
@@ -1377,6 +1385,10 @@
     },
     "tools/tests/test_pr_conventions.py": {
       "sha256": "51e72c410275770cf233f821efb05e7d8029b8893813287525cc71530da5f2e5",
+      "mode": "100644"
+    },
+    "tools/tests/test_release_pdf.py": {
+      "sha256": "fc8cccf8186ab57dd03d3acbd1b5832fa81d0d56fc30a75039592e8112d4033f",
       "mode": "100644"
     },
     "tools/tests/test_releases.py": {
@@ -1416,7 +1428,7 @@
       "mode": "100644"
     },
     "tools/tests/test_template.py": {
-      "sha256": "c9246dad0b9e1aff869d5b860e2d8edd410d394b9289df521ff00d8d4886bdec",
+      "sha256": "bfd53ead5af86c8a637c75835eaed79a15167cdbfa12eb8bb8cfddf1ca49fc49",
       "mode": "100644"
     },
     "tools/tests/test_template_layers.py": {
@@ -1424,7 +1436,7 @@
       "mode": "100644"
     },
     "tools/tests/test_verification.py": {
-      "sha256": "a6bfb231dff4a4ccc6486ae50c253526d8fbdebb48435946e8ccb71e4b870f2e",
+      "sha256": "56e258d7eacd24bc8c651205f1ac7aefccda9a4a6c10dcead35f8abe26a3baac",
       "mode": "100644"
     },
     "tools/tests/test_viz.py": {
