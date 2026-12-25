@@ -246,13 +246,14 @@ mise current</code></pre>
         <h3>Connect a website to the Chrome sidebar</h3>
         <p>Try <code>get_release</code> in the <a href="https://chronoaiproject.github.io/nyx-assistant-browser-extensions/en/#website-api">website API example</a>. Extension v0.5.0 bundles Assistant v0.2.0. The site uses version 1 of <code>window.nyxPageAPI</code>. The site session controls what the user can read. The user must also select and enable actions in the current tab, then enable them again after switching tabs or reloading.</p>
         <h3>Check a Metaverse scene locally</h3>
-        <p>Use Node.js 22.18 or later. Start at the root of the <a href="https://github.com/ChronoAIProject/chrono-metaverse/tree/631f482cc35c04a72997c3ca4ae2de81e08ed676/sdk/typescript">scene toolkit repository</a>. Keep both empty arguments to build without a remote plot.</p>
+        <p>Check out the entire <a href="https://github.com/ChronoAIProject/chrono-metaverse/tree/631f482cc35c04a72997c3ca4ae2de81e08ed676">Metaverse repository</a> and start at its root. Use a Node.js build that runs TypeScript directly, version 22.18 or later. Keep both empty arguments to start with an empty local scene.</p>
         <pre><code>npm ci --prefix sdk/typescript
 npm run build --prefix sdk/typescript
 cd scenes/marina-bay
 npm run build -- --plot ''
 npm run check -- --plot '' --json</code></pre>
-        <p>Look for <code>out/result.json</code> and <code>ok: true</code> in the check output. If the CLI is missing, rebuild the toolkit first. This leaves the scene unpublished. The <a href="https://github.com/ChronoAIProject/chrono-metaverse/blob/631f482cc35c04a72997c3ca4ae2de81e08ed676/web/package.json">web app</a> separately uses Assistant v0.1.0.</p>
+        <p>At this commit, both <code>out/result.json</code> and the check should show 671 operations. Look for <code>ok: true</code>. If loading <code>main.ts</code> fails with <code>ERR_UNKNOWN_FILE_EXTENSION</code>, switch to a Node.js build with native TypeScript support (tested with 22.24.0) and repeat from the first step.</p>
+        <p>This local check leaves the scene unpublished and cannot verify remote plot boundaries. The <a href="https://github.com/ChronoAIProject/chrono-metaverse/blob/631f482cc35c04a72997c3ca4ae2de81e08ed676/web/package.json">web app</a> separately uses Assistant v0.1.0.</p>
         <h3>Check local model settings</h3>
         <p>Choose a release for your platform in the <a href="https://github.com/ChronoAIProject/nyx-llm-cli">Nyx LLM CLI guide</a>. After installation, run <code>nyx-llm status</code> to check the configuration. If a model is unavailable, check account access, trial limits and remaining credits.</p>
       </div>

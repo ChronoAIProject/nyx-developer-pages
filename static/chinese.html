@@ -246,13 +246,14 @@ mise current</code></pre>
         <h3>让 Chrome 侧栏调用网站</h3>
         <p>用<a href="https://chronoaiproject.github.io/nyx-assistant-browser-extensions/#website-api">网站 API 示例</a>的 <code>get_release</code> 查看版本。扩展 v0.5.0 内置助手 v0.2.0，网页用 <code>window.nyxPageAPI</code> 协议 1。网站会话决定能读取什么。用户还需在当前标签勾选并启用操作，切换标签或刷新后须重新启用。</p>
         <h3>在本地检查 Metaverse 场景</h3>
-        <p>用 Node.js 22.18 或更高版本，从<a href="https://github.com/ChronoAIProject/chrono-metaverse/tree/631f482cc35c04a72997c3ca4ae2de81e08ed676/sdk/typescript">建造工具源码</a>所在的仓库根目录运行。两个空参数都要保留，示例无需远端地块。</p>
+        <p>完整检出 <a href="https://github.com/ChronoAIProject/chrono-metaverse/tree/631f482cc35c04a72997c3ca4ae2de81e08ed676">Metaverse 源码</a>，从仓库根目录运行。选用能直接运行 TypeScript 的 Node.js 22.18 或更高版本。保留两个空参数，在本地用空场景起步。</p>
         <pre><code>npm ci --prefix sdk/typescript
 npm run build --prefix sdk/typescript
 cd scenes/marina-bay
 npm run build -- --plot ''
 npm run check -- --plot '' --json</code></pre>
-        <p>确认生成 <code>out/result.json</code> 且检查返回 <code>ok: true</code>。缺少 CLI 时先重建工具。这一步不会发布场景。<a href="https://github.com/ChronoAIProject/chrono-metaverse/blob/631f482cc35c04a72997c3ca4ae2de81e08ed676/web/package.json">网页助手</a>单独使用 v0.1.0。</p>
+        <p>在这个提交上，<code>out/result.json</code> 和检查结果都应包含 671 条操作，且检查返回 <code>ok: true</code>。若加载 <code>main.ts</code> 时报 <code>ERR_UNKNOWN_FILE_EXTENSION</code>，换用支持直接加载 TypeScript 的版本（本例用 22.24.0），从第一步重建。</p>
+        <p>本地检查不会发布场景，也无法验证远端地块边界。<a href="https://github.com/ChronoAIProject/chrono-metaverse/blob/631f482cc35c04a72997c3ca4ae2de81e08ed676/web/package.json">网页助手</a>单独使用 v0.1.0。</p>
         <h3>查看本机模型配置</h3>
         <p>按 <a href="https://github.com/ChronoAIProject/nyx-llm-cli">Nyx LLM CLI 指南</a>选择适合本机的发行文件。安装后用 <code>nyx-llm status</code> 核对配置。若模型不可用，另查账号授权、试用范围和剩余额度。</p>
       </div>
