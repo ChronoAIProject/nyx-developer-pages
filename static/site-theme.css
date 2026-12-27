@@ -117,9 +117,8 @@ header { background: var(--paper); position: sticky; top: 0; z-index: 2; }
 .topic>span,.thread-body {display:grid;}
 .topic>span>span {grid-area:1/1;text-align:right;}
 
-.example:not(:has([value="agent"]:checked)) .by .delegated,
-.example:not(:has([value="person"]:checked)) .by .self,
-.example .by .draft {display:none;}
+.example:has([value="person"]:checked) .by .delegated,
+.example:not(:has([value="person"]:checked)) .by .self {display:none;}
 .example:has([value="denied"]:checked) .origin::after {display:none;}
 .answer, .local {grid-area:2/1; }
 .local{margin:-.4rem -2rem -2.3rem; padding:1.05rem 2rem 1.25rem; background:#fafaff;border-radius:0 0 1.05rem 1.05rem;border-top:1px solid #e9e9f5; color:var(--muted);}
@@ -353,7 +352,7 @@ li + li { margin-top: .6rem; }
 .questions a, .route a { padding-block: .7rem; font-weight: 540; }
 .questions a + a { color: var(--ink); }
 .walk { align-self: start; }
-.walk .caption { color: var(--accent); margin: .45rem 0 0; font-weight: 540; }
+.walk .caption { position: sticky; top: clamp(5rem, 7vw, 6.25rem); z-index: 1; background: var(--paper); padding-block: .25rem; color: var(--accent); margin: .45rem 0 0; font-weight: 540; }
 .caption::before { display: inline-block; content: ""; height: 1em; width: .72rem; transform: skewX(-24deg); background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 3px); margin-right: .75rem; vertical-align: -.08em; }
 .walk blockquote { margin: .5rem 0 1.6rem; font-size: 1.1875rem; }
 .return { padding-inline-start: 2rem; position: relative; }
@@ -391,6 +390,8 @@ th:first-child { width: 26%; }
 }
 @media (max-width: 56rem) {
   .route { scroll-margin-top: 16rem; }
+  .walk .caption { top: 5rem; }
+  .walk label { scroll-margin-top: 2rem; }
 }
 @media (max-width: 46.25rem) {
   .journeys { grid-template-columns: minmax(0,1fr); gap: 2.5rem; max-width: 35rem; }
@@ -424,6 +425,7 @@ th:first-child { width: 26%; }
 }
 @media (max-height: 32rem) {
   section { scroll-margin-top: 0; }
+  .walk .caption { position: static; }
 }
 
 @media (max-width: 24rem) {
