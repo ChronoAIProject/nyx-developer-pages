@@ -6,6 +6,10 @@ Build on Nyx. [Add NyxID sign-in](https://chronoaiproject.github.io/nyx-develope
 
 为应用[接入 NyxID 登录](https://chronoaiproject.github.io/nyx-developer-pages/zh/#login)、[让智能体调用 API](https://chronoaiproject.github.io/nyx-developer-pages/zh/#services)、[在 CMA 运行任务](https://chronoaiproject.github.io/nyx-developer-pages/zh/#cma)，或[在网页嵌入 Nyx 助手](https://chronoaiproject.github.io/nyx-developer-pages/zh/#sdk)。每份指南都提供结果核验和故障处理方法。
 
+[Connect an existing service](https://chronoaiproject.github.io/nyx-developer-pages/en/#connect) · [Expose your own API](https://chronoaiproject.github.io/nyx-developer-pages/en/#publish) · [Examples and tools](https://chronoaiproject.github.io/nyx-developer-pages/en/#examples) · [Project versions](https://chronoaiproject.github.io/nyx-developer-pages/en/#versions)
+
+[连接已有服务](https://chronoaiproject.github.io/nyx-developer-pages/zh/#connect) · [开放自己的 API](https://chronoaiproject.github.io/nyx-developer-pages/zh/#publish) · [示例与工具](https://chronoaiproject.github.io/nyx-developer-pages/zh/#examples) · [核对项目版本](https://chronoaiproject.github.io/nyx-developer-pages/zh/#versions)
+
 ## Maintain the guides
 
 Edit [English](static/english.html) and [中文](static/chinese.html) together. Keep section IDs aligned so a language change preserves the reader's place. The [Nyx mark](https://github.com/ChronoAIProject/NyxID/blob/cd3f4ea68f66fead0415f6f0382d7cc9fcd53e21/backend/assets/favicon.svg) comes from NyxID.
