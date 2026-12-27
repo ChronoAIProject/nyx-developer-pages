@@ -58,6 +58,7 @@ header { background: var(--paper); position: sticky; top: 0; z-index: 2; }
 .intro h1:lang(en) { font-size: clamp(2.25rem, 4.6vw, 4.12rem); font-weight: 585; line-height: 1.12; }
 .intro p { margin-top: 1.75rem; color: var(--muted); font-size: 1.25rem; line-height: 1.8; max-width: 32.5rem; text-wrap: pretty; }
 .actions { margin-top: 2.375rem; gap: .75rem 2.1rem; font-size: 1.0625rem; font-weight: 530; flex-wrap: wrap; }
+.actions a + a { display: inline-flex; align-items: center; min-height: 44px; }
 .actions a, .tasks a { text-decoration: none; }
 .actions a:hover, .tasks a:hover { color: var(--accent); text-decoration: underline; }
 .actions .action { gap: 1.75rem; background: #19192b; color: white; border-radius: .55rem; padding: .875rem 1.4375rem; }
@@ -175,7 +176,7 @@ header { background: var(--paper); position: sticky; top: 0; z-index: 2; }
  .thread-body {padding-inline:.8rem;}
 }
 @media (forced-colors:active) {
- .switcher input{position:static;opacity:1;width:auto;height:auto;}
+ .switcher input { position: static; opacity: 1; width: auto; height: auto; margin-inline-end: .35rem; outline: none; }
  .switcher label:has(:checked){text-decoration:underline;}
 }
 
@@ -376,7 +377,7 @@ li + li { margin-top: .6rem; }
 .return:not(:has([value="unknown"]:checked)) .unknown,
 .return:not(:has([value="confirmed"]:checked)) .confirmed { display: none; }
 .route:not(:target) { display: none; }
-.route { border-left: 2px solid var(--accent); padding-left: 1.25rem; scroll-margin-top: 6rem; margin: 1.5rem 0; }
+.route { border-left: 2px solid var(--accent); padding-left: 1.25rem; scroll-margin-top: 9rem; margin: 1.5rem 0; }
 .route h2 { margin-top: 0; }
 .route a { display: inline-block; }
 section details { padding-bottom: 1rem; }
@@ -387,6 +388,9 @@ th:first-child { width: 26%; }
 @media (max-width: 64rem) {
   .journeys { gap: 4vw; }
   .questions summary { gap: .7rem; }
+}
+@media (max-width: 56rem) {
+  .route { scroll-margin-top: 16rem; }
 }
 @media (max-width: 46.25rem) {
   .journeys { grid-template-columns: minmax(0,1fr); gap: 2.5rem; max-width: 35rem; }
@@ -420,4 +424,12 @@ th:first-child { width: 26%; }
 }
 @media (max-height: 32rem) {
   section { scroll-margin-top: 0; }
+}
+
+@media (max-width: 24rem) {
+  th, td { padding-inline: .25rem; font-size: .875rem; }
+  th:first-child { width: 29%; }
+}
+@media (scripting: none) {
+  body:has(section:target, .route:target) .skip { display: none; }
 }
