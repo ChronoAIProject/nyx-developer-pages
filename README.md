@@ -1,6 +1,12 @@
 # Nyx Developers
 
-[English guide](https://chronoaiproject.github.io/nyx-developer-pages/en/) · [中文指南](https://chronoaiproject.github.io/nyx-developer-pages/zh/) · [Roadmap](https://github.com/ChronoAIProject/nyx-developer-pages/issues/21)
+[English guide](https://chronoaiproject.github.io/nyx-developer-pages/en/) · [中文指南](https://chronoaiproject.github.io/nyx-developer-pages/zh/) · [Roadmap](https://github.com/ChronoAIProject/nyx-developer-pages/issues/48)
+
+[Choose a task](https://chronoaiproject.github.io/nyx-developer-pages/en/#journeys) · [从哪里开始？](https://chronoaiproject.github.io/nyx-developer-pages/zh/#journeys)
+
+Each task offers a guided [Chrono Guild](https://chronoaiproject.github.io/nyx-developer-pages/en/#guild) path and a direct path. The discussion and display controls are illustrations. They never send a message or change a device.
+
+每项任务都能[通过 Chrono Guild 接入](https://chronoaiproject.github.io/nyx-developer-pages/zh/#guild)，也能直接接入。讨论串和屏幕状态均为示例，切换选项不会发消息或操作设备。
 
 Build on Nyx. [Add NyxID sign-in](https://chronoaiproject.github.io/nyx-developer-pages/en/#login), [connect agents to APIs](https://chronoaiproject.github.io/nyx-developer-pages/en/#services), [run a task on CMA](https://chronoaiproject.github.io/nyx-developer-pages/en/#cma) or [embed Nyx Assistant](https://chronoaiproject.github.io/nyx-developer-pages/en/#sdk). Each guide shows how to check the result and recover from a failure.
 
@@ -12,7 +18,7 @@ Build on Nyx. [Add NyxID sign-in](https://chronoaiproject.github.io/nyx-develope
 
 ## Maintain the guides
 
-Edit [English](static/english.html) and [中文](static/chinese.html) together. Keep section IDs aligned so a language change preserves the reader's place. The [Nyx mark](https://github.com/ChronoAIProject/NyxID/blob/cd3f4ea68f66fead0415f6f0382d7cc9fcd53e21/backend/assets/favicon.svg) comes from NyxID.
+Edit [English](static/english.html) and [中文](static/chinese.html) together. Keep section IDs aligned so a language change preserves the reader's place. The [Nyx mark](https://github.com/ChronoAIProject/NyxID/blob/cd3f4ea68f66fead0415f6f0382d7cc9fcd53e21/backend/assets/favicon.svg) comes from NyxID. The fictional discussion uses two local avatars from Pexels ([Mia](https://www.pexels.com/photo/774909/), [Alex](https://www.pexels.com/photo/220453/)).
 
 Use the [source and ownership table](https://github.com/ChronoAIProject/nyx-developer-pages/issues/22#issuecomment-8061198782) to find the maintainer for each task. When a release or lock file changes, check the published artifact and the consumer’s resolved commit separately. Follow the matching example and verify its first result before changing either guide. When a route or permission changes, open the link signed out, check the target section and confirm where authorization begins. If a step cannot be verified, document the limit, point to a working public alternative and record the missing evidence with the owner.
 

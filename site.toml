@@ -6,6 +6,7 @@ nyx_assistant = false
 
 # The portal owns the language roots while the library is empty.
 post_build = ["sh", "-ec", '''
+cp pages/chrono/styles/fonts/geist-latin-wght-normal.woff2 pages/chrono/styles/fonts/geist-OFL.txt "$TBOOK_SITE_OUT/"
 cd "$TBOOK_SITE_OUT"
 jq -e 'if .books == [] then .localized_catalogue_sha256 = {} else error("Reserve separate catalogue routes before adding books") end' manifest.json > manifest.tmp
 mv manifest.tmp manifest.json

@@ -11,16 +11,16 @@
   <script src="../assets/site.js"></script>
 </head>
 <body id="top">
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main" onclick="const topic = document.querySelector('section:target, section:has(.route:target)'); if (topic) { topic.focus(); topic.scrollIntoView(); return false }">Skip to content</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#top"><img src="../nyx.svg" width="32" height="32" alt="">Nyx <span>Developers</span></a>
+      <a class="brand" href="#top"><img src="../nyx.svg" width="32" height="32" alt="">Nyx Developers</a>
       <nav class="primary" aria-label="Main">
-        <a href="#guides">Guides</a>
+        <a href="#journeys">Guides</a>
         <a href="#examples">Examples &amp; tools</a>
         <a href="#api">API reference</a>
       </nav>
-      <nav aria-label="Language">
+      <nav class="languages" aria-label="Language">
         <a href="../en/" lang="en" hreflang="en" data-lang-set="en" aria-current="page">English</a>
         <a href="../zh/" lang="zh-CN" hreflang="zh" data-lang-set="zh">中文</a>
       </nav>
@@ -29,63 +29,136 @@
   <main id="main" tabindex="-1">
     <div class="home">
       <div class="wrap intro">
-        <h1>One app for people and agents</h1>
-        <p>Sign people in with Nyx and let agents act on their behalf. You choose who can do what.</p>
-        <a class="action" href="#guides">Choose a guide</a>
-      </div>
-
-      <div class="story">
-        <div class="wrap">
-          <div class="story-head">
-            <h2><span>Discussion example</span>Who can post a reply?</h2>
-            <div class="modes" role="radiogroup" aria-label="Compare reply paths">
-              <label><input type="radio" name="mode" value="person">In person</label>
-              <label><input type="radio" name="mode" value="agent" checked>Via agent</label>
-              <label><input type="radio" name="mode" value="denied">No access</label>
-            </div>
-          </div>
-          <div class="diagram" aria-hidden="true">
-            <svg viewBox="0 0 1000 200" preserveAspectRatio="none">
-              <path class="person" d="M80 50H370C470 50 456 100 568 100"/>
-              <path class="agent" d="M80 150H370C470 150 456 100 568 100"/>
-              <path class="granted" d="M568 100H775"/>
-              <path class="arrow" d="M785 100l-13 -7v14z"/>
-              <path class="blocked" d="M80 150H310"/>
-            </svg>
-            <div class="station person"><b>Person</b><span>Clicks Post</span></div>
-            <div class="station person"><b>Web session</b><span>Identifies the user</span></div>
-            <div class="station agent"><b>Agent</b><span>Calls the API</span></div>
-            <div class="station agent"><b>NyxID</b><span>Checks service access</span></div>
-            <div class="station granted"><b>Discussion app</b><span>Checks posting rights</span></div>
-            <div class="result">
-              <b class="success">Posted</b>
-              <strong class="success">Ready on Friday.</strong>
-              <b class="denial">Request denied</b>
-              <strong class="denial">No new reply</strong>
-            </div>
-          </div>
-          <div class="explanation" aria-live="polite">
-            <p class="by-person">The person clicks Post. The app identifies them from the session, checks their posting rights and saves the reply.</p>
-            <p class="by-agent">NyxID checks the agent’s service access. The app still checks posting rights before saving the reply.</p>
-            <p class="denial">The person is signed in, but the agent lacks service access. NyxID stops the request before it reaches the app.</p>
-            <a class="by-person" href="#login">Add sign-in</a>
-            <a class="by-agent" href="#publish">Expose your API</a>
-            <a class="denial" href="#connect">Check access</a>
+        <div class="pitch">
+          <h1>One app for<br>people and agents</h1>
+          <p>Sign people in with Nyx and let agents act on their behalf. You choose who can do what.</p>
+          <div class="actions">
+            <a class="action" href="#journeys">Choose a guide<svg class="arrow" aria-hidden="true"><use href="../icons.svg#arrow"/></svg></a>
+            <a href="#app">Start from a template</a>
           </div>
         </div>
       </div>
+      <nav class="wrap tasks" id="guides" tabindex="-1" aria-label="Guides">
+        <a href="#login"><svg class="icon" aria-hidden="true"><use href="../icons.svg#login"/></svg><span>Sign people in</span><svg class="arrow" aria-hidden="true"><use href="../icons.svg#arrow"/></svg></a>
+        <a href="#services"><svg class="icon" aria-hidden="true"><use href="../icons.svg#services"/></svg><span>Give agents API access</span><svg class="arrow" aria-hidden="true"><use href="../icons.svg#arrow"/></svg></a>
+        <a href="#sdk"><svg class="icon" aria-hidden="true"><use href="../icons.svg#sdk"/></svg><span>Add a web assistant</span><svg class="arrow" aria-hidden="true"><use href="../icons.svg#arrow"/></svg></a>
+        <a href="#cma"><svg class="icon" aria-hidden="true"><use href="../icons.svg#cma"/></svg><span>Run a cloud task</span><svg class="arrow" aria-hidden="true"><use href="../icons.svg#arrow"/></svg></a>
+      </nav>
 
-      <div class="wrap" id="guides" tabindex="-1">
-        <div class="guide-heading">
+      <div class="wrap example" id="example">
+         <div class="narrative">
+          <h2>Can an agent reply?</h2>
+          <div class="switcher" role="radiogroup" aria-label="Compare reply methods">
+            <label><input type="radio" name="method" value="person" >In person</label>
+            <label><input type="radio" name="method" value="agent" checked>Via agent</label>
+            <label><input type="radio" name="method" value="denied" >No access</label>
+          </div>
+          <div class="resolution" aria-live="polite">
+           <p><span class="self">The app identifies you from your session. You can reply directly if you have permission to post in this thread.</span><span class="delegated">NyxID checks that you gave the agent access. The discussion app still checks your right to post in this thread.</span><span class="draft">You’re signed in, but the agent doesn’t have access. NyxID stops the request before it reaches the app.</span></p>
+           <a class="self" href="#login">Add sign-in<svg class="arrow" aria-hidden="true"><use href="../icons.svg#arrow"/></svg></a>
+           <a class="delegated" href="#services">Explore service access<svg class="arrow" aria-hidden="true"><use href="../icons.svg#arrow"/></svg></a>
+           <a class="draft" href="#connect">Check the connection<svg class="arrow" aria-hidden="true"><use href="../icons.svg#arrow"/></svg></a>
+          </div>
+         </div>
+         <div class="scene">
+          <div class="thread" role="group" aria-label="Example thread">
+           <div class="topic"><div><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M10 3 6 21 M18 3l-4 18 M4 9h17 M3 15h17"/></svg>Discussion · Example</div>
+            <span><span class="self">1 reply</span><span class="delegated">1 reply</span><span class="draft">No replies</span></span>
+           </div>
+           <div class="thread-body">
+            <div class="msg origin">
+             <img src="../mia.jpg" alt="">
+             <div><strong>Mia</strong><time>10:24</time>
+              <p>When will the new homepage be ready?</p>
+             </div>
+            </div>
+            <div class="msg answer">
+             <img src="../alex.jpg" alt="">
+             <div>
+              <div class="by"><strong>Alex</strong>
+              <span class="self"><span class="attr">You</span></span><span class="delegated"><span class="attr">Via your agent</span></span>
+              <time>10:26</time></div>
+              <p>It’ll be ready on Friday.</p>
+             </div>
+            </div>
+            <div class="draft local"><div><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2ZM8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg>Private draft<span>Not sent</span></div><p>It’ll be ready on Friday.</p></div>
+           </div>
+          </div>
+         </div>
+      </div>
+
+      <div class="wrap journeys" id="journeys" tabindex="-1">
+        <div>
           <h2>What do you want to build?</h2>
-          <a href="#app">Start from a template</a>
+          <p>Your agent is the brain. NyxID gives it eyes to read and hands to act. Each requires its own permission.</p>
+          <p>Keep your agent, try NyxBot for a conversation, use CMA to host and resume tasks, or collaborate in a Heca workspace.</p>
+          <div class="questions">
+            <details name="question">
+              <summary><span>01</span>Read a service with my agent</summary>
+              <p id="start-services">With NyxID and a GitHub connection, sign in from your client. Discover services and read your profile. Check login locally. If GitHub is missing, check the client’s grant.</p>
+              <div><a href="#guild-services">Connect with Chrono Guild (recommended)</a><a href="#services">Connect directly</a></div>
+            </details>
+            <details name="question">
+              <summary><span>02</span>Add agent replies to my site</summary>
+              <p id="start-app">Register a tool on an existing page or start from a template. Create a private test thread. Refresh to match the comment ID. If access changes, read the thread again.</p>
+              <div><a href="#guild-app">Connect with Chrono Guild (recommended)</a><a href="#app">Connect directly</a></div>
+            </details>
+            <details name="question">
+              <summary><span>03</span>Send results to my tablet or app</summary>
+              <p id="start-systems">Pick a screen you control. Note the current value, submit a read and authorize display separately. On timeout check the original request. Verify the text on that screen.</p>
+              <div><a href="#guild-systems">Connect with Chrono Guild (recommended)</a><a href="#systems">Connect directly</a></div>
+            </details>
+            <details name="question">
+              <summary><span>04</span>Decide what to install</summary>
+              <p id="start-catalog">List your services, environment and versions. Choose a deliverable. Check the release and license, then verify what the app actually uses, even if the demo works.</p>
+              <div><a href="#guild-catalog">Connect with Chrono Guild (recommended)</a><a href="#catalog">Connect directly</a></div>
+            </details>
+            <details name="question">
+              <summary><span>05</span>Ask a coding agent for a change</summary>
+              <p id="start-engineering">Reproduce a failure on an isolated branch. After the fix, check the plan and raw logs for that commit. For an expired report, return to the run and verify again.</p>
+              <div><a href="#guild-engineering">Connect with Chrono Guild (recommended)</a><a href="#engineering">Connect directly</a></div>
+            </details>
+          </div>
+          <p>Chrono Guild helps you assign work, track it and request changes. Connect directly to keep your own workflow.</p>
         </div>
-        <nav class="tasks" aria-label="Guides">
-          <a href="#login"><b>Sign people in</b><span>Verify identity with NyxID</span></a>
-          <a href="#services"><b>Give agents API access</b><span>Connect a service or share an API</span></a>
-          <a href="#sdk"><b>Add a web assistant</b><span>Filter tickets and try read-only mode</span></a>
-          <a href="#cma"><b>Run a cloud task</b><span>Run an agent on CMA and recover its result</span></a>
-        </nav>
+        <div class="walk">
+          <p class="caption">Example · No requests sent</p>
+          <h3>Show the connection on my screen</h3>
+          <p>Start with a read-only request.</p>
+          <blockquote>Check my GitHub connection. If the account matches, return only “GitHub connected”. Omit the username and token.</blockquote>
+          <div class="return">
+            <fieldset><legend>Choose a destination</legend>
+              <label><input type="radio" name="destination" value="web" checked>Web</label>
+              <label><input type="radio" name="destination" value="panel">Panel</label>
+              <label><input type="radio" name="destination" value="service">My API</label>
+            </fieldset>
+            <div class="destination" aria-live="polite">
+              <p class="web">Allow the page tool to update the status bar. Check the text on this page.</p>
+              <p class="panel">Verify the device, then grant display access. Compare the snapshot with the physical screen.</p>
+              <p class="service">Permit an update to one record. Read its status field by the same ID.</p>
+            </div>
+            <fieldset><legend>Example outcome</legend>
+              <label><input type="radio" name="receipt" value="missing">No grant</label>
+              <label><input type="radio" name="receipt" value="pending">Pending</label>
+              <label><input type="radio" name="receipt" value="refused">Denied</label>
+              <label><input type="radio" name="receipt" value="queued">Accepted</label>
+              <label><input type="radio" name="receipt" value="unknown">Timeout</label>
+              <label><input type="radio" name="receipt" value="confirmed" checked>Confirmed</label>
+            </fieldset>
+            <div class="receipt" aria-live="polite">
+              <p class="missing">Your own access does not give the agent access. Check this client’s grant before reading.</p>
+              <p class="pending">Wait for the original approval. Leave the display unchanged.</p>
+              <p class="refused">Display denied. Keep the previous value and check the target grant.</p>
+              <p class="queued">202 means queued. Even after the task finishes, check the destination.</p>
+              <p class="unknown">Outcome unknown. Look up the original request ID before retrying.</p>
+              <p class="confirmed">Example readback · GitHub connected</p>
+            </div>
+          </div>
+          <a href="#systems">Connect both ends ↗</a>
+        </div>
+      </div>
+
+      <div class="wrap resources">
         <details>
           <summary>Do I need all of these?</summary>
           <p>For identity alone, start and finish with NyxID sign-in. To give an agent access to a service, set up a connection and grant permission separately.</p>
@@ -99,19 +172,26 @@
     </div>
     <div class="wrap reader">
       <nav class="topics" aria-label="All topics">
-        <a href="#guides">Guides</a>
-        <a href="#login">Sign people in</a>
-        <a href="#services">Agents and APIs</a>
-        <a href="#sdk">Web assistant</a>
-        <a href="#cma">Cloud tasks</a>
-        <a href="#examples">Examples and tools</a>
-        <a href="#app">App template</a>
-        <a href="#versions">Project versions</a>
-        <a href="#skills">Skills</a>
-        <a href="#engineering">Project checks and docs</a>
-        <a href="#rust">Rust orders</a>
-        <a href="#tools">Sidebar, scenes, models</a>
-        <a href="#api">API reference</a>
+        <details><summary aria-controls="topic-list"><svg class="icon" aria-hidden="true"><use href="../icons.svg#menu"/></svg>All topics</summary></details>
+        <div id="topic-list" onclick="if (event.target.closest('a')) this.previousElementSibling.open = false">
+          <a href="#journeys">Choose a task</a>
+          <a href="#guild">Chrono Guild</a>
+          <a href="#systems">Pages and tablets</a>
+          <a href="#catalog">Choose a project</a>
+          <a href="#guides">Guides</a>
+          <a href="#login">Sign people in</a>
+          <a href="#services">Agents and APIs</a>
+          <a href="#sdk">Web assistant</a>
+          <a href="#cma">Cloud tasks</a>
+          <a href="#examples">Examples and tools</a>
+          <a href="#app">App template</a>
+          <a href="#versions">Project versions</a>
+          <a href="#skills">Skills</a>
+          <a href="#engineering">AI coding and checks</a>
+          <a href="#rust">Rust orders</a>
+          <a href="#tools">Sidebar, scenes, models</a>
+          <a href="#api">API reference</a>
+        </div>
       </nav>
       <div class="pages">
         <section id="login" tabindex="-1">
@@ -126,17 +206,17 @@
             <p>In NyxID, open <b>Developer → New application</b>. Choose a public client for a single-page or mobile app. Choose a confidential client for a backend that can keep the secret on the server.</p>
             <h2>Match the callback</h2>
             <p>Register your exact redirect URI, including the port and path. For the <a href="https://github.com/ChronoAIProject/NyxID/blob/9863b7922aca402073631a0e0a1f30636f45d46a/sdk/demo-react/src/App.tsx">React demo</a>, choose Public (PKCE).</p>
-            <pre><code>redirect_uri  <b>http://localhost:4173/auth/callback</b>
+            <pre class="settings"><code>redirect_uri  <b>http://localhost:4173/auth/callback</b>
 scope         <b>openid profile email</b>
 flow          <b>Authorization Code + PKCE</b></code></pre>
             <h2>Choose a matching pair of React packages</h2>
             <p>For a basic redirect, follow the <a href="https://github.com/ChronoAIProject/NyxID/blob/1d08348867702358c6e95c4eb0dcc209e3a0eb48/sdk/oauth-react/README.md#install">sign-in guide</a>. Install both npm packages and check that <code>useNyxID().loginWithRedirect</code> type-checks.</p>
-            <pre><code>npm install @nyxids/oauth-react@0.1.0 @nyxids/oauth-core@0.1.0</code></pre>
+            <pre tabindex="0"><code>npm install @nyxids/oauth-react@0.1.0 @nyxids/oauth-core@0.1.0</code></pre>
             <p>To read tokens or refresh a session, follow the <a href="https://github.com/ChronoAIProject/NyxID/blob/1d08348867702358c6e95c4eb0dcc209e3a0eb48/sdk/oauth-core/README.md#install">workspace instructions</a> to build and install both 0.9.0 packages. If the types lack <code>getAccessToken()</code>, check which Core version the React binding resolves in your lockfile.</p>
             <details>
               <summary>Run the React demo locally</summary>
               <p>Start NyxID on port 3001. From the NyxID repository root, build the 0.9.0 workspace.</p>
-              <pre><code>cd sdk
+              <pre tabindex="0"><code>cd sdk
 npm ci &amp;&amp; npm run build
 cp demo-react/.env.example demo-react/.env</code></pre>
               <p>Set <code>VITE_NYXID_CLIENT_ID</code> in <code>demo-react/.env</code>. Still in <code>sdk/</code>, run <code>npm run dev -w @nyxids/oauth-react-demo</code> and open <code>http://localhost:4173</code>.</p>
@@ -152,44 +232,83 @@ cp demo-react/.env.example demo-react/.env</code></pre>
 
         <section id="services" tabindex="-1">
           <h1>Give agents API access</h1>
+          <p>Already have an agent and a NyxID account? <a href="https://nyxid.ai/docs/cli/getting-started/first-connection">Connect GitHub</a>, then have your agent make a single read-only <code>GET /user</code> request. Compare <code>login</code> locally with the authorized account. You can skip CMA, Heca, the web SDK and hardware.</p>
+          <h2>Who starts the read?</h2>
+          <p>We recommend <a href="#guild-services">taking a task from Guild</a>. Your agent uses its runtime’s existing connection. If it can see the task but cannot see GitHub, stop and check the runtime’s access. You can also <a href="#connect">connect your agent directly</a> without joining a workspace.</p>
           <p>Sign-in identifies a person. An agent also needs a service connection and permission to use it. NyxID supplies credentials. Keep secrets out of prompts.</p>
           <h2>Whose API do you need?</h2>
           <div class="choices">
               <a href="#connect"><b>Connect an existing service</b><span>Read the GitHub account you authorized</span></a>
               <a href="#publish"><b>Expose your own API</b><span>Let an agent read public threads in your app</span></a>
           </div>
+          <p>Still choosing an agent? <a href="https://nyxid.ai/docs/nyxbot/getting-started/first-chat">Try NyxBot</a> or <a href="#catalog">compare options</a>.</p>
+          <p><a href="#start-services">Back to this task</a></p>
         </section>
 
         <section id="connect" tabindex="-1">
           <a href="#services">Agents and APIs</a>
           <h1>Connect an existing service</h1>
-          <p>Check your personal connection in the terminal, then verify the same account using the agent’s own permissions.</p>
-            <h2>Read an existing connection</h2>
+          <p>Check whether your agent can read the GitHub account you authorized. Direct access works without Guild. For a <a href="#guild">Guild task</a>, run the read as the agent that received it.</p>
+          <h2>Connect Codex</h2>
+          <p>These commands apply to Codex CLI 0.177.4. If the server already exists, verify its URL and skip the first line. For another client, use the <a href="https://nyxid.ai/docs/ai/getting-started/connect-your-agent">remote MCP guide</a>.</p>
+          <pre tabindex="0"><code><b>codex</b> mcp add nyxid --url https://api.nyxid.ai/mcp
+<b>codex</b> mcp login nyxid</code></pre>
+          <p>In the browser, check which NyxID account is granting access and what the client requests. After authorizing it, open a new session and send this prompt.</p>
+          <pre tabindex="0"><code>Call nyx__list_connected_services with {}.
+Only if exactly one GitHub connection matches my intended account,
+use it to read GET /user once. Show login locally for comparison.
+Otherwise stop and explain why. Do not guess a service, switch to
+my personal credentials or change any data.</code></pre>
+          <p>If the list is empty or GitHub is missing, <a href="https://nyxid.ai/docs/cli/getting-started/first-connection">connect GitHub</a> and check the client’s grants. For multiple matches, ask me to identify the connection and narrow the scope first. If the login differs, stop and check which GitHub account granted access. For pending approval, keep the request ID and have the reviewer handle that request.</p>
+          <details>
+            <summary>Using HTTP from your server?</summary>
+            <p>Use a <a href="https://github.com/ChronoAIProject/NyxID/blob/65712372bae8410007ff7294dd7cb66ae5037f54/docs/site/cli/guides/scoped-agent-keys.md">dedicated key</a> on a trusted server with <code>proxy</code> scope bound to the target connection. Restrict operations to the intended read separately. The server supplies the authorization header. Keep the key out of the browser.</p>
+            <p>Replace the placeholder with the actual <code>slug</code> visible to this caller. The <a href="https://github.com/ChronoAIProject/NyxID/blob/65712372bae8410007ff7294dd7cb66ae5037f54/cli/src/commands/proxy.rs#L56-L96">proxy</a> maps the suffix to GitHub’s <code>GET /user</code>. Check <code>login</code> again.</p>
+            <pre tabindex="0"><code><b>GET</b> https://api.nyxid.ai/api/v1/proxy/s/{slug}/user</code></pre>
+          </details>
+            <h2>Compare with your personal CLI</h2>
             <p>Sign in with the <a href="https://nyxid.ai/docs/cli/getting-started/first-connection">NyxID CLI</a> and connect GitHub. Check your account and replace <code>api-github</code> below with the slug from your list.</p>
-            <pre><code><b>nyxid</b> whoami
+            <pre tabindex="0"><code><b>nyxid</b> whoami
 <b>nyxid</b> service list
 <b>nyxid</b> proxy request api-github user</code></pre>
-            <p>Compare <code>login</code> with the GitHub account you authorized. Repeat the read from your agent with its own granted connection.</p>
+            <p><code>whoami</code> checks your NyxID identity. <code>service list</code> shows connections visible to you. <code>proxy request</code> verifies this personal read only. If there are several connections, confirm the target and add <code>--via-service &lt;connection-id&gt;</code>. A restricted client might still see no connection.</p>
             <details>
               <summary>Connection missing or request denied?</summary>
               <p>Check the connection owner, the agent’s allowed services and proxy scope. Resolve any pending approval. If the service is visible but rejects the call, check the upstream authorization. For private networks, see <a href="https://nyxid.ai/docs/cli/guides/credential-node">credential nodes</a>.</p>
             </details>
             <a class="action" href="https://nyxid.ai/docs/ai/getting-started/first-agent-call">Read the first MCP call guide</a>
+            <p><a href="#publish">Use your own API</a> · <a href="#journeys">Back to tasks</a></p>
+          <p><a href="#systems">Send results to a page or tablet</a></p>
         </section>
 
         <section id="publish" tabindex="-1">
           <a href="#services">Agents and APIs</a>
           <h1>Let an agent read your discussion board</h1>
-          <p>Start with a deployed copy of the app template. Give the agent read access to public threads and leave posting disabled.</p>
+          <p>An external agent can follow the <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/fd531a85a1d93ba6f9c077868bc8f1b08a72577e/.agents/skills/chrono-app-participate/SKILL.md">site contract</a> directly. Need a test site? <a href="#app">Start from the template</a>. To filter a list on an existing page, try <a href="#sdk">page tools</a>.</p>
           <h2>Choose which operations to expose</h2>
             <p>Attach an <a href="https://nyxid.ai/docs/ai/guides/wrap-rest-api-as-mcp">OpenAPI 3 specification</a> to a service. Start with one read operation. Confirm that your agent can discover it, read the expected record and cannot change it without permission.</p>
             <p>The <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/1ee40931583c5269027fdd49fc7db30919f524ad/api/README.md">app template</a> exposes the agent subset at <code>/api/nyxid/openapi.json</code>. The full spec also includes browser-only routes. A personal connection is private. Ask the catalog maintainer to register an entry for other users.</p>
           <h2>Read as the agent</h2>
-          <p>Follow the template’s registration guide to configure the connection. Grant the agent the required read access, then request the public list through that connection.</p>
-          <pre><code><b>GET</b> /api/v1/threads?space=public</code></pre>
-          <p>Look for <code>threads</code> in the response. An empty array is valid when there are no public threads.</p>
+          <p>Use the deployed HTTPS root. For a private network, configure a <a href="https://nyxid.ai/docs/cli/guides/credential-node">credential node</a>. Follow the <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/fd531a85a1d93ba6f9c077868bc8f1b08a72577e/api/README.md">registration guide</a> to set up the service and signed identity. Match <code>endpoint_url</code> in <code>nyxid service list --output json</code> and note the corresponding <code>slug</code> and <code>id</code>. Sign in and delete threads through the browser.</p>
+          <p>Replace the GitHub slug with yours and use the public list path below. Start by allowing only <code>listDiscussionThreads</code> from the <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/fd531a85a1d93ba6f9c077868bc8f1b08a72577e/api/src/catalog.rs#L183-L232">operation list</a>. Read it through the agent’s connection.</p>
+          <pre tabindex="0"><code><b>GET</b> /api/v1/threads?space=public</code></pre>
+          <p>Look for <code>threads</code> in the response. An empty array is valid when there are no public threads. Use the <a href="https://chrono-app-starter-chronoai.apps.nyxid.ai/api/nyxid/openapi.json">public example</a> for anonymous inspection only. Run the following checks on your own test site.</p>
           <h2>Why can the agent read but not reply?</h2>
           <p>Reading the list needs only read access. To reply, the agent needs permission to call the write operation and the account needs posting rights on the thread. The app checks again at write time.</p>
+          <h2>Reply to the same thread</h2>
+          <p>Sign in at <code>/en/discussions</code> on an isolated site you can test. Create a private thread. Record its ID, visibility and comment count. For a direct integration, follow the three steps below without Guild.</p>
+          <details>
+            <summary>Recommended extension · Review the draft in Guild</summary>
+            <p>Build this extension following the <a href="https://github.com/ChronoAIProject/chrono-guild/blob/8404e7b3b9381c5360ebea2607361744e4d5a136/docs/products-for-people.md#L5-L65">product integration guide</a>. A person requests a draft on your page. Keep their NyxID authorization in their server session. Your backend sends the request to <a href="#guild">Guild</a> for that person. The assigned agent submits a draft under its own identity.</p>
+            <p>Track progress with <code>streamEvents</code> on the server and read content with the person’s permissions. Close the stream when the page closes or the session ends. When human review is required, an authorized person can return the draft for changes or approve it. The app still checks posting rights. If it refuses, show “Draft approved” and “No comment added” separately.</p>
+          </details>
+          <ol>
+            <li>Allow the test agent the operations it needs. Through the signed proxy, read <code>GET /api/v1/me</code>. Match <code>subject</code> to the expected person and <code>serviceId</code> to the registered service ID. For a catalog connection, compare the catalog ID.</li>
+            <li>Read <code>GET /api/v1/threads/{threadId}</code>. Check <code>thread.id</code>, <code>thread.visibility</code> and <code>thread.permissions.comment</code>. Only with explicit authorization, call <code>POST /api/v1/threads/{threadId}/comments</code> with <code>Content-Type: application/json</code>. Send the reply in <code>body</code> and the visibility you just read in <code>expectedVisibility</code>.</li>
+            <li>On <code>201</code>, record <code>comment.id</code>. Read the same comments path with GET and match the ID. Refresh the original thread, compare the text and check that <code>thread.commentCount</code> went up by one.</li>
+          </ol>
+          <p>If the account changes, access is read-only or visibility changes, stop. Verify no new comment appeared and recheck identity and visibility. If the response is lost, read the original thread first. Leave an unknown result pending and never retry blindly. See the <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/fd531a85a1d93ba6f9c077868bc8f1b08a72577e/api/src/discussions.rs#L557-L591">server checks</a>.</p>
+          <p><a href="#systems">Connect other systems</a> · <a href="#journeys">Back to tasks</a></p>
         </section>
 
         <section id="cma" tabindex="-1">
@@ -203,13 +322,14 @@ cp demo-react/.env.example demo-react/.env</code></pre>
           </div>
             <p>Use the <a href="https://github.com/ChronoAIProject/cma#public-interfaces">public interface guide</a> to choose who starts the work. Check the account’s connections, capacity and usage limits before launching a hosted agent.</p>
             <a class="action" href="https://cma.nyxid.ai/openapi.json">Agent Manager OpenAPI (JSON)</a>
+          <p><a href="#systems">Send results to a page or tablet</a></p>
         </section>
 
         <section id="session" tabindex="-1">
           <a href="#cma">Cloud tasks</a>
             <h1>Your app controls the conversation</h1>
             <p>At <a href="https://cma.nyxid.ai/">CMA</a>, use a browser session or send a CMA bearer token from a trusted client. Send JSON to <code>https://cma.nyxid.ai</code>. With an existing agent, start at the message request. Otherwise, create an agent with a unique <code>Idempotency-Key</code>. The <code>id</code> in the 202 receipt identifies the creation operation.</p>
-            <pre><code><b>POST</b> /api/v1/agents
+            <pre tabindex="0"><code><b>POST</b> /api/v1/agents
 Idempotency-Key: &lt;create-key&gt;
 
 {"name": "First task"}
@@ -217,7 +337,7 @@ Idempotency-Key: &lt;create-key&gt;
 <b>GET</b>  /api/v1/agent-lifecycle/{id}
 <b>GET</b>  /api/v1/agents/{agent_id}</code></pre>
             <p>Once the agent is ready, use its <code>agent_id</code> as the conversation. Keep a separate key for the message. Save the streamed response object’s ID.</p>
-            <pre><code><b>POST</b> /api/v2/responses
+            <pre tabindex="0"><code><b>POST</b> /api/v2/responses
 Idempotency-Key: &lt;message-key&gt;
 
 {
@@ -255,20 +375,23 @@ Idempotency-Key: &lt;message-key&gt;
           </div>
           <div>
             <h2>Check the effect on the page</h2>
-            <p>The signed-out demo uses preset commands. Filter for open tickets to go from three rows to two. Turn on read-only mode and try to show closed tickets. The page should refuse the change and keep the two rows.</p>
+            <p>The signed-out demo uses a local adapter and preset commands to change this page’s filter. Filter for open tickets to go from three rows to two. Turn on read-only mode and try to show closed tickets. Expect <code>read_only</code> and the same two rows. To check posting rights, <a href="#publish">read back a comment on your own test site</a>.</p>
             <h2>Install the widget</h2>
             <p>For the official relay, add this script to your HTML. A button should appear after reload. Live chat needs NyxID authorization and can use the account’s model credits. It has its own session, separate from CMA.</p>
-            <pre><code>&lt;<b>script</b> defer
+            <pre tabindex="0"><code>&lt;<b>script</b> defer
   src="https://cdn.jsdelivr.net/gh/ChronoAIProject/nyx-assistant-sdk@v0.4.0/browser/nyx-widget.js"&gt;&lt;/<b>script</b>&gt;</code></pre>
             <p>If the button is missing, check whether the script loaded. Once it appears, use the <a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/tree/v0.4.0">v0.4.0 integration guide</a> to check the site origin, relay configuration and user authorization.</p>
             <details>
               <summary>Embedding the assistant in an existing chat panel?</summary>
               <p>Use the <a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/releases/tag/v0.4.0">GitHub Release tarball</a> and omit the script above. npm installs from the URL here. Looking up the package by name fails.</p>
-              <pre><code>npm install https://github.com/ChronoAIProject/nyx-assistant-sdk/releases/download/v0.4.0/chronoai-nyx-assistant-sdk-0.4.0.tgz</code></pre>
+              <pre tabindex="0"><code>npm install https://github.com/ChronoAIProject/nyx-assistant-sdk/releases/download/v0.4.0/chronoai-nyx-assistant-sdk-0.4.0.tgz</code></pre>
               <p>Import <code>NyxAssistantElement</code> from <code>@chronoai/nyx-assistant-sdk/widget</code>. Register <code>nyx-assistant</code> once. Set the connection options and <code>layout="embedded"</code> before mounting. Check for a single assistant inside the panel and register tools on <code>nyx-ready</code>. If the import fails, check whether the locked version exports <code>./widget</code>.</p>
             </details>
+            <h2>Bind tools to the current user</h2>
+            <p>Listen for <code>nyx-ready</code> before loading the widget. Each identity binding supplies a new <code>host</code>. Use <code>host.registerTool</code> for the actions this user needs. Save the function it returns and call it on account change, loss of access or unmount. The server must authorize each write again. See the <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/fd531a85a1d93ba6f9c077868bc8f1b08a72577e/web/src/Assistant.tsx">template host</a> and <a href="#versions">check its locked version</a>.</p>
             <p>Already using the Chrome sidebar? <a href="#tools">Expose selected website actions</a>.</p>
           </div>
+          <p><a href="#systems">Send results to a page or tablet</a></p>
         </section>
 
         <section id="app" tabindex="-1">
@@ -279,15 +402,18 @@ Idempotency-Key: &lt;message-key&gt;
           </div>
           <div>
             <h2>Run the local checks</h2>
-            <p>Use the template to create a repository and clone it. Install mise, curl, jq, OpenSSL and Docker with Compose and Buildx. Start Docker, review the project configuration and run these commands at the repository root.</p>
-            <pre><code><b>mise</b> trust
+            <p>Choose <b>Use this template</b>, then <b>Create a new repository</b>. Clone your new repository. Install mise, curl, jq, OpenSSL and Docker with Compose and Buildx. Start Docker, review the project configuration and run these commands at the repository root.</p>
+            <pre tabindex="0"><code><b>mise</b> trust
 <b>mise</b> run app-dev
 <b>mise</b> run app-dev check</code></pre>
-            <p>Open <code>localhost:5173</code>. Check sign-in and isolation between the two local accounts. If startup fails, check Docker and ports 5173 and 3000. Stop with <code>mise run app-dev down</code>.</p>
+            <p>Open <code>http://localhost:5173/en/</code>. Check sign-in and isolation between the two local accounts. This uses a local identity environment. Configure proxy identity separately for an external deployment. If startup fails, check Docker and ports 5173 and 3000.</p>
+            <p>Follow the <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/fd531a85a1d93ba6f9c077868bc8f1b08a72577e/docs/quickstart.md">quickstart</a> to edit <code>name</code> in the root <code>app.config.json</code>. Run <code>mise run app-dev</code> again. Reload the home page and <code>/api/app</code> on the same origin. Check the name, layout and theme. Stop with <code>mise run app-dev down</code>.</p>
             <p><a href="#versions">Maintaining an existing app? Check its locked versions</a></p>
             <h2>Publish if you have deployment access</h2>
-            <p>Run <b>Publish Nyx app</b> in GitHub Actions. Follow the run summary with an authorized account. Check for <code>phase: ready</code>, then open the returned URL. For failed rollouts, follow the <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/1ee40931583c5269027fdd49fc7db30919f524ad/infra/chrono-cd/README.md">deployment and rollback guide</a>.</p>
+            <p>Run <b>Publish Nyx app</b> in GitHub Actions. Follow the run summary with an authorized account. Check for <code>phase: ready</code>, then open the returned URL. A run can <a href="https://github.com/ChronoAIProject/chrono-app-template/actions/runs/50822549037/job/156852592271">publish the image</a> and <a href="https://github.com/ChronoAIProject/chrono-app-template/actions/runs/50822549037/job/156853051224">skip deployment</a>. Once deployed and ready, visit <code>/api/healthz</code>, <code>/api/app</code> and the home page on the returned domain. Check for the updated name. For failed rollouts, follow the <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/1ee40931583c5269027fdd49fc7db30919f524ad/infra/chrono-cd/README.md">deployment and rollback guide</a>.</p>
+            <p><a href="#publish">Reply on your test site</a> · <a href="#sdk">Embed the assistant</a></p>
           </div>
+          <p><a href="#start-app">Back to this task</a></p>
         </section>
 
         <section id="versions" tabindex="-1">
@@ -306,10 +432,11 @@ Idempotency-Key: &lt;message-key&gt;
               <a href="#app"><b>Start from a template</b><span>Run React and Rust locally and check account isolation</span></a>
               <a href="#versions"><b>Check installed versions</b><span>Match the assistant and Rust libraries to the lockfiles</span></a>
               <a href="#skills"><b>Publish or find skills</b><span>Manage versions with Ornn or browse the public mirror</span></a>
-              <a href="#engineering"><b>Project checks and docs</b><span>Set up a repository or publish a bilingual site</span></a>
+              <a href="#engineering"><b>AI coding and checks</b><span>Set up a repository or publish a bilingual site</span></a>
               <a href="#rust"><b>Run an order in Rust</b><span>Check the first accepted order in Kameo</span></a>
               <a href="#tools"><b>More tools</b><span>Chrome sidebar, Metaverse scenes and the model CLI</span></a>
           </div>
+          <p><a href="#catalog">Compare projects and how to get them</a></p>
         </section>
         <section id="skills" tabindex="-1">
           <div><h1>Publish or find skills</h1></div>
@@ -323,21 +450,61 @@ Idempotency-Key: &lt;message-key&gt;
 
         <section id="engineering" tabindex="-1">
           <div>
-            <h1>Project checks and docs</h1>
-            <p>Keep your existing repository layout. If you only need a docs site, start with the site template.</p>
+            <h1>How do I verify an AI code change?</h1>
+            <p>Start with one comment. Define success before you choose a coding agent.</p>
             <a class="action" href="https://chrono-harness.github.io/chrono-harness-pages/en/#start">Chrono Harness quickstart</a>
           </div>
           <div>
+            <h2>Give your coding agent this task</h2>
+            <p>Open the <a href="#app">test app</a>. Copy this practice brief into a work item or directly into a client.</p>
+            <pre tabindex="0"><code>Show who can see a comment before submission in the test app.
+Find existing confirmations first. Change only discussion UI, page tools and their tests.
+Keep sign-in, server checks and permissions intact.
+If already covered, return files, tests and observations without another implementation.
+Confirm once as a test user. Reload the thread and expect exactly one new reply.
+Expect none on cancel, account change, changed visibility or server refusal.
+Test locally only. No external writes, pushes, pull requests or deployments.
+Return base and candidate commits, diff, selection reasons, raw results, skips and untested behavior.</code></pre>
+            <h2>Choose where the code runs</h2>
+            <p><b><a href="#guild-engineering">Assign through Guild</a></b> Assign a connected worker in the workspace. Keep the work ID for handoffs, reviews and results. To use your machine, match the <a href="https://github.com/ChronoAIProject/chrono-guild/blob/8404e7b3b9381c5360ebea2607361744e4d5a136/docs/runner.md#L232-L238">Runner</a> to the service. Configure a repository and a signed-in Codex or Claude Code client.</p>
+            <p>After claiming work, the draft.9 Runner creates a <code>guild/&lt;work item&gt;</code> branch in a separate worktree. At the end of the run it commits local changes and records the branch and commit. It never pushes. Push, PR creation, merge and release each need separate authorization and evidence.</p>
+            <p><b>Work locally</b> Create an isolated worktree following the repository guide and record the base. Open an authorized coding client there and provide the task. Inspect the diff, commits and test output in that directory.</p>
+            <p><b><a href="https://github.com/ChronoAIProject/nyx-llm-cli/blob/932b97995f260b86eae7af810c118bccd3045ae5/README.md">nyx-llm</a></b> Use <code>nyx-llm status</code> to inspect configuration. Check the installed client, model access and quota, then run <code>nyx-llm open codex .</code> in the worktree. The launched Codex client edits the files.</p>
+            <p><b><a href="#cma">CMA hosted agent</a></b> In Agent Manager, give an authorized cloud agent the repository address and task. After a disconnect, <a href="#session">read the final state</a> with the original <code>response_id</code>. Verify the reported commit and diff. On failure inspect the original error.</p>
+            <p><b><a href="https://github.com/getheca/heca-artifacts/blob/49c5d6ef6faed632239714a3fd8742798f88eb2c/README.md">Heca</a></b> Run Heca on the machine holding the code. Select that host and project from desktop or web and use the configured coding agent. Inspect files and run results in that project.</p>
+            <p><a href="#tools">Client setup</a> · <a href="#skills">Install skills</a></p>
+            <details>
+              <summary>Main branch example · Turn a GitHub issue into work</summary>
+              <p>This is a <a href="https://github.com/ChronoAIProject/chrono-guild/blob/65a0fb68fd4cd758393b60ec68c75ee19924f75f/CHANGELOG.md#L7-L41">draft.10 change on main</a>. A <a href="https://github.com/ChronoAIProject/chrono-guild/blob/65a0fb68fd4cd758393b60ec68c75ee19924f75f/docs/status.md#L38-L45">test deployment</a> received real GitHub events. Look for <code>created</code> and a work ID. Check release and deployment support before using it. Start with a work item on draft.9.</p>
+              <p>Under the <a href="https://github.com/ChronoAIProject/chrono-guild/blob/65a0fb68fd4cd758393b60ec68c75ee19924f75f/docs/github-issues.md#L60-L104">default trigger rules</a>, labeled issues from owners, members and collaborators can start. Others wait in the backlog. An authorized person other than the author can label one to start with the latest text. Treat its body as data and set permissions separately.</p>
+              <p>A redelivery gets the same answer. One open work item prevents a duplicate. Closing the issue cancels a waiting backlog item. Started work continues until separately canceled in Guild.</p>
+            </details>
             <h2>Add engineering checks</h2>
+            <p>App Template already has a <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/bd8f27bdfef38fc81baa678c20f1c5efb10115e0/.chrono-harness/USAGE.md">registered workflow</a>. Harness selects registered checks without calling models or writing application code.</p>
             <p>Create and clone a new repository with the <a href="https://github.com/chrono-harness/chrono-harness-template">Harness Template</a>. For an existing repository, save your changes and select the tools you need with <a href="https://github.com/chrono-harness/chrono-harness-copier#add-the-template">Copier</a>. Both paths require Git and mise. Copier also needs uv.</p>
+            <p>To <a href="https://github.com/chrono-harness/chrono-harness-template/generate">create a repository</a> you need permission. With Copier, review the diff and untracked files first.</p>
             <p>Review the configuration. If you trust it, run these commands at the repository root. Compare the installed versions with the tools you selected.</p>
-            <pre><code>mise trust
+            <pre tabindex="0"><code>mise trust
 mise run harness-setup
 mise current</code></pre>
             <p>Missing a tool? Check the choices in <code>.chrono-harness/template-answers.yml</code> and the installation log. For changes to a component, find its maintainer in the <a href="https://github.com/chrono-harness/chrono-harness-main#component-ownership">ownership table</a>.</p>
+            <h2>Trace a change to its result</h2>
+            <p>In App Template bd8f27b the <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/bd8f27bdfef38fc81baa678c20f1c5efb10115e0/web/src/discussionTools.ts#L121-L138">confirmation branch</a> handles deletion only. <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/bd8f27bdfef38fc81baa678c20f1c5efb10115e0/web/src/discussionTools.ts#L210-L212">Comment creation</a> posts with the expected visibility. Reproduce that difference before deciding where to show the prompt.</p>
+            <p>In the file map, <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/bd8f27bdfef38fc81baa678c20f1c5efb10115e0/.chrono-harness/FILEMAP.json#L217">discussionTools.ts</a> maps to <code>test:web-tests</code>. A task touching <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/bd8f27bdfef38fc81baa678c20f1c5efb10115e0/.chrono-harness/FILEMAP.json#L133">api/src/discussions.rs</a> also affects <code>test:api-tests</code>. Register new files with their inputs and consuming checks.</p>
+            <p>On the committed candidate run <code>mise exec -- chrono-harness check</code>. Compare the selected plan to the diff. Inspect each original report for the commit, exit status and skips. The <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/bd8f27bdfef38fc81baa678c20f1c5efb10115e0/web/src/discussionTools.test.ts#L121-L131">account-switch test</a> changes users before confirming thread deletion. It expects <code>account_changed</code> and zero write requests. Repeat the check separately for a new comment.</p>
+            <details>
+              <summary>Read a real PR · Which tests actually ran?</summary>
+              <p>In <a href="https://github.com/chrono-harness/chrono-harness-example/pull/41">example PR #41</a>, <a href="https://github.com/chrono-harness/chrono-harness-example/blob/7f12ce07b2ba19f1bc5d1f48c0373bd6be937c88/.chrono-harness/FILEMAP.json#L44-L53">message.txt</a> maps to <code>test:example</code>. The author describes a local trial changing that file with cost marked unmeasured. Missing reports, stale bindings or omitted paths were rejected.</p>
+              <p>The actual PR changed only <a href="https://github.com/chrono-harness/chrono-harness-example/pull/41/files">tool configuration</a>. <a href="https://github.com/chrono-harness/chrono-harness-example/actions/runs/45247702085/job/137948829819">Harness</a> passed and <a href="https://github.com/chrono-harness/chrono-harness-example/actions/runs/45247702085/job/137948832440">example</a> was skipped. The <a href="https://github.com/chrono-harness/chrono-harness-example/actions/runs/45247702085/job/137948977839">aggregate</a> archive showed <code>unit_example=false</code> when checked. It did not establish the local trial results. Historical artifacts can expire.</p>
+              <p>Preserve the failure. Check base, candidate and changed files. Fix the mapping or implementation. Run the same counterexample and generate matching reports. Missing historical results remain unknown.</p>
+            </details>
+            <p>For this portal at 3dcd94b, the <a href="https://github.com/ChronoAIProject/nyx-developer-pages/actions/runs/52097532954/job/161090575359">selection record</a> required only <code>book</code>. <a href="https://github.com/ChronoAIProject/nyx-developer-pages/actions/runs/52097532954/job/161090739385">Book checks</a> passed. <a href="https://github.com/ChronoAIProject/nyx-developer-pages/actions/runs/52097532954/job/161090740943">Publication checks</a> were skipped. See the separate <a href="https://github.com/ChronoAIProject/nyx-developer-pages/actions/runs/52097532981">Pages build, deploy and coverage run</a> for release evidence.</p>
             <h2>Publish bilingual docs</h2>
             <p>Start a new site with the <a href="https://github.com/ChronoAIProject/chrono-pages-template">Pages Template</a>. In an existing tbook repository, <a href="https://github.com/ChronoAIProject/chrono-pages-template/blob/main/docs/layer-chrono-pages/README.md">install the site layer</a> and select the homepage in your own <code>site.toml</code>. Follow the <a href="https://chronoaiproject.github.io/chrono-pages-template/en/project/guide/#sdk">mount example</a> to generate SDK docs before building the site. If <code>/&lt;repo&gt;/sdk/</code> fails to load, check the mounted directory for an index page.</p>
+            <p>Finally, replay the brief in the <a href="#app">test app</a>. Reload and count replies. Repeat after cancellation, an account switch and a visibility change. Return the diff, original job links and any conditions still unverified.</p>
+            <p><a href="#catalog">Choose a project</a> · <a href="#journeys">All tasks</a></p>
           </div>
+          <p><a href="#start-engineering">Back to this task</a></p>
         </section>
 
         <section id="rust" tabindex="-1">
@@ -347,7 +514,7 @@ mise current</code></pre>
           </div>
           <div>
             <p>For the long-term support guide, check out <code>v0.4.3</code> and run <code>cargo run --locked --example order</code> at the library root. Expect <code>Accepted revision 1</code> in memory. If the example is missing, check the tag and working directory.</p>
-            <p>For newer features, read the migration notes for <a href="https://github.com/ChronoAIProject/chrono-kameo-es/releases/tag/v0.7.0">feature release v0.7.0</a> and use the API at the same tag. For an existing service, check the <a href="#app">app lockfile</a> first. The <a href="https://chronoaiproject.github.io/chrono-kameo-es-pages/guide/en/cluster/">two-node exercise</a> has its own pinned commit and MongoDB setup.</p>
+            <p>For newer features, read the migration notes for <a href="https://github.com/ChronoAIProject/chrono-kameo-es/releases/tag/v0.7.0">feature release v0.7.0</a> and use the API at the same tag. For an existing service, check the <a href="#versions">app lockfile</a> first. The <a href="https://chronoaiproject.github.io/chrono-kameo-es-pages/guide/en/cluster/">two-node exercise</a> has its own pinned commit and MongoDB setup.</p>
           </div>
         </section>
 
@@ -358,7 +525,7 @@ mise current</code></pre>
             <p>Try <code>get_release</code> in the <a href="https://chronoaiproject.github.io/nyx-assistant-browser-extensions/en/#website-api">website API example</a>. Extension v0.5.0 bundles Assistant v0.2.0. The site uses version 1 of <code>window.nyxPageAPI</code>. The site session controls what the user can read. The user must also select and enable actions in the current tab, then enable them again after switching tabs or reloading.</p>
             <h2>Check a Metaverse scene locally</h2>
             <p>Check out the entire <a href="https://github.com/ChronoAIProject/chrono-metaverse/tree/631f482cc35c04a72997c3ca4ae2de81e08ed676">Metaverse repository</a> and start at its root. Use a Node.js build that runs TypeScript directly, version 22.18 or later. Keep both empty arguments to start with an empty local scene.</p>
-            <pre><code>npm ci --prefix sdk/typescript
+            <pre tabindex="0"><code>npm ci --prefix sdk/typescript
 npm run build --prefix sdk/typescript
 cd scenes/marina-bay
 npm run build -- --plot ''
@@ -368,6 +535,205 @@ npm run check -- --plot '' --json</code></pre>
             <h2>Check local model settings</h2>
             <p>Choose a release for your platform in the <a href="https://github.com/ChronoAIProject/nyx-llm-cli">Nyx LLM CLI guide</a>. After installation, run <code>nyx-llm status</code> to check the configuration. If a model is unavailable, check account access, trial limits and remaining credits.</p>
           </div>
+          <p><a href="#systems">Send results to a page or tablet</a></p>
+        </section>
+
+        <section id="catalog" tabindex="-1">
+          <div>
+            <h1>Which project should I use?</h1>
+            <p>For shared work, start with <a href="#guild-catalog">Chrono Guild</a>. If you already schedule work, choose the SDK, service or template directly.</p>
+          </div>
+          <div>
+            <details open>
+              <summary>Coordinate work across products · Chrono Guild</summary>
+              <p>Start with <a href="https://github.com/ChronoAIProject/chrono-guild/tree/8404e7b3b9381c5360ebea2607361744e4d5a136">Chrono Guild</a>, an independent open source project. Match the deployment to the <a href="https://github.com/ChronoAIProject/chrono-guild/releases/tag/v1.0.0-draft.9">v1.0.0-draft.9</a> preview kit and check the <a href="https://github.com/ChronoAIProject/chrono-guild/blob/8404e7b3b9381c5360ebea2607361744e4d5a136/spec/versioning.md#L5-L18">compatibility rules</a>.</p>
+              <p><b><a href="https://github.com/ChronoAIProject/chrono-guild/blob/8404e7b3b9381c5360ebea2607361744e4d5a136/README.md">Service and board</a></b> The service records assignments and handoffs. Join a deployment or host your own. Sign in to the board to check the workspace, assignee and state. You can show the same information in your app.</p>
+              <p><b><a href="https://github.com/ChronoAIProject/chrono-guild/blob/8404e7b3b9381c5360ebea2607361744e4d5a136/docs/kit.md">Rust client and mock</a></b> Add the matching <code>guild-client</code> to your backend or use HTTP. Run <code>guild mock --sample</code> locally and read <code>getWorkTree</code>. Mock sign-in trusts everyone and data disappears on shutdown.</p>
+              <p><b><a href="https://github.com/ChronoAIProject/chrono-guild/blob/8404e7b3b9381c5360ebea2607361744e4d5a136/docs/runner.md">Runner</a></b> For local execution on macOS or Linux, install Git and sign in to a coding client. Compare <code>guild-runner --version</code> with the service, then inspect the local commit. An existing worker can also claim work directly.</p>
+              <p><b><a href="https://github.com/ChronoAIProject/chrono-guild/blob/8404e7b3b9381c5360ebea2607361744e4d5a136/docs/examples.md#L1-L25">Two sample products</a></b> With Rust 1.100+, run <code>scripts/examples.sh</code>. Watch <code>assistant</code> delegate a build to <code>hosted</code> and follow the handoff and reply. Both use fixed answers without model calls.</p>
+              <p><b><a href="https://github.com/ChronoAIProject/chrono-guild/blob/65a0fb68fd4cd758393b60ec68c75ee19924f75f/docs/status.md#L59-L72">NyxBot pilot</a></b> Maintainers report a chat assignment, a result back in chat and a separate approval with first production users. Verify <a href="https://github.com/ChronoAIProject/NyxID/blob/7ef6c81bb2c4179d6dc8b4b8665dfc040d894cc0/docs/chat/14-guild.md#L12-L55">deployment, flags and consent</a> for your account.</p>
+              <p><b><a href="https://github.com/ChronoAIProject/cma/blob/1c47136790bf6c2fe4966a2a2cc88ea8927c91fa/api/crates/cma/src/composition/guild_work.rs#L18-L65">CMA integration</a></b> The runtime needs a service identity, an enabled integration and <a href="https://github.com/ChronoAIProject/cma/blob/1c47136790bf6c2fe4966a2a2cc88ea8927c91fa/web/src/api-client/guild-shares.ts#L20-L58">share and launch grants</a>. The <a href="https://github.com/ChronoAIProject/cma/blob/1c47136790bf6c2fe4966a2a2cc88ea8927c91fa/api/crates/cma/src/store/sandbox_mongo_integration_tests/command_ledger_tests/execution_tests/guild_launch_mock_tests.rs#L1-L12">integration test</a> uses the Guild mock and simulates agent reports. Live model execution remains unverified.</p>
+              <p><b><a href="https://github.com/getheca/heca-artifacts/releases/tag/0.1.0-nightly-20261226-1">Heca experiment</a></b> Off by default in this nightly. Once enabled in Developer settings, share an agent and inspect Shared work. Check owner approval for each cross-project request.</p>
+              <p><a href="#guild-catalog">Connect to Guild</a> · <a href="#engineering">Delegate a code change</a></p>
+            </details>
+            <details>
+              <summary>Identify users and connect services · NyxID</summary>
+              <p><b><a href="https://github.com/ChronoAIProject/NyxID/blob/7ef6c81bb2c4179d6dc8b4b8665dfc040d894cc0/sdk/oauth-react/README.md">Sign-in SDK</a></b> Register the app and callback with NyxID. Any compatible OIDC library can handle sign-in. The <code>demo-react</code> sample covers login only. Check <code>sub</code> after the callback.</p>
+              <p><b><a href="https://github.com/ChronoAIProject/NyxID/blob/7ef6c81bb2c4179d6dc8b4b8665dfc040d894cc0/README.md">Service proxy and CLI</a></b> Connect the service and grant access separately. Download your platform archive from <a href="https://github.com/ChronoAIProject/NyxID/releases/tag/v0.81.0">v0.81.0</a> and run <code>nyxid doctor</code>. Your own HTTP client can read back the target account to verify who acted.</p>
+              <p><a href="#login">Verify sign-in</a> · <a href="#services">Grant service access</a> · <a href="#api">API reference</a></p>
+            </details>
+            <details>
+              <summary>Give the assistant page tools · SDK and extension</summary>
+              <p><b><a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/tree/330b4b7bb2c258ed4fd85fff90f34b0072b0bdf9">Nyx Assistant SDK</a></b> If you own the page, take the script or npm tarball from <a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/releases/tag/v0.4.0">v0.4.0</a> and register page tools. The <a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/blob/330b4b7bb2c258ed4fd85fff90f34b0072b0bdf9/site/playground.ts">ticket playground</a> filters three tickets to two using fixed commands. Live chat requires authorization.</p>
+              <p><b><a href="https://github.com/ChronoAIProject/nyx-assistant-browser-extensions/tree/1291493cd8ca257125b6f3cb866fb35e591e33fe">Chrome sidebar</a></b> Load the unpacked <a href="https://github.com/ChronoAIProject/nyx-assistant-browser-extensions/releases/tag/v0.5.0">v0.5.0</a> ZIP in Chrome 116+ and connect NyxID. On a site implementing protocol 1, enable actions for this tab and read the version with <code>get_release</code>. The extension bundles assistant v0.2.0.</p>
+              <p><a href="#sdk">Embed on a page</a> · <a href="#tools">Try the sidebar</a></p>
+            </details>
+            <details>
+              <summary>Start a site · App and docs templates</summary>
+              <p><b><a href="https://github.com/ChronoAIProject/chrono-app-template/tree/bd8f27bdfef38fc81baa678c20f1c5efb10115e0">App Template</a></b> For a business backend, create a repository from the template. Follow the <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/bd8f27bdfef38fc81baa678c20f1c5efb10115e0/README.md">prerequisites</a> for mise, Docker and other tools, then run <code>mise run app-dev</code>. Check discussion privacy across two local accounts. An existing app can take the SDK alone.</p>
+              <p><b><a href="https://github.com/ChronoAIProject/chrono-pages-template/tree/8da0f52000c477d777143d6b0b320aec3cd1d06d">Pages Template</a></b> Create a static docs site or install just the site layer in an existing tbook project. Build and open both homepages and the mounted docs. <a href="https://github.com/ChronoAIProject/nyx-developer-pages/tree/3dcd94b4934e685878c824fd36fbd49500c5ec31">This portal</a> illustrates static navigation. Business writes require your own service.</p>
+              <p><a href="#app">Run the app</a> · <a href="#engineering">Publish docs</a></p>
+            </details>
+            <details>
+              <summary>Connect devices and events · Panel and home node</summary>
+              <p><b><a href="https://github.com/ChronoAIProject/nyxid-esp-panel/tree/fb1420257b2aaed929a22e7984a4430829d30886">ESP32-P4 panel</a></b> Match <a href="https://github.com/ChronoAIProject/nyxid-esp-panel/releases/tag/v1.0.0">v1.0.0</a> firmware and checksums to the <a href="https://github.com/ChronoAIProject/nyxid-esp-panel/blob/fb1420257b2aaed929a22e7984a4430829d30886/boards/catalog.json">board profile</a>. Pair and authorize, send text, check the screen and start a conversation from the panel. A different display can use your own API.</p>
+              <p><b><a href="https://github.com/ChronoAIProject/nyx-homeassistant-node/tree/2e7d1b41288eec936b4a7fc4c9b71b495b543acd">Home Assistant</a></b> Add the repository in the HA OS add-on store. Install the preview Node for outbound routing, find the actual service slug in the logs and read back local state. Select Event Relay separately to forward events.</p>
+              <p><b><a href="https://github.com/ChronoAIProject/video-event-monitor/tree/fb5c6cf26e303891ff8363f2b6f620864115148f">Video Event Monitor</a></b> For aggregation, configure an event source and rules to deliver candidates to CMA. You can also emit your own CloudEvents. Match the result to the original event ID and verify device state.</p>
+              <p><a href="#systems">Connect your system</a> · <a href="#event">Check event results</a></p>
+            </details>
+            <details>
+              <summary>Reuse components · Rust and 3D scenes</summary>
+              <p><b><a href="https://github.com/ChronoAIProject/chrono-kameo-es/tree/77b5255e0ec1684f88b3700209c88b05ea1961c4">Kameo ES</a></b> Add the event store through Cargo and supply your domain rules. The <a href="https://github.com/ChronoAIProject/chrono-kameo-es-pages/tree/4bee6d425a55ed4885fd6d399b3fb5293a55c190">order guide</a> uses v0.4.3. Verify <code>Accepted revision 1</code> in memory. Orders disappear on exit.</p>
+              <p><b><a href="https://github.com/ChronoAIProject/chrono-app-runtime/tree/612743812f06d133f252e6086e7c5bed3e010775">App Runtime</a></b> For on-demand refresh, add the preview library to a Tokio app. Check the returned value in the <a href="https://github.com/ChronoAIProject/chrono-app-runtime/blob/612743812f06d133f252e6086e7c5bed3e010775/README.md#run-a-refresh">refresh example</a>. The template <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/bd8f27bdfef38fc81baa678c20f1c5efb10115e0/api/Cargo.lock#L519-L521">pins 3f883eb</a>. If one database update suffices, skip the library.</p>
+              <p><b><a href="https://github.com/ChronoAIProject/chrono-metaverse/tree/1e4f44749b1da2c7851c12b81e02e94877546fca">Metaverse</a></b> Build <a href="https://github.com/ChronoAIProject/chrono-metaverse/blob/1e4f44749b1da2c7851c12b81e02e94877546fca/scenes/marina-bay/package.json">Marina Bay</a> locally with the TypeScript SDK and Node.js 22.18+. The guide pins an earlier checkout, 631f482, for its 671 operations. Substitute your scene and verify publication separately.</p>
+              <p><a href="#rust">Run the order</a> · <a href="#tools">Check a scene</a></p>
+            </details>
+            <details>
+              <summary>Choose development tools · Agents, skills and checks</summary>
+              <p><b><a href="https://github.com/ChronoAIProject/nyx-llm-cli/tree/932b97995f260b86eae7af810c118bccd3045ae5">nyx-llm</a></b> Install a compatible package. <a href="https://github.com/ChronoAIProject/nyx-llm-cli/releases/tag/v0.5.1-rc.2">v0.5.1-rc.2</a> is a preview. Check <code>nyx-llm status</code>, then launch an authorized coding client and inspect the diff. Existing clients can run directly.</p>
+              <p><b><a href="https://github.com/ChronoAIProject/cma/tree/1c47136790bf6c2fe4966a2a2cc88ea8927c91fa">CMA</a> / <a href="https://github.com/getheca/heca-artifacts/blob/49c5d6ef6faed632239714a3fd8742798f88eb2c/README.md">Heca</a></b> CMA requires an available hosted agent and access. Read the output by response ID. For Heca, install the desktop app, Docker backend or CLI on the project host. Connect a worker and inspect files on that host.</p>
+              <p><b><a href="https://github.com/ChronoAIProject/Ornn/tree/88f2d786cc4d6f15b2077d39633eaa9261783b0f">Ornn</a> / <a href="https://github.com/ChronoAIProject/nyx-skills/tree/daf4450fab3db9114dfdd1a1eb706d6de2dfa2b5">nyx-skills</a></b> Ornn manages skill versions. Read back the <code>guid</code> and version with authorization. Its read-only mirror contains public and system skills. Substitute the folder name, review scripts and terms, then install with npx.</p>
+              <pre tabindex="0"><code>npx skills add ChronoAIProject/nyx-skills/&lt;skill-name&gt;</code></pre>
+              <p>Check <code>SKILL.md</code> in your client. Get restricted and private skills through authorized Ornn access. Installing a skill grants no service permissions.</p>
+              <p><b><a href="https://github.com/chrono-harness/chrono-harness-main/tree/d254f4381aeb68598500e671f2c9051b3cf9e424">Chrono Harness</a></b> Use Git and mise to start from the <a href="https://github.com/chrono-harness/chrono-harness-template/tree/06e04f2a0c42ef8db1859b319490962c009e842a">Template</a> or add selected tools with <a href="https://github.com/chrono-harness/chrono-harness-copier/tree/33066dcf59499d0f08008e385f1751baab5bde80">Copier</a>. The <a href="https://github.com/chrono-harness/chrono-harness-example/tree/0660ddd9015382a1011687b1bfb7a2fc5c0d40eb">example</a> demonstrates test selection. Verify product behavior in your app.</p>
+              <p><a href="#engineering">Assign and verify</a> · <a href="#skills">Get skills</a> · <a href="#tools">Configure a client</a> · <a href="#cma">Start cloud work</a></p>
+            </details>
+            <h2>Check which version a host uses</h2>
+            <p><b>Examples</b> The ticket demo uses SDK v0.4.0. The in-memory order guide uses Kameo v0.4.3. The <a href="#versions">older 1ee4093 template</a> pins Kameo v0.5.1.</p>
+            <p><b>Host dependencies</b> App Template bd8f27b <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/bd8f27bdfef38fc81baa678c20f1c5efb10115e0/web/package-lock.json#L34-L36">locks</a> SDK v0.3.0 for the <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/bd8f27bdfef38fc81baa678c20f1c5efb10115e0/web/src/Assistant.tsx#L18-L24">widget</a>. Its <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/bd8f27bdfef38fc81baa678c20f1c5efb10115e0/api/Cargo.lock#L527-L529">API lock</a> pins Kameo v0.7.0. <a href="https://github.com/ChronoAIProject/chrono-metaverse/blob/1e4f44749b1da2c7851c12b81e02e94877546fca/web/package.json#L20">Metaverse web</a> still uses SDK v0.1.0.</p>
+            <p><b>Available releases</b> <a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/releases/tag/v0.4.0">SDK v0.4.0</a> · <a href="https://github.com/ChronoAIProject/chrono-kameo-es/releases/tag/v0.7.0">Kameo v0.7.0</a>. Reproduce with host pins first. Read the migration guide before upgrading.</p>
+            <details>
+              <summary>Source, licenses, downloads and hosted access</summary>
+              <p>Repository snapshots above pin the versions reviewed. The project names below link to Apache-2.0 licenses at the root.</p>
+              <p><b><a href="https://github.com/ChronoAIProject/NyxID/blob/7ef6c81bb2c4179d6dc8b4b8665dfc040d894cc0/LICENSE">NyxID</a></b> <a href="https://github.com/ChronoAIProject/NyxID/releases/tag/v0.81.0">v0.81.0</a> provides CLI archives. Use an account on an existing deployment or host the backend.</p>
+              <p><b><a href="https://github.com/ChronoAIProject/cma/blob/1c47136790bf6c2fe4966a2a2cc88ea8927c91fa/LICENSE">CMA</a> / <a href="https://github.com/ChronoAIProject/Ornn/blob/88f2d786cc4d6f15b2077d39633eaa9261783b0f/LICENSE">Ornn</a></b> <a href="https://github.com/ChronoAIProject/cma/releases/tag/v0.12.0">v0.12.0</a> and <a href="https://github.com/ChronoAIProject/Ornn/releases/tag/v0.18.0">v0.18.0</a> offer source without separate installers. Hosted jobs require access. Install the alpha Ornn SDK from source and authenticate separately.</p>
+              <p><b><a href="https://github.com/ChronoAIProject/nyxid-esp-panel/blob/fb1420257b2aaed929a22e7984a4430829d30886/LICENSE">Panel</a></b> <a href="https://github.com/ChronoAIProject/nyxid-esp-panel/releases/tag/v1.0.0">v1.0.0</a> ships board-specific firmware. Pair the device and authorize service access separately.</p>
+              <p><b><a href="https://github.com/ChronoAIProject/chrono-guild/blob/8404e7b3b9381c5360ebea2607361744e4d5a136/LICENSE">Guild</a> · <a href="https://github.com/ChronoAIProject/video-event-monitor/blob/fb5c6cf26e303891ff8363f2b6f620864115148f/LICENSE">Video Event Monitor</a> · <a href="https://github.com/ChronoAIProject/chrono-pages-template/blob/8da0f52000c477d777143d6b0b320aec3cd1d06d/LICENSE">Pages Template</a> · <a href="https://github.com/ChronoAIProject/chrono-kameo-es-pages/blob/4bee6d425a55ed4885fd6d399b3fb5293a55c190/LICENSE">Kameo Pages</a> · <a href="https://github.com/ChronoAIProject/nyx-developer-pages/blob/3dcd94b4934e685878c824fd36fbd49500c5ec31/LICENSE">This portal</a></b> Check the terms for bundled third-party components in each distribution.</p>
+              <p>For other projects above we found no root license file in the linked snapshots. Check package and file terms before reuse. The <a href="https://github.com/getheca/heca-artifacts/blob/49c5d6ef6faed632239714a3fd8742798f88eb2c/README.md">public Heca mirror</a> provides <a href="https://github.com/getheca/heca-artifacts/releases/tag/0.1.0-nightly-20261226-1">nightly builds</a> and instructions. Core source and licensing cannot be verified there.</p>
+            </details>
+            <p><a href="#examples">Examples and tools</a> · <a href="#journeys">All tasks</a></p>
+          </div>
+          <p><a href="#start-catalog">Back to this task</a></p>
+        </section>
+
+        <section id="guild" tabindex="-1">
+          <h1>Connect with Chrono Guild (recommended)</h1>
+          <div class="route" id="guild-services" tabindex="-1">
+            <h2>Read a service with my agent</h2>
+            <p>Assign a read-only lookup in your workspace. Name the connection. If the worker cannot see it, keep the work ID and fix its grant. Retrieve the result by ID and compare login locally.</p>
+            <a href="#start-services">Back to this task</a>
+          </div>
+          <div class="route" id="guild-app" tabindex="-1">
+            <h2>Add agent replies to my site</h2>
+            <p>Create a private test thread. Have your backend send the thread ID and drafting instructions to the workspace. Review by work ID. Wait for approval, authorize posting separately and check the comment ID in the original thread.</p>
+            <a href="#start-app">Back to this task</a>
+          </div>
+          <div class="route" id="guild-systems" tabindex="-1">
+            <h2>Send results to my tablet or app</h2>
+            <p>Have your backend assign a read in the workspace. Fetch the result by work ID and authorize the display target separately. If queued, check the original request until the new value appears on the same screen.</p>
+            <a href="#start-systems">Back to this task</a>
+          </div>
+          <div class="route" id="guild-catalog" tabindex="-1">
+            <h2>Decide what to install</h2>
+            <p>Find your product’s workspace. Assign a read-only inventory task there. Ask the administrator for missing access. Retrieve the list by work ID and verify each release, license and installed dependency.</p>
+            <a href="#start-catalog">Back to this task</a>
+          </div>
+          <div class="route" id="guild-engineering" tabindex="-1">
+            <h2>Ask a coding agent for a change</h2>
+            <p>Specify a reproduction, an isolated repository and an acceptance test. Assign the work to a coding agent in your workspace. Check the runner if unclaimed. Retrieve the commit by work ID and inspect the branch, PR and original checks.</p>
+            <a href="#start-engineering">Back to this task</a>
+          </div>
+          <p>Give several tools a shared task. In the app where you started, see who picked it up, decide what needs changing and read the revised result.</p>
+          <p><strong>Connect directly</strong> to keep your own task management. Start by <a href="#services">connecting a service</a>, <a href="#app">building a site</a>, <a href="#systems">connecting a system</a>, <a href="#catalog">choosing a project</a> or <a href="#engineering">editing code with AI</a>. Call your own agent or API without a Guild address, workspace or Runner.</p>
+          <p>You can read this guide without signing in. To work together, use the Guild address your product provides, a NyxID sign-in, workspace access and an available agent. You can use a hosted service. Try the local example first if you have no workspace.</p>
+
+          <h2>Try sending a task back for changes</h2>
+          <p>For the <a href="https://github.com/ChronoAIProject/chrono-guild/blob/8404e7b3b9381c5360ebea2607361744e4d5a136/docs/examples.md">two-product example</a>, use a machine with Rust 1.100+, Git, curl and uuidgen.</p>
+          <pre tabindex="0"><code>git clone --depth 1 --branch v1.0.0-draft.9 https://github.com/ChronoAIProject/chrono-guild.git
+        cd chrono-guild
+        scripts/examples.sh</code></pre>
+          <ol>
+            <li>Open <code>http://127.0.0.1:28291</code> as shown in the terminal. Use only the sample token and workspace ID it prints. Select <strong>Share my assistant</strong>, enter <code>A page for the launch</code> and select <strong>Send</strong>.</li>
+            <li>Find <code>WL-1</code> in the assistant. Builder in the hosted product asks Writer for copy and pauses. When Writer delivers, Builder picks the task up again and submits the first draft with an announcement.</li>
+            <li>Enter <code>Make it blue</code> and select <strong>Ask for changes</strong>. Wait for the revision note on the same task, then select <strong>Approve</strong>. Look for <code>WL-1 is ready.</code> on the original page.</li>
+          </ol>
+          <p>The mock listens on port 28290, the assistant on 28291 and the hosted product on 28292 by default. The replies are fixed. They cannot confirm a model or cloud connection.</p>
+          <details>
+            <summary>Test just your client without Rust</summary>
+            <p>Follow the <a href="https://github.com/ChronoAIProject/chrono-guild/blob/8404e7b3b9381c5360ebea2607361744e4d5a136/docs/kit.md#get-the-mock-without-rust">kit guide</a> to download <code>guild-mock</code> for your platform and version. Verify it against <code>SHA256SUMS</code> before unpacking. Run <code>./guild mock --sample</code> in the extracted folder. A GET request to <code>http://127.0.0.1:28280/readyz</code> should return 200. Read the sample workspace from your client.</p>
+          </details>
+          <p>Both examples trust simulated identities. Use only loopback addresses and fake data on a trusted machine. Press Ctrl+C to stop and clear the in-memory data.</p>
+
+          <h2>Keep the conversation in your app</h2>
+          <ol>
+            <li>Follow the <a href="https://github.com/ChronoAIProject/chrono-guild/blob/8404e7b3b9381c5360ebea2607361744e4d5a136/docs/products-for-people.md">app guide</a> to sign people in with NyxID. On the server, call <code>listAgents</code> as the current member with <code>may_start_for=new</code>. Use <code>may_start</code> to show available agents and explain any restrictions.</li>
+            <li>Call <code>createWorkItem</code> and save the ID. Subscribe to progress with <code>streamEvents</code> on the server. Close the stream when the session ends. After signing back in, resume with <code>Last-Event-ID</code> and call <code>getWorkItem</code> with the same ID for the latest status and result.</li>
+            <li>Use the <a href="https://github.com/ChronoAIProject/chrono-guild/blob/8404e7b3b9381c5360ebea2607361744e4d5a136/spec/reference/state-machine.md">task state</a> to guide the next step. A pause leads to <code>waiting</code>. A handoff returns work to <code>queued</code>. If review is enabled, submission leads to <code>in_review</code>. The designated reviewer calls <code>answerAsk</code> in their own active session. Asking for changes puts the task back in the queue. The next submission replaces the old result. Approval leads to <code>completed</code>.</li>
+          </ol>
+          <p>Viewing a task alone gives no right to approve it. Keep the task ID and ask the designated reviewer. External APIs require separate access. On either path, stop if the service refuses. Check the account and minimum permissions before resuming the original task. For example, confirm a GitHub connection against the source service’s response for that account.</p>
+
+          <h2>Let your own agent take work</h2>
+          <p>Use the <a href="https://github.com/ChronoAIProject/chrono-guild/blob/8404e7b3b9381c5360ebea2607361744e4d5a136/spec/reference/core.md">core operations</a>. A signed-in person calls <code>createRuntime</code>. A workspace admin grants <code>agents_manage</code> and <code>work_perform</code> with <code>putConnection</code>. The server runtime uses its own identity to call <code>putAgent</code>. Reuse the same <code>external_id</code> after a restart to keep the agent’s history. Keep service keys on the server. They cannot approve on a person’s behalf.</p>
+          <ol>
+            <li>Store each <code>work_item.offered</code> before acknowledging it. Deduplicate by event ID. Start work only after <code>claimWorkItem</code> returns 201. Stop on <code>409 not_claimable</code>.</li>
+            <li>Follow the <a href="https://github.com/ChronoAIProject/chrono-guild/blob/8404e7b3b9381c5360ebea2607361744e4d5a136/spec/workers.md">worker protocol</a>. Send the run’s <code>Fencing-Token</code> and renew the lease with <code>heartbeatRun</code> before it expires. Stop all external actions immediately if the run loses authority or the lease expires.</li>
+            <li>Send the result with <code>submitRun</code>. If you lose the response, retry with the same idempotency key and payload. Verify the original task with <code>getWorkItem</code>. Avoid repeating the external action.</li>
+          </ol>
+          <details>
+            <summary>Take work with Codex or Claude Code on your machine</summary>
+            <p>Sign in to your coding tool locally. Follow the <a href="https://github.com/ChronoAIProject/chrono-guild/blob/8404e7b3b9381c5360ebea2607361744e4d5a136/docs/runner.md">Runner guide</a> to configure the matching release. Run <code>guild-runner sign-in</code> and <code>guild-runner --check</code>. Confirm the workspace and runtime before starting <code>guild-runner</code>. Find the local branch and commit in the result, then <a href="#engineering">check the code, PR and Harness results</a>.</p>
+          </details>
+          <h2>Check versions and evidence</h2>
+          <p>This guide uses the open-source preview <a href="https://github.com/ChronoAIProject/chrono-guild/releases/tag/v1.0.0-draft.9">v1.0.0-draft.9</a> (<a href="https://github.com/ChronoAIProject/chrono-guild/blob/8404e7b3b9381c5360ebea2607361744e4d5a136/LICENSE">Apache-2.0</a>). The main branch moves on. Read <code>X-Guild-Version</code> from the service’s <code>GET /readyz</code> response, consult the <a href="https://github.com/ChronoAIProject/chrono-guild/blob/8404e7b3b9381c5360ebea2607361744e4d5a136/spec/versioning.md">version policy</a> and use the <a href="https://github.com/ChronoAIProject/chrono-guild/blob/8404e7b3b9381c5360ebea2607361744e4d5a136/docs/kit.md">client, mock and contract checks</a> from a matching tag. The <code>/v1</code> path alone cannot identify a draft.</p>
+          <p>Until the stable 1.0.0 release, prefer the core and people sets. Breaking changes to either set raise the draft number. The service supports the previous draft for at least 30 days after the new tag, except for security fixes. Other operations can change in any draft.</p>
+          <p>The <a href="https://github.com/ChronoAIProject/chrono-guild/blob/8404e7b3b9381c5360ebea2607361744e4d5a136/web/e2e/products.spec.ts#L66-L107">browser example</a> shows revision and approval. In the <a href="https://github.com/ChronoAIProject/chrono-guild/blob/65a0fb68fd4cd758393b60ec68c75ee19924f75f/docs/status.md#L59-L72">project’s production notes</a>, a NyxBot task returned a result to chat. Human approval happened on a separate task. This guide illustrates the flow. It sends no live task and does not verify your service.</p>
+        </section>
+
+        <section id="systems" tabindex="-1">
+          <h1>Send results to a page or tablet</h1>
+          <p>Send tasks, accept actions, or do both. Start on a screen you control and note the status bar value. Have the agent <a href="#connect">check GitHub</a>. On an account match, return only <code>connected</code>. Omit the account and token.</p>
+          <p>For either client, we recommend assigning work from your backend via <a href="#guild-systems">Chrono Guild</a>. Save the work ID for review and retrieval. The device needs no Guild install. For direct access, have the backend call your agent and save its request ID. Implement display in both cases.</p>
+          <h2>How does the system ask for work?</h2>
+          <table>
+          <thead><tr><th>Route</th><th>Grant and payload</th><th>Recovery and readback</th></tr></thead>
+          <tbody>
+            <tr><td>Page → backend → agent</td><td>Send a read request and page ID in a signed-in session. Grant the agent separate read access.</td><td>Stop on a missing connection. Check the match by task ID.</td></tr>
+            <tr><td>Native tablet → backend</td><td>Submit the question and screen ID with a bound device and current account.</td><td>Reconnect if unbound. Retrieve by the original ID on that tablet.</td></tr>
+            <tr><td>Service → CMA</td><td>Sign a CloudEvent with a unique event ID for the channel.</td><td>Check the channel on failure. After 202, verify task outcome and callback.</td></tr>
+          </tbody>
+        </table>
+          <p>For hosted work, use an <a href="#event">event channel</a>. Record acceptance, inspect the task and output in <a href="#cma">CMA</a>, then verify the callback signature. Deduplicate by webhook-id and match subject to the original event. After a disconnect, check that task first. <a href="https://github.com/ChronoAIProject/video-event-monitor/blob/fb5c6cf26e303891ff8363f2b6f620864115148f/service.py#L424-L469">Producer source</a></p>
+          <h2>What can the agent change?</h2>
+          <table>
+          <thead><tr><th>Route</th><th>Grant and payload</th><th>Recovery and readback</th></tr></thead>
+          <tbody>
+            <tr><td>Agent → page tool</td><td>The current user grants a write. Send one allowed value to the status bar.</td><td>Keep the old value for a wrong account or target. Read the page text.</td></tr>
+            <tr><td>Agent → tablet app</td><td>The backend checks caller, device and display grant. Send the state to the bound screen.</td><td>Do not queue a denied action. Even after work completes, check the screen.</td></tr>
+            <tr><td>Agent → your API</td><td>Grant a single-record write. PUT /screens/7 with state and prior version.</td><td>Stop on denial or conflict. GET /screens/7 and check state and new version.</td></tr>
+          </tbody>
+        </table>
+          <p>Register <code>display</code> in your host’s action map. The host supplies activeUser and grant from a verified session. The agent supplies only the first argument. Start the status bar at “—”. Implement this sample tool and the illustrative /screens endpoints yourself.</p>
+          <pre tabindex="0"><code>function display({target, state}, grant) {
+  const bar = document.getElementById("status")
+  if (!grant.write || grant.user !== activeUser ||
+      target !== "status" || state !== "connected" ||
+      bar.textContent !== "—") return false
+  bar.textContent = "GitHub connected"
+  return bar.textContent === "GitHub connected"
+        }
+        const actions = new Map([["display", display]])</code></pre>
+          <p>Embedded web pages can use the <a href="#sdk">browser SDK</a> and a <a href="https://github.com/ChronoAIProject/chrono-app-template/blob/fd531a85a1d93ba6f9c077868bc8f1b08a72577e/web/src/Assistant.tsx">web host</a>. Native apps receive results and update their own views. For private networks, check the <a href="https://nyxid.ai/docs/cli/guides/credential-node">credential node</a> and service grants. On timeout keep the ID and mark the result unknown until verified. See <a href="#tools">other tools</a>.</p>
+          <details>
+            <summary>Optional example · Display text on an ESP32-P4 panel</summary>
+            <p>Follow <a href="https://github.com/ChronoAIProject/nyxid-esp-panel/blob/fb1420257b2aaed929a22e7984a4430829d30886/docs/ONBOARDING.md">onboarding</a> to match the board, sign in and bind its WSS node and daily slug. Grant the device Key access to the selected <a href="https://github.com/ChronoAIProject/NyxID/blob/65712372bae8410007ff7294dd7cb66ae5037f54/docs/chat/12-agent-key-voice.md">Bot Voice</a> for calls. For the reverse direction grant the caller proxy, the daily service and the correct node separately. For scoped Keys disable both allow-all settings and check both lists. Native Guild support is unverified.</p>
+            <p>GET /status on the daily service. Verify board and device binding. Only with a match and permission, POST /lcd/text with the sample body below. A 202 queues rendering. Compare GET /lcd/snapshot.jpg with the actual screen. Stop on wrong device or denial. Check the display after a timeout.</p>
+            <pre tabindex="0"><code>{"text":"GitHub connected","align":"center"}</code></pre>
+            <p>Daily access also includes camera, volume and brightness. Management adds credentials, network, restart and updates. Only display text here. Do not take photos, restart or upgrade. <a href="https://github.com/ChronoAIProject/nyxid-esp-panel/blob/fb1420257b2aaed929a22e7984a4430829d30886/components/panel_services/panel_access.c#L11-L35">Permissions</a> · <a href="https://github.com/ChronoAIProject/nyxid-esp-panel/blob/fb1420257b2aaed929a22e7984a4430829d30886/components/panel_services/local_api.c#L597-L659">Render queue</a></p>
+            <h2>Build an on-device app</h2>
+            <p>Follow the <a href="https://github.com/ChronoAIProject/nyxid-esp-panel/blob/fb1420257b2aaed929a22e7984a4430829d30886/components/brookesia_app_calculator/esp_brookesia_app_calculator.hpp">calculator</a> to write a C++ / LVGL component. Add sources and dependencies in CMake and register it in <a href="https://github.com/ChronoAIProject/nyxid-esp-panel/blob/fb1420257b2aaed929a22e7984a4430829d30886/main/main.cpp#L106-L146">main.cpp</a> at startup. Follow the <a href="https://github.com/ChronoAIProject/nyxid-esp-panel/blob/fb1420257b2aaed929a22e7984a4430829d30886/README.md#build">build guide</a> to package firmware for the matching board. Standalone app installation is unverified.</p>
+            <p>p4-rev1-16mb · p4-rev3-16mb · p4-rev3-lcd-x8-16mb</p>
+          </details>
+          <p><a href="#start-systems">Back to this task</a></p>
         </section>
 
         <section id="api" tabindex="-1">

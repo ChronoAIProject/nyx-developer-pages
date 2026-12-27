@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 807 670" fill="none">
+  <defs>
+    <!-- Rounded right corners and opposing cuts follow the Nyx mark in nyx.svg. -->
+    <path id="facet" d="M422 88V336Q422 422 336 422H214Q212 422 212 420V192Q212 184 207 191L72 421Q71 422 69 422H4Q1 422 1 419V4Q1 1 4 1H139Q142 1 142 4V233Q142 241 147 233L282 3Q283 1 285 1H336Q422 1 422 88Z"/>
+    <linearGradient id="front" x2=".92" y2=".81">
+      <stop stop-color="#fcfaff" stop-opacity=".72"/>
+      <stop offset=".13" stop-color="#c5c0ff" stop-opacity=".65"/>
+      <stop offset=".27" stop-color="#f4f7ff" stop-opacity=".91"/>
+      <stop offset=".48" stop-color="#9287fa" stop-opacity=".48"/>
+      <stop offset=".68" stop-color="#eae7ff" stop-opacity=".71"/>
+      <stop offset=".88" stop-color="#9280ff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#4400ed" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="plane" x1=".4" x2=".55" y2="1">
+      <stop stop-color="#ac8bff" stop-opacity=".24"/>
+      <stop offset=".09" stop-color="#e8e8ff" stop-opacity=".13"/>
+      <stop offset=".21" stop-color="#6a34fd" stop-opacity=".21"/>
+      <stop offset=".29" stop-color="#5634ff" stop-opacity=".06"/>
+      <stop offset=".38" stop-color="#e8e2ff" stop-opacity=".06"/>
+      <stop offset=".56" stop-color="#5717ff" stop-opacity=".16"/>
+      <stop offset=".65" stop-color="#ecffff" stop-opacity=".17"/>
+      <stop offset=".87" stop-color="#4517fe" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#3001e0" stop-opacity=".78"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".28" y2="1">
+      <stop stop-color="#774dff"/>
+      <stop offset=".13" stop-color="#6846fe"/>
+      <stop offset=".24" stop-color="#dbf1ff"/>
+      <stop offset=".26" stop-color="#39b5ff"/>
+      <stop offset=".33" stop-color="#753fff"/>
+      <stop offset=".51" stop-color="#3700b6"/>
+      <stop offset=".69" stop-color="#8365ff"/>
+      <stop offset=".75" stop-color="#e6e5ff"/>
+      <stop offset=".82" stop-color="#2c00b6"/>
+      <stop offset="1" stop-color="#2000a3"/>
+    </linearGradient>
+    <filter id="soft" x="-60%" y="-200%" width="240%" height="500%">
+      <feGaussianBlur stdDeviation="23"/>
+    </filter>
+    <!-- Paint back to front, advancing each projected sheet by (4.46, 2). -->
+    <g id="sheet" transform="matrix(.885 -.252 0 .95 0 0)">
+      <use href="#facet" fill="url(#plane)" stroke="url(#edge)" stroke-width="1.25"/>
+      <use href="#facet" x="1.35" y="1" stroke="white" stroke-opacity=".76" stroke-width=".9"/>
+    </g>
+    <g id="stack">
+      <use href="#sheet" x="22.3" y="10"/>
+      <use href="#sheet" x="17.84" y="8"/>
+      <use href="#sheet" x="13.38" y="6"/>
+      <use href="#sheet" x="8.92" y="4"/>
+      <use href="#sheet" x="4.46" y="2"/>
+      <use href="#sheet"/>
+    </g>
+  </defs>
+  <g stroke="#787dac" stroke-width=".7">
+    <path d="M24 584L764 373M706 569L56 278M61 183L655 14M75 543L373 677M42 123L341 257M685 89V548" opacity=".46" stroke-dasharray="4 5"/>
+    <path d="M81 568h15m-7.5-7.5v15M677.5 103h15M685 95.5v15M717 384h15M724.5 376.5v15M69 138h15M76.5 130.5v15"/>
+  </g>
+  <g filter="url(#soft)" transform="rotate(-10 420 536)" fill="#5e26f8">
+    <ellipse cx="422" cy="543" rx="232" ry="34" opacity=".18"/>
+    <ellipse cx="432" cy="562" rx="160" ry="14" opacity=".24"/>
+  </g>
+  <g transform="translate(116 157)">
+    <use href="#sheet" x="165.02" y="74"/>
+    <use href="#stack" x="138.26" y="62"/>
+    <use href="#stack" x="111.5" y="50"/>
+    <use href="#stack" x="84.74" y="38"/>
+    <use href="#stack" x="57.98" y="26"/>
+    <use href="#stack" x="31.22" y="14"/>
+    <use href="#stack" x="4.46" y="2"/>
+    <g transform="matrix(.885 -.252 0 .95 0 0)">
+      <use href="#facet" fill="url(#front)" stroke="url(#edge)" stroke-width="2"/>
+      <use href="#facet" x="1.35" y="1" stroke="white" stroke-width="2.2"/>
+    </g>
+  </g>
+</svg>
