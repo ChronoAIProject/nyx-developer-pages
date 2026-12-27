@@ -11,125 +11,213 @@
   <script src="../assets/site.js"></script>
 </head>
 <body id="top">
-  <a class="skip" href="#main">跳到接入指南</a>
+  <a class="skip" href="#main">跳到正文</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#top"><img src="../nyx.svg" width="32" height="32" alt="">Nyx <span>Developers</span></a>
-      <a class="reference" href="#api">API 参考</a>
+      <a class="brand" href="#top"><img src="../nyx.svg" width="32" height="32" alt="">Nyx <span>开发者中心</span></a>
+      <nav class="primary" aria-label="站点导航">
+        <a href="#guides">接入指南</a>
+        <a href="#examples">示例与工具</a>
+        <a href="#api">API 参考</a>
+      </nav>
       <nav aria-label="语言">
         <a href="../en/" lang="en" hreflang="en" data-lang-set="en">English</a>
         <a href="../zh/" lang="zh-CN" hreflang="zh" data-lang-set="zh" aria-current="page">中文</a>
       </nav>
     </div>
   </header>
-  <main class="wrap" id="main" tabindex="-1">
-    <div class="intro">
-      <h1>Nyx 开发者中心</h1>
-      <p>为应用接入 NyxID，用 CMA 运行智能体，或为网页添加助手。</p>
-      <div class="stack" aria-hidden="true"><i></i><i></i><i></i></div>
-    </div>
-    <nav class="tasks" aria-label="接入指南">
-      <a href="#login">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M5.5 16q3.5-5 7 0M15 9h4m-4 4h3"/></svg>
-        <strong>接入 NyxID 登录</strong><span>核对登录用户的身份</span>
-      </a>
-      <a href="#services">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5M18 7l5 5-5 5M14 4l-4 16"/></svg>
-        <strong>让智能体调用 API</strong><span>读取已授权的账号信息，或开放自己的 API</span>
-      </a>
-      <a href="#cma">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19a5 5 0 0 1-.8-9.9A7 7 0 0 1 19 10a4.5 4.5 0 0 1-.5 9Z"/><path d="m10 10 5 3-5 3Z"/></svg>
-        <strong>在 CMA 运行任务</strong><span>断线后找回同一次执行的结果</span>
-      </a>
-      <a href="#sdk">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 11v5a2 2 0 0 1-2 2H9l-6 4V7a2 2 0 0 1 2-2h7M17 2q0 5-5 5 5 0 5 5 0-5 5-5-5 0-5-5Z"/><path d="M7 11h2m-2 3h6"/></svg>
-        <strong>在网页嵌入 Nyx 助手</strong><span>筛选工单，验证只读模式能否拒绝修改</span>
-      </a>
-    </nav>
-    <nav class="more" aria-label="项目与工具">
-      <a href="#app">从模板新建应用</a>
-      <a href="#skills">发布或取用技能</a>
-      <a href="#engineering">接入工程工具与发布文档</a>
-      <a href="#rust">运行 Rust 订单示例</a>
-      <a href="#tools">侧栏、场景与模型 CLI</a>
-    </nav>
-
-    <section id="login" tabindex="-1">
-      <div>
-        <h2>接入 NyxID 登录</h2>
-        <p>用 OpenID Connect（OIDC）确认当前使用应用的是谁。</p>
-        <a class="action" href="https://nyxid.ai/docs/web/guides/developer-apps">OAuth 配置指南</a>
+  <main id="main" tabindex="-1">
+    <div class="home">
+      <div class="wrap intro">
+        <h1>让人和智能体使用同一个应用</h1>
+        <p>用 Nyx 给应用接入登录，也可以授权智能体代用户操作。你决定开放哪些功能、谁有权使用。</p>
+        <a class="action" href="#guides">选择接入方式</a>
       </div>
-      <div>
-        <h3>选择客户端类型</h3>
-        <p>在 NyxID 打开 <b>Developer → New application</b>。单页应用和移动应用选公开客户端。后端能在服务端保管密钥时，选机密客户端。</p>
-        <h3>登记回调地址</h3>
-        <p>回调地址的端口和路径都要和登记值一致。运行 <a href="https://github.com/ChronoAIProject/NyxID/blob/9863b7922aca402073631a0e0a1f30636f45d46a/sdk/demo-react/src/App.tsx">React 示例</a>时选择 Public (PKCE)。</p>
-        <pre><code>redirect_uri  <b>http://localhost:4173/auth/callback</b>
+
+      <div class="story">
+        <div class="wrap">
+          <div class="story-head">
+            <h2><span>讨论区示例</span>发表一条回复，应用会检查什么？</h2>
+            <div class="modes" role="radiogroup" aria-label="比较回复方式">
+              <label><input type="radio" name="mode" value="person">本人回复</label>
+              <label><input type="radio" name="mode" value="agent" checked>智能体代发</label>
+              <label><input type="radio" name="mode" value="denied">未授权</label>
+            </div>
+          </div>
+          <div class="diagram" aria-hidden="true">
+            <svg viewBox="0 0 1000 200" preserveAspectRatio="none">
+              <path class="person" d="M80 50H370C470 50 456 100 568 100"/>
+              <path class="agent" d="M80 150H370C470 150 456 100 568 100"/>
+              <path class="granted" d="M568 100H775"/>
+              <path class="arrow" d="M785 100l-13 -7v14z"/>
+              <path class="blocked" d="M80 150H310"/>
+            </svg>
+            <div class="station person"><b>用户</b><span>点击发表</span></div>
+            <div class="station person"><b>网页登录会话</b><span>确认登录身份</span></div>
+            <div class="station agent"><b>智能体</b><span>调用回复接口</span></div>
+            <div class="station agent"><b>NyxID</b><span>核对服务授权</span></div>
+            <div class="station granted"><b>讨论区后端</b><span>检查话题发言权限</span></div>
+            <div class="result">
+              <b class="success">已发表</b>
+              <strong class="success">周五可以交付。</strong>
+              <b class="denial">请求被拒绝</b>
+              <strong class="denial">没有新增回复</strong>
+            </div>
+          </div>
+          <div class="explanation" aria-live="polite">
+            <p class="by-person">用户登录后点击发表。讨论区根据当前会话确认身份，检查发言权限后保存回复。</p>
+            <p class="by-agent">智能体通过 NyxID 获得服务访问权。讨论区仍会检查发言权限，允许后才保存回复。</p>
+            <p class="denial">用户已登录，但智能体没有服务授权。请求停在 NyxID，讨论区没有收到回复。</p>
+            <a class="by-person" href="#login">接入网页登录</a>
+            <a class="by-agent" href="#publish">了解如何开放接口</a>
+            <a class="denial" href="#connect">检查连接和授权</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap" id="guides" tabindex="-1">
+        <div class="guide-heading">
+          <h2>你想给应用加什么功能？</h2>
+          <a href="#app">从模板新建应用</a>
+        </div>
+        <nav class="tasks" aria-label="接入指南">
+          <a href="#login"><b>让用户登录</b><span>用 NyxID 确认当前用户是谁</span></a>
+          <a href="#services"><b>让智能体调用 API</b><span>连接已有服务，或开放自己的接口</span></a>
+          <a href="#sdk"><b>让助手操作网页</b><span>用 Nyx 助手筛选工单，试试只读模式</span></a>
+          <a href="#cma"><b>在云端运行任务</b><span>用 CMA 托管智能体，断线后找回结果</span></a>
+        </nav>
+        <details>
+          <summary>这些功能需要一起接入吗？</summary>
+          <p>只想确认用户身份，接入 NyxID 登录就够了。让智能体访问服务时，再单独配置连接和授权。</p>
+          <p>想在网页里筛选工单，就用 Nyx 助手把页面操作交给智能体。需要在云端运行任务、断线后取回结果时，再用 CMA。助手对话和 CMA 任务各有自己的授权和会话。</p>
+        </details>
+        <div class="more">
+          <a href="#examples">浏览示例与工具</a>
+          <a href="#versions">核对已有项目的版本</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap reader">
+      <nav class="topics" aria-label="全部主题">
+        <a href="#guides">接入指南</a>
+        <a href="#login">让用户登录</a>
+        <a href="#services">智能体与 API</a>
+        <a href="#sdk">网页助手</a>
+        <a href="#cma">云端任务</a>
+        <a href="#examples">示例与工具</a>
+        <a href="#app">从模板新建应用</a>
+        <a href="#versions">核对项目版本</a>
+        <a href="#skills">发布与取用技能</a>
+        <a href="#engineering">工程工具与文档站</a>
+        <a href="#rust">Rust 订单示例</a>
+        <a href="#tools">侧栏、场景与模型</a>
+        <a href="#api">API 参考</a>
+      </nav>
+      <div class="pages">
+        <section id="login" tabindex="-1">
+          <div>
+            <h1>接入 NyxID 登录</h1>
+            <p>用 OpenID Connect（OIDC）确认当前使用应用的是谁。</p>
+            <p>只需登录时，完成本页即可。要让智能体使用服务，需另行<a href="#services">授权访问</a>。</p>
+            <a class="action" href="https://nyxid.ai/docs/web/guides/developer-apps">OAuth 配置指南</a>
+          </div>
+          <div>
+            <h2>选择客户端类型</h2>
+            <p>在 NyxID 打开 <b>Developer → New application</b>。单页应用和移动应用选公开客户端。后端能在服务端保管密钥时，选机密客户端。</p>
+            <h2>登记回调地址</h2>
+            <p>回调地址的端口和路径都要和登记值一致。运行 <a href="https://github.com/ChronoAIProject/NyxID/blob/9863b7922aca402073631a0e0a1f30636f45d46a/sdk/demo-react/src/App.tsx">React 示例</a>时选择 Public (PKCE)。</p>
+            <pre><code>redirect_uri  <b>http://localhost:4173/auth/callback</b>
 scope         <b>openid profile email</b>
 flow          <b>Authorization Code + PKCE</b></code></pre>
-        <h3>为 React 选择配套的包</h3>
-        <p>只需跳转登录时，按<a href="https://github.com/ChronoAIProject/NyxID/blob/1d08348867702358c6e95c4eb0dcc209e3a0eb48/sdk/oauth-react/README.md#install">基础登录指南</a>安装两个 npm 包，先确认 <code>useNyxID().loginWithRedirect</code> 能通过类型检查。</p>
-        <pre><code>npm install @nyxids/oauth-react@0.1.0 @nyxids/oauth-core@0.1.0</code></pre>
-        <p>需要读令牌或刷新会话时，按<a href="https://github.com/ChronoAIProject/NyxID/blob/1d08348867702358c6e95c4eb0dcc209e3a0eb48/sdk/oauth-core/README.md#install">工作区安装步骤</a>同时构建并安装两个 0.9.0 包。若类型中缺少 <code>getAccessToken()</code>，检查锁文件中 React 绑定实际解析到的 Core 版本。</p>
-        <details>
-          <summary>在本地运行 React 示例</summary>
-          <p>在 3001 端口启动 NyxID。在 NyxID 仓库根目录执行以下命令，构建 0.9.0 工作区。</p>
-          <pre><code>cd sdk
+            <h2>为 React 选择配套的包</h2>
+            <p>只需跳转登录时，按<a href="https://github.com/ChronoAIProject/NyxID/blob/1d08348867702358c6e95c4eb0dcc209e3a0eb48/sdk/oauth-react/README.md#install">基础登录指南</a>安装两个 npm 包，先确认 <code>useNyxID().loginWithRedirect</code> 能通过类型检查。</p>
+            <pre><code>npm install @nyxids/oauth-react@0.1.0 @nyxids/oauth-core@0.1.0</code></pre>
+            <p>需要读令牌或刷新会话时，按<a href="https://github.com/ChronoAIProject/NyxID/blob/1d08348867702358c6e95c4eb0dcc209e3a0eb48/sdk/oauth-core/README.md#install">工作区安装步骤</a>同时构建并安装两个 0.9.0 包。若类型中缺少 <code>getAccessToken()</code>，检查锁文件中 React 绑定实际解析到的 Core 版本。</p>
+            <details>
+              <summary>在本地运行 React 示例</summary>
+              <p>在 3001 端口启动 NyxID。在 NyxID 仓库根目录执行以下命令，构建 0.9.0 工作区。</p>
+              <pre><code>cd sdk
 npm ci &amp;&amp; npm run build
 cp demo-react/.env.example demo-react/.env</code></pre>
-          <p>在 <code>demo-react/.env</code> 里填写 <code>VITE_NYXID_CLIENT_ID</code>。仍在 <code>sdk/</code> 目录执行 <code>npm run dev -w @nyxids/oauth-react-demo</code>，打开 <code>http://localhost:4173</code>。</p>
-        </details>
-        <h3>核对用户身份</h3>
-        <p>在 OIDC 库中配置签发者地址和客户端 ID。等库验证回调和 ID 令牌后，核对用户标识 <code>sub</code>。退出并切换账号，确认新用户看不到上一位用户的私有数据。</p>
-        <details>
-          <summary>登录失败或无法访问服务？</summary>
-          <p>核对登记的回调地址和允许的权限范围，用新的 PKCE 质询重新登录。用户登录后，智能体仍需要单独的<a href="#services">服务连接和授权</a>。</p>
-        </details>
-      </div>
-    </section>
+              <p>在 <code>demo-react/.env</code> 里填写 <code>VITE_NYXID_CLIENT_ID</code>。仍在 <code>sdk/</code> 目录执行 <code>npm run dev -w @nyxids/oauth-react-demo</code>，打开 <code>http://localhost:4173</code>。</p>
+            </details>
+            <h2>核对用户身份</h2>
+            <p>在 OIDC 库中配置签发者地址和客户端 ID。等库验证回调和 ID 令牌后，核对用户标识 <code>sub</code>。退出并切换账号，确认新用户看不到上一位用户的私有数据。</p>
+            <details>
+              <summary>登录失败或无法访问服务？</summary>
+              <p>核对登记的回调地址和允许的权限范围，用新的 PKCE 质询重新登录。用户登录后，智能体仍需要单独的<a href="#services">服务连接和授权</a>。</p>
+            </details>
+          </div>
+        </section>
 
-    <section id="services" tabindex="-1">
-      <div>
-        <h2>让智能体调用 API</h2>
-        <p>智能体获准访问服务后，NyxID 会代为提供上游凭证。请勿把密钥写入提示词。</p>
-        <a class="action" href="https://nyxid.ai/docs/ai/getting-started/first-agent-call">发起首次 MCP 调用</a>
-      </div>
-      <div>
-        <h3>通过已有连接读取数据</h3>
-        <p>用 <a href="https://nyxid.ai/docs/cli/getting-started/first-connection">NyxID CLI</a> 登录并连接 GitHub。核对当前账号，将下例的 <code>api-github</code> 替换成列表里对应的服务标识。</p>
-        <pre><code><b>nyxid</b> whoami
+        <section id="services" tabindex="-1">
+          <h1>让智能体调用 API</h1>
+          <p>登录说明用户是谁。智能体还需要服务连接和单独授权。NyxID 会代为提供凭据，请勿把密钥写入提示词。</p>
+          <h2>你要使用谁的接口？</h2>
+          <div class="choices">
+              <a href="#connect"><b>连接已有服务</b><span>让智能体读取你已授权的 GitHub 账号</span></a>
+              <a href="#publish"><b>开放自己的 API</b><span>让智能体读取你的应用中的公开话题</span></a>
+          </div>
+        </section>
+
+        <section id="connect" tabindex="-1">
+          <a href="#services">智能体与 API</a>
+          <h1>连接已有服务</h1>
+          <p>先用命令行检查个人连接，再用智能体自己的权限核对同一个账号。</p>
+            <h2>通过已有连接读取数据</h2>
+            <p>用 <a href="https://nyxid.ai/docs/cli/getting-started/first-connection">NyxID CLI</a> 登录并连接 GitHub。核对当前账号，将下例的 <code>api-github</code> 替换成列表里对应的服务标识。</p>
+            <pre><code><b>nyxid</b> whoami
 <b>nyxid</b> service list
 <b>nyxid</b> proxy request api-github user</code></pre>
-        <p>将返回的 <code>login</code> 与授权的 GitHub 用户名比对。再让智能体使用它获准访问的连接，读取同一信息。</p>
-        <details>
-          <summary>找不到连接或请求被拒绝？</summary>
-          <p>检查连接归属、智能体可用的服务和代理权限，处理待审批请求。如果能看到服务但调用失败，检查上游授权。接入内网时参阅<a href="https://nyxid.ai/docs/cli/guides/credential-node">凭证节点指南</a>。</p>
-        </details>
-        <h3>开放自己的 API</h3>
-        <p>给服务附上 <a href="https://nyxid.ai/docs/ai/guides/wrap-rest-api-as-mcp">OpenAPI 3 规范</a>。先开放一个只读操作，确认智能体能发现它、读回预期记录，并且在未授权时无法修改记录。</p>
-        <p><a href="https://github.com/ChronoAIProject/chrono-app-template/blob/1ee40931583c5269027fdd49fc7db30919f524ad/api/README.zh.md">应用模板</a>的 <code>/api/nyxid/openapi.json</code> 只列出给智能体的接口。完整规范还包含浏览器专用路由。个人连接仅供自己使用。需要让其他用户发现服务时，请联系服务目录维护者登记。</p>
-      </div>
-    </section>
+            <p>将返回的 <code>login</code> 与授权的 GitHub 用户名比对。再让智能体使用它获准访问的连接，读取同一信息。</p>
+            <details>
+              <summary>找不到连接或请求被拒绝？</summary>
+              <p>检查连接归属、智能体可用的服务和代理权限，处理待审批请求。如果能看到服务但调用失败，检查上游授权。接入内网时参阅<a href="https://nyxid.ai/docs/cli/guides/credential-node">凭证节点指南</a>。</p>
+            </details>
+            <a class="action" href="https://nyxid.ai/docs/ai/getting-started/first-agent-call">阅读首次 MCP 调用指南</a>
+        </section>
 
-    <section id="cma" tabindex="-1">
-      <div>
-        <h2>在 CMA 运行任务</h2>
-        <p>先按<a href="https://github.com/ChronoAIProject/cma#public-interfaces">公共接口指南</a>确定谁发起任务。启动云端智能体前，检查对应账号的服务连接、可用容量和用量限制。</p>
-        <a class="action" href="https://cma.nyxid.ai/openapi.json">Agent Manager OpenAPI</a>
-      </div>
-      <div>
-        <h3>由应用控制会话</h3>
-        <p>在浏览器中登录 <a href="https://cma.nyxid.ai/">CMA</a>，或在可信客户端使用 CMA Bearer 令牌。向 <code>https://cma.nyxid.ai</code> 发送 JSON 请求。已有智能体可直接发送消息。首次创建时使用唯一的 <code>Idempotency-Key</code>。HTTP 202 回执里的 <code>id</code> 代表创建操作。</p>
-        <pre><code><b>POST</b> /api/v1/agents
+        <section id="publish" tabindex="-1">
+          <a href="#services">智能体与 API</a>
+          <h1>让智能体读取你的讨论区</h1>
+          <p>以下以已部署的应用模板为例。先读公开话题，暂时不给智能体发帖权限。</p>
+          <h2>选择允许调用的操作</h2>
+            <p>给服务附上 <a href="https://nyxid.ai/docs/ai/guides/wrap-rest-api-as-mcp">OpenAPI 3 规范</a>。先开放一个只读操作，确认智能体能发现它、读回预期记录，并且在未授权时无法修改记录。</p>
+            <p><a href="https://github.com/ChronoAIProject/chrono-app-template/blob/1ee40931583c5269027fdd49fc7db30919f524ad/api/README.zh.md">应用模板</a>的 <code>/api/nyxid/openapi.json</code> 只列出给智能体的接口。完整规范还包含浏览器专用路由。个人连接仅供自己使用。需要让其他用户发现服务时，请联系服务目录维护者登记。</p>
+          <h2>以智能体的身份读取</h2>
+          <p>按模板的注册说明配置连接，向智能体授予所需的读取权限。通过该连接请求公开列表。</p>
+          <pre><code><b>GET</b> /api/v1/threads?space=public</code></pre>
+          <p>在响应里找 <code>threads</code>。没有公开话题时，空数组也符合预期。</p>
+          <h2>为什么能读却不能回复？</h2>
+          <p>读取权限只够查看列表。需要回复时，先确认智能体获准调用写操作，再检查发言账号对该话题的权限。应用会在写入时重新检查。</p>
+        </section>
+
+        <section id="cma" tabindex="-1">
+          <h1>在云端运行任务</h1>
+          <p>CMA 在云端运行智能体，管理会话和任务恢复。网页助手有独立的会话。</p>
+          <h2>谁发起任务？</h2>
+          <div class="choices">
+              <a href="#session"><b>应用发送消息</b><span>保存响应编号，断线后找回原结果</span></a>
+              <a href="#trigger"><b>访客打开链接</b><span>由访客确认并使用自己的资源</span></a>
+              <a href="#event"><b>业务系统发送事件</b><span>收到 202 后，通过回调核对结果</span></a>
+          </div>
+            <p>先按<a href="https://github.com/ChronoAIProject/cma#public-interfaces">公共接口指南</a>确定谁发起任务。启动云端智能体前，检查对应账号的服务连接、可用容量和用量限制。</p>
+            <a class="action" href="https://cma.nyxid.ai/openapi.json">Agent Manager OpenAPI (JSON)</a>
+        </section>
+
+        <section id="session" tabindex="-1">
+          <a href="#cma">云端任务</a>
+            <h1>由应用控制会话</h1>
+            <p>在浏览器中登录 <a href="https://cma.nyxid.ai/">CMA</a>，或在可信客户端使用 CMA Bearer 令牌。向 <code>https://cma.nyxid.ai</code> 发送 JSON 请求。已有智能体可直接发送消息。首次创建时使用唯一的 <code>Idempotency-Key</code>。HTTP 202 回执里的 <code>id</code> 代表创建操作。</p>
+            <pre><code><b>POST</b> /api/v1/agents
 Idempotency-Key: &lt;create-key&gt;
 
 {"name": "First task"}
 
 <b>GET</b>  /api/v1/agent-lifecycle/{id}
 <b>GET</b>  /api/v1/agents/{agent_id}</code></pre>
-        <p>等智能体就绪后，把 <code>agent_id</code> 填入会话字段。为消息分配单独的幂等键，保存响应流中返回的响应对象 ID。</p>
-        <pre><code><b>POST</b> /api/v2/responses
+            <p>等智能体就绪后，把 <code>agent_id</code> 填入会话字段。为消息分配单独的幂等键，保存响应流中返回的响应对象 ID。</p>
+            <pre><code><b>POST</b> /api/v2/responses
 Idempotency-Key: &lt;message-key&gt;
 
 {
@@ -139,139 +227,165 @@ Idempotency-Key: &lt;message-key&gt;
 }
 
 <b>GET</b> /api/v2/responses/{response_id}</code></pre>
-        <p>断线后先凭原 <code>response_id</code> 回查，避免重复发送。任务仍在运行时，可在该响应的 <code>/events?starting_after=N</code> 接口从上次游标续读。确认状态为 <code>completed</code> 且输出符合预期。如果是 <code>failed</code> 或 <code>incomplete</code>，查看原因。</p>
-        <details>
-          <summary>还在等待授权，或希望取消任务？</summary>
-          <p>等所有者批准且授权生效后再重试服务调用。对可读取的响应，标准 SDK 的取消请求会返回 422。登录后用 <code>GET /api/v2</code> 查询可用的 <a href="https://github.com/ChronoAIProject/cma/blob/a155727b0cde1e8cf5e05664cdc4240e9da30176/README.md#public-interfaces">CMA 控制接口</a>。取消后确认状态为 <code>incomplete</code>，原因为 <code>interrupted</code>。</p>
-        </details>
-        <h3>由访客启动自己的任务</h3>
-        <p>发布形如 <code>/t/{public_id}</code> 的 <a href="https://github.com/ChronoAIProject/cma/blob/a155727b0cde1e8cf5e05664cdc4240e9da30176/README.md#cma-triggers">Trigger 链接</a>。先在公开预览里核对发布者、权限和可用性。访客登录后主动确认，使用自己的资源启动任务，并在自己的智能体中核对结果。如果一直停在准备阶段，用 <code>GET /api/v1/launches/{id}</code> 回查原启动记录，检查容量和必要连接。</p>
-        <h3>由业务系统发送事件</h3>
-        <p>在 <a href="https://cma.nyxid.ai/event-gateway/docs#integration-send-an-event-and-receive-a-result">Event Gateway 自定义通道</a>上配置结果回调。后端用通道的签名密钥给 CloudEvent 签名，再发往 <code>endpoints.custom_event_url</code>。HTTP 202 只表示已受理。</p>
-        <p>验证回调签名，按 <code>webhook-id</code> 去重，用 <code>subject</code> 关联原事件 ID，再核对最终业务结果。结果流断开后，通道所有者可查看近期活动快照。快照无法重放响应正文。</p>
-      </div>
-    </section>
+            <p>断线后先凭原 <code>response_id</code> 回查，避免重复发送。任务仍在运行时，可在该响应的 <code>/events?starting_after=N</code> 接口从上次游标续读。确认状态为 <code>completed</code> 且输出符合预期。如果是 <code>failed</code> 或 <code>incomplete</code>，查看原因。</p>
+            <details>
+              <summary>还在等待授权，或希望取消任务？</summary>
+              <p>等所有者批准且授权生效后再重试服务调用。对可读取的响应，标准 SDK 的取消请求会返回 422。登录后用 <code>GET /api/v2</code> 查询可用的 <a href="https://github.com/ChronoAIProject/cma/blob/a155727b0cde1e8cf5e05664cdc4240e9da30176/README.md#public-interfaces">CMA 控制接口</a>。取消后确认状态为 <code>incomplete</code>，原因为 <code>interrupted</code>。</p>
+            </details>
+        </section>
 
-    <section id="sdk" tabindex="-1">
-      <div>
-        <h2>在网页嵌入 Nyx 助手</h2>
-        <p>让助手调用网页提供的工具。应用决定它能执行哪些操作。</p>
-        <a class="action" href="https://chronoaiproject.github.io/nyx-assistant-sdk/zh/#playground">免登录试用</a>
-      </div>
-      <div>
-        <h3>验证页面变化</h3>
-        <p>在演示中筛选工单，核对剩余的行。打开只读模式，再尝试修改筛选条件。页面应拒绝修改并保持列表不变。</p>
-        <h3>安装网页组件</h3>
-        <p>使用官方中继时，将以下脚本加入 HTML。刷新后应出现助手按钮。真实对话需要 NyxID 授权，可能消耗账号的模型额度。助手的会话与 CMA 会话相互独立。</p>
-        <pre><code>&lt;<b>script</b> defer
+        <section id="trigger" tabindex="-1">
+          <a href="#cma">云端任务</a>
+            <h1>由访客启动自己的任务</h1>
+            <p>发布形如 <code>/t/{public_id}</code> 的 <a href="https://github.com/ChronoAIProject/cma/blob/a155727b0cde1e8cf5e05664cdc4240e9da30176/README.md#cma-triggers">Trigger 链接</a>。先在公开预览里核对发布者、权限和可用性。访客登录后主动确认，使用自己的资源启动任务，并在自己的智能体中核对结果。如果一直停在准备阶段，用 <code>GET /api/v1/launches/{id}</code> 回查原启动记录，检查容量和必要连接。</p>
+        </section>
+
+        <section id="event" tabindex="-1">
+          <a href="#cma">云端任务</a>
+            <h1>由业务系统发送事件</h1>
+            <p>在 <a href="https://cma.nyxid.ai/event-gateway/docs#integration-send-an-event-and-receive-a-result">Event Gateway 自定义通道</a>上配置结果回调。后端用通道的签名密钥给 CloudEvent 签名，再发往 <code>endpoints.custom_event_url</code>。HTTP 202 只表示已受理。</p>
+            <p>验证回调签名，按 <code>webhook-id</code> 去重，用 <code>subject</code> 关联原事件 ID，再核对最终业务结果。结果流断开后，通道所有者可查看近期活动快照。快照无法重放响应正文。</p>
+        </section>
+
+        <section id="sdk" tabindex="-1">
+          <div>
+            <h1>在网页嵌入 Nyx 助手</h1>
+            <p>让助手调用网页提供的工具。应用决定它能执行哪些操作。</p>
+            <a class="action" href="https://chronoaiproject.github.io/nyx-assistant-sdk/zh/#playground">免登录试用</a>
+          </div>
+          <div>
+            <h2>验证页面变化</h2>
+            <p>免登录演示只使用固定指令。选「切到待处理」，3 条工单应变成 2 条。开启只读模式，再选「切到已关闭」。页面应拒绝修改并保留原来的 2 条。</p>
+            <h2>安装网页组件</h2>
+            <p>使用官方中继时，将以下脚本加入 HTML。刷新后应出现助手按钮。真实对话需要 NyxID 授权，可能消耗账号的模型额度。助手的会话与 CMA 会话相互独立。</p>
+            <pre><code>&lt;<b>script</b> defer
   src="https://cdn.jsdelivr.net/gh/ChronoAIProject/nyx-assistant-sdk@v0.4.0/browser/nyx-widget.js"&gt;&lt;/<b>script</b>&gt;</code></pre>
-        <p>没有按钮时先检查脚本是否加载。按钮出现后，仍需按 <a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/tree/v0.4.0">v0.4.0 接入指南</a>核对站点来源、转发配置和用户授权。</p>
-        <details>
-          <summary>已有聊天面板，想把助手挂到指定位置？</summary>
-          <p>改用 <a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/releases/tag/v0.4.0">GitHub Release 的 tgz</a>，不要同时加载上面的脚本。npm 在这里按 URL 安装，按包名查找会失败。</p>
-          <pre><code>npm install https://github.com/ChronoAIProject/nyx-assistant-sdk/releases/download/v0.4.0/chronoai-nyx-assistant-sdk-0.4.0.tgz</code></pre>
-          <p>从 <code>@chronoai/nyx-assistant-sdk/widget</code> 导入 <code>NyxAssistantElement</code>，只注册一次 <code>nyx-assistant</code>。设好连接参数和 <code>layout="embedded"</code> 再挂载。确认面板内只出现一个助手，收到 <code>nyx-ready</code> 后注册工具。若导入失败，先查锁定版本是否导出 <code>./widget</code>。</p>
-        </details>
-        <p>用户已经有 Chrome 侧栏时，直接<a href="#tools">开放网站操作</a>即可。</p>
-      </div>
-    </section>
+            <p>没有按钮时先检查脚本是否加载。按钮出现后，仍需按 <a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/tree/v0.4.0">v0.4.0 接入指南</a>核对站点来源、转发配置和用户授权。</p>
+            <details>
+              <summary>已有聊天面板，想把助手挂到指定位置？</summary>
+              <p>改用 <a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/releases/tag/v0.4.0">GitHub Release 的 tgz</a>，不要同时加载上面的脚本。npm 在这里按 URL 安装，按包名查找会失败。</p>
+              <pre><code>npm install https://github.com/ChronoAIProject/nyx-assistant-sdk/releases/download/v0.4.0/chronoai-nyx-assistant-sdk-0.4.0.tgz</code></pre>
+              <p>从 <code>@chronoai/nyx-assistant-sdk/widget</code> 导入 <code>NyxAssistantElement</code>，只注册一次 <code>nyx-assistant</code>。设好连接参数和 <code>layout="embedded"</code> 再挂载。确认面板内只出现一个助手，收到 <code>nyx-ready</code> 后注册工具。若导入失败，先查锁定版本是否导出 <code>./widget</code>。</p>
+            </details>
+            <p>用户已经有 Chrome 侧栏时，直接<a href="#tools">开放网站操作</a>即可。</p>
+          </div>
+        </section>
 
-    <section id="app" tabindex="-1">
-      <div>
-        <h2>从模板新建应用</h2>
-        <p>模板包含 React 前端、Rust API 和本地 NyxID 实例。</p>
-        <a class="action" href="https://github.com/ChronoAIProject/chrono-app-template/blob/1ee40931583c5269027fdd49fc7db30919f524ad/README.zh.md">查看应用模板</a>
-      </div>
-      <div>
-        <h3>在本地检查</h3>
-        <p>用模板创建仓库并克隆到本地。安装 mise、curl、jq、OpenSSL 和带 Compose、Buildx 的 Docker。启动 Docker，检查项目配置，然后在仓库根目录运行以下命令。</p>
-        <pre><code><b>mise</b> trust
+        <section id="app" tabindex="-1">
+          <div>
+            <h1>从模板新建应用</h1>
+            <p>模板包含 React 前端、Rust API 和本地 NyxID 实例。</p>
+            <a class="action" href="https://github.com/ChronoAIProject/chrono-app-template/blob/1ee40931583c5269027fdd49fc7db30919f524ad/README.zh.md">查看应用模板</a>
+          </div>
+          <div>
+            <h2>在本地检查</h2>
+            <p>用模板创建仓库并克隆到本地。安装 mise、curl、jq、OpenSSL 和带 Compose、Buildx 的 Docker。启动 Docker，检查项目配置，然后在仓库根目录运行以下命令。</p>
+            <pre><code><b>mise</b> trust
 <b>mise</b> run app-dev
 <b>mise</b> run app-dev check</code></pre>
-        <p>打开 <code>localhost:5173</code>，用两个本地账号登录，检查数据是否隔离。启动失败时检查 Docker 及端口 5173 和 3000。用 <code>mise run app-dev down</code> 停机。</p>
-        <h3>复现已有应用的版本</h3>
-        <p>先查自己项目的锁文件，再打开同一提交的说明。以模板 <a href="https://github.com/ChronoAIProject/chrono-app-template/tree/1ee40931583c5269027fdd49fc7db30919f524ad">1ee4093</a> 为例，两个依赖分别来自不同的发行。</p>
-        <ul>
-          <li><a href="https://github.com/ChronoAIProject/chrono-app-template/blob/1ee40931583c5269027fdd49fc7db30919f524ad/web/package-lock.json#L34-L36">web/package-lock.json</a> 的 <code>resolved</code> 指向<a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/tree/ec9dd41ca14939a8bbf477fde16c34e1fa84fcf2">助手 v0.3.0</a>。按这个版本核对 <code>Assistant.tsx</code> 的导入。</li>
-          <li><a href="https://github.com/ChronoAIProject/chrono-app-template/blob/1ee40931583c5269027fdd49fc7db30919f524ad/api/Cargo.lock#L518-L520">api/Cargo.lock</a> 的 <code>source</code> 指向 <a href="https://github.com/ChronoAIProject/chrono-kameo-es/tree/3aff54898c949289df2624ac531b21a242eb3276">Kameo v0.5.1</a>。按这个版本核对 <code>replay_bridge.rs</code> 的恢复逻辑。</li>
-        </ul>
-        <h3>有部署权限时再发布</h3>
-        <p>在 GitHub Actions 运行 <b>Publish Nyx app</b>。用已授权的账号按运行摘要操作，确认 <code>phase: ready</code>，再打开返回的网址。发布失败时参阅<a href="https://github.com/ChronoAIProject/chrono-app-template/blob/1ee40931583c5269027fdd49fc7db30919f524ad/infra/chrono-cd/README.zh.md">部署与回滚指南</a>。</p>
-      </div>
-    </section>
+            <p>打开 <code>localhost:5173</code>，用两个本地账号登录，检查数据是否隔离。启动失败时检查 Docker 及端口 5173 和 3000。用 <code>mise run app-dev down</code> 停机。</p>
+            <p><a href="#versions">接手已有应用？先核对锁定版本</a></p>
+            <h2>有部署权限时再发布</h2>
+            <p>在 GitHub Actions 运行 <b>Publish Nyx app</b>。用已授权的账号按运行摘要操作，确认 <code>phase: ready</code>，再打开返回的网址。发布失败时参阅<a href="https://github.com/ChronoAIProject/chrono-app-template/blob/1ee40931583c5269027fdd49fc7db30919f524ad/infra/chrono-cd/README.zh.md">部署与回滚指南</a>。</p>
+          </div>
+        </section>
 
-    <section id="skills" tabindex="-1">
-      <div><h2>发布或取用技能</h2></div>
-      <div>
-        <p>用 NyxID 授权后在 <a href="https://github.com/ChronoAIProject/Ornn#quickstart">Ornn</a> 发布技能版本。在另一环境中取回技能，核对版本并验证行为。</p>
-        <p>API 处于 alpha 阶段。先按<a href="https://github.com/ChronoAIProject/Ornn/blob/88f2d786cc4d6f15b2077d39633eaa9261783b0f/docs/SDK_PUBLISHING.md#pre-publish-install">源码安装指南</a>检出同一提交。TypeScript 在 <code>sdk/typescript</code> 用 Bun 链接本地包，Python 在仓库根目录运行 <code>pip install -e ./sdk/python</code>。</p>
-        <p>两种客户端都可以用 <code>request("GET", "/skills/{guid}")</code> 读取有权访问的技能。把占位符换成实际标识，按<a href="https://github.com/ChronoAIProject/Ornn/blob/88f2d786cc4d6f15b2077d39633eaa9261783b0f/ornn-api/src/openapi/paths/skillsCrud.ts#L221-L305">响应定义</a>核对 <code>guid</code> 和 <code>version</code>。旧示例的 <code>id</code> 可能缺失。遇到 404 时，检查标识和读取权限。</p>
-        <p>在<a href="https://github.com/ChronoAIProject/nyx-skills">只读镜像</a>中查找公开技能。找不到时检查 Ornn 中的可见性设置。安装技能不会授予服务访问权限。</p>
-      </div>
-    </section>
+        <section id="versions" tabindex="-1">
+            <h1>复现已有应用的版本</h1>
+            <p>先查自己项目的锁文件，再打开同一提交的说明。以模板 <a href="https://github.com/ChronoAIProject/chrono-app-template/tree/1ee40931583c5269027fdd49fc7db30919f524ad">1ee4093</a> 为例，两个依赖分别来自不同的发行。</p>
+            <ul>
+              <li><a href="https://github.com/ChronoAIProject/chrono-app-template/blob/1ee40931583c5269027fdd49fc7db30919f524ad/web/package-lock.json#L34-L36">web/package-lock.json</a> 的 <code>resolved</code> 指向<a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/tree/ec9dd41ca14939a8bbf477fde16c34e1fa84fcf2">助手 v0.3.0</a>。按这个版本核对 <code>Assistant.tsx</code> 的导入。</li>
+              <li><a href="https://github.com/ChronoAIProject/chrono-app-template/blob/1ee40931583c5269027fdd49fc7db30919f524ad/api/Cargo.lock#L518-L520">api/Cargo.lock</a> 的 <code>source</code> 指向 <a href="https://github.com/ChronoAIProject/chrono-kameo-es/tree/3aff54898c949289df2624ac531b21a242eb3276">Kameo v0.5.1</a>。按这个版本核对 <code>replay_bridge.rs</code> 的恢复逻辑。</li>
+            </ul>
+        </section>
 
-    <section id="engineering" tabindex="-1">
-      <div>
-        <h2>工程工具与文档站</h2>
-        <p>仓库已有代码时可以保留现有结构。只需发布文档时，直接从站点模板开始。</p>
-        <a class="action" href="https://chrono-harness.github.io/chrono-harness-pages/zh/#start">Chrono Harness 快速开始</a>
-      </div>
-      <div>
-        <h3>给仓库加上工程检查</h3>
-        <p>新仓从 <a href="https://github.com/chrono-harness/chrono-harness-template">Harness Template</a> 创建并克隆。已有仓先保存改动，再用 <a href="https://github.com/chrono-harness/chrono-harness-copier#add-the-template">Copier</a> 选取需要的工具。两种方式都需要 Git 和 mise，Copier 另需 uv。</p>
-        <p>检查配置并确认可信后，在仓库根目录安装。用最后一行的版本清单核对所选工具。</p>
-        <pre><code>mise trust
+        <section id="examples" tabindex="-1">
+          <h1>示例与工具</h1>
+          <p>从你的项目出发，按需选择。接入登录或助手时可以保留现有技术栈。</p>
+          <div class="choices">
+              <a href="#app"><b>从模板新建应用</b><span>在本地运行 React 和 Rust，验证账号隔离</span></a>
+              <a href="#versions"><b>核对已有应用的版本</b><span>按锁文件复现助手和 Rust 依赖</span></a>
+              <a href="#skills"><b>发布或取用技能</b><span>用 Ornn 管理技能版本，查阅公开镜像</span></a>
+              <a href="#engineering"><b>工程检查与文档发布</b><span>给仓库添加工具，或发布双语文档站</span></a>
+              <a href="#rust"><b>运行 Rust 订单示例</b><span>用 Kameo 核对第一笔订单</span></a>
+              <a href="#tools"><b>其他工具</b><span>Chrome 侧栏、Metaverse 场景、模型命令行</span></a>
+          </div>
+        </section>
+        <section id="skills" tabindex="-1">
+          <div><h1>发布或取用技能</h1></div>
+          <div>
+            <p>用 NyxID 授权后在 <a href="https://github.com/ChronoAIProject/Ornn#quickstart">Ornn</a> 发布技能版本。在另一环境中取回技能，核对版本并验证行为。</p>
+            <p>API 处于 alpha 阶段。先按<a href="https://github.com/ChronoAIProject/Ornn/blob/88f2d786cc4d6f15b2077d39633eaa9261783b0f/docs/SDK_PUBLISHING.md#pre-publish-install">源码安装指南</a>检出同一提交。TypeScript 在 <code>sdk/typescript</code> 用 Bun 链接本地包，Python 在仓库根目录运行 <code>pip install -e ./sdk/python</code>。</p>
+            <p>两种客户端都可以用 <code>request("GET", "/skills/{guid}")</code> 读取有权访问的技能。把占位符换成实际标识，按<a href="https://github.com/ChronoAIProject/Ornn/blob/88f2d786cc4d6f15b2077d39633eaa9261783b0f/ornn-api/src/openapi/paths/skillsCrud.ts#L221-L305">响应定义</a>核对 <code>guid</code> 和 <code>version</code>。旧示例的 <code>id</code> 可能缺失。遇到 404 时，检查标识和读取权限。</p>
+            <p>在<a href="https://github.com/ChronoAIProject/nyx-skills">只读镜像</a>中查找公开技能。找不到时检查 Ornn 中的可见性设置。安装技能不会授予服务访问权限。</p>
+          </div>
+        </section>
+
+        <section id="engineering" tabindex="-1">
+          <div>
+            <h1>工程工具与文档站</h1>
+            <p>仓库已有代码时可以保留现有结构。只需发布文档时，直接从站点模板开始。</p>
+            <a class="action" href="https://chrono-harness.github.io/chrono-harness-pages/zh/#start">Chrono Harness 快速开始</a>
+          </div>
+          <div>
+            <h2>给仓库加上工程检查</h2>
+            <p>新仓从 <a href="https://github.com/chrono-harness/chrono-harness-template">Harness Template</a> 创建并克隆。已有仓先保存改动，再用 <a href="https://github.com/chrono-harness/chrono-harness-copier#add-the-template">Copier</a> 选取需要的工具。两种方式都需要 Git 和 mise，Copier 另需 uv。</p>
+            <p>检查配置并确认可信后，在仓库根目录安装。用最后一行的版本清单核对所选工具。</p>
+            <pre><code>mise trust
 mise run harness-setup
 mise current</code></pre>
-        <p>缺少工具时，先看 <code>.chrono-harness/template-answers.yml</code> 的选择和安装日志。要修改组件时，查<a href="https://github.com/chrono-harness/chrono-harness-main#component-ownership">组件职责表</a>找到维护仓。</p>
-        <h3>发布双语文档</h3>
-        <p>新站用 <a href="https://github.com/ChronoAIProject/chrono-pages-template">Pages Template</a>。已有 tbook 书库可单独<a href="https://github.com/ChronoAIProject/chrono-pages-template/blob/main/docs/layer-chrono-pages/README.md">安装站点层</a>，在自己的 <code>site.toml</code> 中选择首页。按<a href="https://chronoaiproject.github.io/chrono-pages-template/zh/project/guide/#sdk">挂载示例</a>先生成 SDK 文档，再构建站点。若 <code>/&lt;repo&gt;/sdk/</code> 打不开，检查挂载目录里是否已有首页。</p>
-      </div>
-    </section>
+            <p>缺少工具时，先看 <code>.chrono-harness/template-answers.yml</code> 的选择和安装日志。要修改组件时，查<a href="https://github.com/chrono-harness/chrono-harness-main#component-ownership">组件职责表</a>找到维护仓。</p>
+            <h2>发布双语文档</h2>
+            <p>新站用 <a href="https://github.com/ChronoAIProject/chrono-pages-template">Pages Template</a>。已有 tbook 书库可单独<a href="https://github.com/ChronoAIProject/chrono-pages-template/blob/main/docs/layer-chrono-pages/README.md">安装站点层</a>，在自己的 <code>site.toml</code> 中选择首页。按<a href="https://chronoaiproject.github.io/chrono-pages-template/zh/project/guide/#sdk">挂载示例</a>先生成 SDK 文档，再构建站点。若 <code>/&lt;repo&gt;/sdk/</code> 打不开，检查挂载目录里是否已有首页。</p>
+          </div>
+        </section>
 
-    <section id="rust" tabindex="-1">
-      <div>
-        <h2>用 Rust 运行第一笔订单</h2>
-        <a class="action" href="https://chronoaiproject.github.io/chrono-kameo-es-pages/guide/zh/#quickstart">打开 Kameo 订单指南</a>
-      </div>
-      <div>
-        <p>跟随长期支持版指南时，检出 <code>v0.4.3</code>，在库根目录运行 <code>cargo run --locked --example order</code>。内存示例应输出 <code>Accepted revision 1</code>。找不到示例时先核对标签和当前目录。</p>
-        <p>需要新功能时，从<a href="https://github.com/ChronoAIProject/chrono-kameo-es/releases/tag/v0.7.0">功能版 v0.7.0 的发行说明</a>查迁移步骤，使用同一标签的 API。维护旧服务时先查<a href="#app">应用锁文件</a>。<a href="https://chronoaiproject.github.io/chrono-kameo-es-pages/guide/zh/cluster/">双节点演练</a>另有固定提交和 MongoDB 环境。</p>
-      </div>
-    </section>
+        <section id="rust" tabindex="-1">
+          <div>
+            <h1>用 Rust 运行第一笔订单</h1>
+            <a class="action" href="https://chronoaiproject.github.io/chrono-kameo-es-pages/guide/zh/#quickstart">打开 Kameo 订单指南</a>
+          </div>
+          <div>
+            <p>跟随长期支持版指南时，检出 <code>v0.4.3</code>，在库根目录运行 <code>cargo run --locked --example order</code>。内存示例应输出 <code>Accepted revision 1</code>。找不到示例时先核对标签和当前目录。</p>
+            <p>需要新功能时，从<a href="https://github.com/ChronoAIProject/chrono-kameo-es/releases/tag/v0.7.0">功能版 v0.7.0 的发行说明</a>查迁移步骤，使用同一标签的 API。维护旧服务时先查<a href="#app">应用锁文件</a>。<a href="https://chronoaiproject.github.io/chrono-kameo-es-pages/guide/zh/cluster/">双节点演练</a>另有固定提交和 MongoDB 环境。</p>
+          </div>
+        </section>
 
-    <section id="tools" tabindex="-1">
-      <div><h2>侧栏、场景与模型 CLI</h2></div>
-      <div>
-        <h3>让 Chrome 侧栏调用网站</h3>
-        <p>用<a href="https://chronoaiproject.github.io/nyx-assistant-browser-extensions/#website-api">网站 API 示例</a>的 <code>get_release</code> 查看版本。扩展 v0.5.0 内置助手 v0.2.0，网页用 <code>window.nyxPageAPI</code> 协议 1。网站会话决定能读取什么。用户还需在当前标签勾选并启用操作，切换标签或刷新后须重新启用。</p>
-        <h3>在本地检查 Metaverse 场景</h3>
-        <p>完整检出 <a href="https://github.com/ChronoAIProject/chrono-metaverse/tree/631f482cc35c04a72997c3ca4ae2de81e08ed676">Metaverse 源码</a>，从仓库根目录运行。选用能直接运行 TypeScript 的 Node.js 22.18 或更高版本。保留两个空参数，在本地用空场景起步。</p>
-        <pre><code>npm ci --prefix sdk/typescript
+        <section id="tools" tabindex="-1">
+          <div><h1>侧栏、场景与模型 CLI</h1></div>
+          <div>
+            <h2>让 Chrome 侧栏调用网站</h2>
+            <p>用<a href="https://chronoaiproject.github.io/nyx-assistant-browser-extensions/#website-api">网站 API 示例</a>的 <code>get_release</code> 查看版本。扩展 v0.5.0 内置助手 v0.2.0，网页用 <code>window.nyxPageAPI</code> 协议 1。网站会话决定能读取什么。用户还需在当前标签勾选并启用操作，切换标签或刷新后须重新启用。</p>
+            <h2>在本地检查 Metaverse 场景</h2>
+            <p>完整检出 <a href="https://github.com/ChronoAIProject/chrono-metaverse/tree/631f482cc35c04a72997c3ca4ae2de81e08ed676">Metaverse 源码</a>，从仓库根目录运行。选用能直接运行 TypeScript 的 Node.js 22.18 或更高版本。保留两个空参数，在本地用空场景起步。</p>
+            <pre><code>npm ci --prefix sdk/typescript
 npm run build --prefix sdk/typescript
 cd scenes/marina-bay
 npm run build -- --plot ''
 npm run check -- --plot '' --json</code></pre>
-        <p>在这个提交上，<code>out/result.json</code> 和检查结果都应包含 671 条操作，且检查返回 <code>ok: true</code>。若加载 <code>main.ts</code> 时报 <code>ERR_UNKNOWN_FILE_EXTENSION</code>，换用支持直接加载 TypeScript 的版本（本例用 22.24.0），从第一步重建。</p>
-        <p>本地检查不会发布场景，也无法验证远端地块边界。<a href="https://github.com/ChronoAIProject/chrono-metaverse/blob/631f482cc35c04a72997c3ca4ae2de81e08ed676/web/package.json">网页助手</a>单独使用 v0.1.0。</p>
-        <h3>查看本机模型配置</h3>
-        <p>按 <a href="https://github.com/ChronoAIProject/nyx-llm-cli">Nyx LLM CLI 指南</a>选择适合本机的发行文件。安装后用 <code>nyx-llm status</code> 核对配置。若模型不可用，另查账号授权、试用范围和剩余额度。</p>
-      </div>
-    </section>
+            <p>在这个提交上，<code>out/result.json</code> 和检查结果都应包含 671 条操作，且检查返回 <code>ok: true</code>。若加载 <code>main.ts</code> 时报 <code>ERR_UNKNOWN_FILE_EXTENSION</code>，换用支持直接加载 TypeScript 的版本（本例用 22.24.0），从第一步重建。</p>
+            <p>本地检查不会发布场景，也无法验证远端地块边界。<a href="https://github.com/ChronoAIProject/chrono-metaverse/blob/631f482cc35c04a72997c3ca4ae2de81e08ed676/web/package.json">网页助手</a>单独使用 v0.1.0。</p>
+            <h2>查看本机模型配置</h2>
+            <p>按 <a href="https://github.com/ChronoAIProject/nyx-llm-cli">Nyx LLM CLI 指南</a>选择适合本机的发行文件。安装后用 <code>nyx-llm status</code> 核对配置。若模型不可用，另查账号授权、试用范围和剩余额度。</p>
+          </div>
+        </section>
 
-    <section id="api" tabindex="-1">
-      <div><h2>API 参考</h2></div>
-      <ul>
-        <li><a href="https://github.com/ChronoAIProject/NyxID/blob/9863b7922aca402073631a0e0a1f30636f45d46a/docs/API.md">NyxID HTTP API</a> · <a href="https://github.com/ChronoAIProject/NyxID/blob/9863b7922aca402073631a0e0a1f30636f45d46a/docs/API.md#llm-gateway">LLM Gateway</a></li>
-        <li><a href="https://cma.nyxid.ai/openapi.json">CMA Agent Manager</a> · <a href="https://cma.nyxid.ai/event-gateway/openapi.json">Event Gateway</a></li>
-        <li><a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/tree/v0.4.0/examples">助手 SDK 示例</a></li>
-      </ul>
-    </section>
+        <section id="api" tabindex="-1">
+          <div><h1>API 参考</h1></div>
+          <p>NyxID 提供接口说明，CMA 提供 OpenAPI 定义文件（JSON）。运行示例前，请先<a href="#versions">核对项目版本</a>。</p>
+          <ul>
+            <li><a href="https://github.com/ChronoAIProject/NyxID/blob/9863b7922aca402073631a0e0a1f30636f45d46a/docs/API.md">NyxID HTTP API</a> · <a href="https://github.com/ChronoAIProject/NyxID/blob/9863b7922aca402073631a0e0a1f30636f45d46a/docs/API.md#llm-gateway">LLM Gateway</a></li>
+            <li><a href="https://cma.nyxid.ai/openapi.json">CMA Agent Manager</a> · <a href="https://cma.nyxid.ai/event-gateway/openapi.json">Event Gateway</a></li>
+            <li><a href="https://github.com/ChronoAIProject/nyx-assistant-sdk/tree/v0.4.0/examples">助手 SDK 示例</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
   </main>
   <footer class="wrap">
     <a href="https://status.nyxid.ai/">服务状态</a>
     <a href="https://github.com/ChronoAIProject/nyx-developer-pages/issues/new/choose">反馈文档问题</a>
-    <a href="#top">返回指南 ↑</a>
+    <a href="#top">返回首页</a>
   </footer>
 </body>
 </html>
